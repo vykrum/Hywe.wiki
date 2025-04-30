@@ -21,6 +21,18 @@ Proper formatting of the index is of utmost importance for successful generation
 |1111|HRCCNN|2222|HRCCNE|3333|HRCCSE|4444|HRCCSS|5555|HRCCSW|6666|HRCCNW|
 
 
+Index | Code
+-- | --
+0 | NW
+1 | NN
+2 | NE
+3 | EE
+4 | SE
+5 | SS
+6 | SW
+7 | WW
+
+
 
 
 
