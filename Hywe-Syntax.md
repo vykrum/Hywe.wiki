@@ -13,7 +13,7 @@ Proper formatting of the index is of utmost importance for successful generation
 |---|---|---|
 |![image2](https://github.com/user-attachments/assets/1162482a-3bed-4294-96f5-1e7ded4ee461)|(1/17/Foyer),(<br>2/12/Living),<br>(3/22/Dining),<br>(1.1/10/Study), <br>(2.1/10/Staircase),<br>(3.1/12/Kitchen),<br>(3.2/14/Bed-1),<br>(3.3/18/Bed-2),<br>(3.4/18/Bed-3),<br>(3.1.1/6/Utility),<br>(3.2.1/8/Bath-1),<br>(3.3.1/10/Closet-2),<br>(3.4.1/10/Closet-3),<br>(3.4.2/10/Bath-3),<br>(3.3.1.1/10/Bath-2)|![image7](https://github.com/user-attachments/assets/60766923-0a46-4450-9e39-0c76de6df13b)|
 
- Code| Sequence| Code
+ Code| Sequence| Description
 ---|---|---
 1| VRCWEE | Orientation: Vertical Sequence: Clockwise Start: East
 2| VRCWSE | Orientation: Vertical Sequence: Clockwise Start: South-East
