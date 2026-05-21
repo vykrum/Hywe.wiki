@@ -25,3 +25,9 @@ Can discrete relational systems produce meaningful spatial continuity?
 ## Human Legibility
 
 How can computationally generated organizational logic remain understandable and navigable to human occupants?
+
+---
+
+## Determinism vs Flexibility
+
+How can deterministic systems preserve adaptability and ambiguity during design exploration?
