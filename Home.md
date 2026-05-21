@@ -1,6 +1,6 @@
 # HYWE Wiki
 
-**[🔙 Back to the Main HYWE Repository](https://github.com/vykrum/Hywe)**
+**[🔙 Back to the main HYWE Repository](https://github.com/vykrum/Hywe)**
 
 HYWE is a browser-based spatial exploration framework investigating relational topology, computational organization, and deterministic spatial interpretation.
 
