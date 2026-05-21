@@ -1,32 +1,50 @@
 # HYWE Wiki
 
-HYWE is an experimental browser-based spatial exploration framework investigating relational topology, spatial syntax, and computational organization in architectural design.
+HYWE is an experimental browser-based spatial exploration framework investigating relational topology, computational organization, and deterministic spatial interpretation.
 
-Rather than beginning with fixed geometry, HYWE explores how spatial intent may emerge through relationships, hierarchy, adjacency, and computational interpretation.
+Rather than beginning with fixed geometry, HYWE explores how architectural intent may emerge through hierarchy, adjacency, sequence, and relational structure.
 
 ---
 
-## Sections
+## Conceptual Foundation
 
-### Conceptual Overview
 - [[Intent-Over-Illustration]]
+- [[Design-Principles]]
 - [[What-HYWE-Currently-Is]]
 
-### Core Concepts
-- [[Hexel]]
-- [[Coxel]]
+---
+
+## Core Systems
+
+- [[Terminology]]
 - [[Spatial-Syntax]]
 - [[Relational-Hierarchy]]
-
-### Current Systems
-- [[Spatial-Encoding]]
 - [[Sequence-and-Orientation]]
 - [[Configuration-Generation]]
+- [[Spatial-Encoding]]
 
-### Research Directions
+---
+
+## Computational Pipeline
+
+- [[Technical-Architecture-Expanded]]
+- [[Example-Workflows]]
+- [[Data-Collection-and-Training]]
+
+---
+
+## Research Directions
+
+- [[Hexel]]
+- [[Coxel]]
 - [[Structural-Logic]]
 - [[Distributed-Analysis]]
 - [[Adaptive-Aggregation]]
 
-### Open Questions
+---
+
+## Critical Reflection
+
+- [[Current-Limitations]]
 - [[Open-Problems]]
+- [[System-Status]]
