@@ -32,7 +32,29 @@ These sequencing modes affect:
 
 ## Reference Table
 
-| Code | Description |
-|---|---|
-| VRCWEE | Vertical / Clockwise / East |
-| VRCWSE | Vertical / Clockwise / South-East |
+Sequence| Description
+---|---
+VRCWEE | Orientation: Vertical Sequence: Clockwise Start: East
+VRCWSE | Orientation: Vertical Sequence: Clockwise Start: South-East
+VRCWSW | Orientation: Vertical Sequence: Clockwise Start: South-West
+VRCWWW | Orientation: Vertical Sequence: Clockwise Start: West
+VRCWNW | Orientation: Vertical Sequence: Clockwise Start: North-West
+VRCWNE | Orientation: Vertical Sequence: Clockwise Start: North-East
+HRCWNN | Orientation: Horizontal Sequence: Clockwise Start: North
+HRCWNE | Orientation: Horizontal Sequence: Clockwise Start: North-East
+HRCWSE | Orientation: Horizontal Sequence: Clockwise Start: South-East
+HRCWSS | Orientation: Horizontal Sequence: Clockwise Start: South
+HRCWSW | Orientation: Horizontal Sequence: Clockwise Start: South-West
+HRCWNW | Orientation: Horizontal Sequence: Clockwise Start: North-West
+VRCCEE | Orientation: Vertical Sequence: Counter-Clockwise Start: East
+VRCCSE | Orientation: Vertical Sequence: Counter-Clockwise Start: South-East
+VRCCSW | Orientation: Vertical Sequence: Counter-Clockwise Start: South-West
+VRCCWW | Orientation: Vertical Sequence: Counter-Clockwise Start: West
+VRCCNW | Orientation: Vertical Sequence: Counter-Clockwise Start: North-West
+VRCCNE | Orientation: Vertical Sequence: Counter-Clockwise Start: North-East
+HRCCNN | Orientation: Horizontal Sequence: Counter-Clockwise Start: North
+HRCCNE | Orientation: Horizontal Sequence: Counter-Clockwise Start: North-East
+HRCCSE | Orientation: Horizontal Sequence: Counter-Clockwise Start: South-East
+HRCCSS | Orientation: Horizontal Sequence: Counter-Clockwise Start: South
+HRCCSW | Orientation: Horizontal Sequence: Counter-Clockwise Start: South-West
+HRCCNW | Orientation: Horizontal Sequence: Counter-Clockwise Start: North-West
