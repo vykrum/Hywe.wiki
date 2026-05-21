@@ -6,6 +6,21 @@ The examples below demonstrate how increasingly complex relational hierarchies i
 
 ---
 
+## Progressive Hierarchy
+
+As relational depth increases, spatial organization evolves through adjacency inheritance and nested continuity.
+
+Insert progressive hierarchy examples and configuration images here.
+
+---
+
+## Sequence Variation
+
+The same syntax may produce alternate deterministic configurations through sequence interpretation.
+
+
+---
+
 ## Basic Relationships
 
 |Space Flow Design Intent| Hywe Syntax| Hywe  Space Configuration
@@ -23,6 +38,10 @@ The examples below demonstrate how increasingly complex relational hierarchies i
 |---|---|---|
 |![image2](https://github.com/user-attachments/assets/1162482a-3bed-4294-96f5-1e7ded4ee461)|(1/17/Foyer),(<br>2/12/Living),<br>(3/22/Dining),<br>(1.1/10/Study), <br>(2.1/10/Staircase),<br>(3.1/12/Kitchen),<br>(3.2/14/Bed-1),<br>(3.3/18/Bed-2),<br>(3.4/18/Bed-3),<br>(3.1.1/6/Utility),<br>(3.2.1/8/Bath-1),<br>(3.3.1/10/Closet-2),<br>(3.4.1/10/Closet-3),<br>(3.4.2/10/Bath-3),<br>(3.3.1.1/10/Bath-2)|![image7](https://github.com/user-attachments/assets/60766923-0a46-4450-9e39-0c76de6df13b)|
 
+---
 
+## Boundary Adaptation
+
+Configurations may adapt to irregular boundaries and constrained organizational conditions.
 
 
