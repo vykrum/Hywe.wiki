@@ -58,3 +58,14 @@ HRCCSE | Orientation: Horizontal Sequence: Counter-Clockwise Start: South-East
 HRCCSS | Orientation: Horizontal Sequence: Counter-Clockwise Start: South
 HRCCSW | Orientation: Horizontal Sequence: Counter-Clockwise Start: South-West
 HRCCNW | Orientation: Horizontal Sequence: Counter-Clockwise Start: North-West
+
+I| Start Zone | Description
+-- | -- | --
+0 | NW | Top-Left
+1 | NN | Top-Middle
+2 | NE | Top-Right
+3 | EE | Right-Middle
+4 | SE | Bottom-Right
+5 | SS | Bottom-Middle
+6 | SW | Bottom-Left
+7 | WW | Left-Middle
