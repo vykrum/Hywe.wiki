@@ -1,8 +1,8 @@
 # Spatial Syntax
 
-HYWE uses a lightweight relational syntax to describe spatial intent through hierarchy, adjacency, and organizational relationships.
+HYWE uses a lightweight relational syntax to describe architectural intent through hierarchy, adjacency, and organizational relationships.
 
-Rather than directly drawing geometry, the syntax establishes connections between spaces, allowing spatial configurations to emerge computationally.
+The syntax does not directly define geometry. Instead, it establishes computational relationships from which spatial configurations may emerge.
 
 ---
 
@@ -20,7 +20,7 @@ Where:
 
 - Index defines relational hierarchy
 - Size defines relative spatial weight
-- Label defines spatial identity or program
+- Label defines identity or program
 
 ---
 
@@ -29,6 +29,15 @@ Where:
 (1/17/Foyer)
 
 This defines:
+
 - Index: 1
 - Relative Size: 17
 - Label: Foyer
+
+---
+
+## Syntax Philosophy
+
+HYWE syntax acts as a deterministic relational encoding system describing architectural intent through hierarchy, adjacency, and organizational sequencing.
+
+Rather than directly drawing geometry, the syntax establishes computational relationships from which organizational structures may emerge.
