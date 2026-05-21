@@ -1,0 +1,60 @@
+# Technical Architecture Expanded
+
+HYWE is structured as a deterministic computational pipeline transforming architectural intent into spatial organization.
+
+---
+
+## Lexel
+
+Responsible for parsing architectural programming and relational syntax.
+
+Outputs:
+- TreeNode hierarchies
+- adjacency structures
+- organizational relationships
+
+---
+
+## Hexel
+
+Acts as an evolving atomic spatial primitive participating in localized organization.
+
+---
+
+## Coxel
+
+Responsible for higher-order clustering and relational grouping.
+
+---
+
+## Xyxel
+
+Handles planar configuration and 2D spatial interpretation.
+
+Outputs:
+- SVG rendering
+- planar organization
+- adjacency resolution
+
+---
+
+## Zaxel
+
+Handles vertical aggregation and volumetric interpretation.
+
+Outputs:
+- stacked massing
+- volumetric continuity
+- WebGPU visualization
+
+---
+
+## Analyze
+
+Investigates spatial metrics and organizational evaluation.
+
+---
+
+## Teach / Hynteract
+
+Supports dataset generation and deterministic training data collection.
