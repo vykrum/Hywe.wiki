@@ -2,42 +2,82 @@
 
 **[Access the HYWE Architectural Training Dataset on Hugging Face 🔗](https://huggingface.co/datasets/vykrum/hywe-training-data)**
 
-HYWE operates a deterministic data collection workflow supporting the generation of architectural training datasets.
+HYWE operates a continuous, deterministic data collection workflow supporting the generation of structural architectural training datasets. This data is entirely sourced from the **Teach Panel**, HYWE's dedicated spatial data collection interface.
 
 ---
 
-## Data Philosophy
+## 1. Data Philosophy
 
-Rather than storing heavy geometric representations, HYWE captures compact relational intent through syntax-based encoding.
+Rather than storing heavy boundary representations (like OBJ, IFC, or DXF) or unstructured pixel matrices, HYWE captures compact, relational intent through its proprietary syntax encoding. 
 
-This enables:
-
-- lightweight representation
-- deterministic regeneration
-- procedural variation
-- efficient dataset structuring
-
----
-
-## Workflow
-
-Designer Intent
-→ HYWE Syntax
-→ Procedural Interpretation
-→ Configuration Sweeps
-→ Hynteract Ingestion
-→ JSONL Dataset Commit
+This approach enables:
+- **Lightweight representation**: Massive buildings defined in a few kilobytes of Base36 alphanumeric tokens.
+- **Deterministic regeneration**: Guaranteed identical layout recreation on any device without float drifting.
+- **Procedural variation**: A single relational intent node tree evaluated across 24 distinct topology sequences.
+- **Efficient dataset structuring**: Pure, token-dense arrays perfect for LLM and spatial AI ingestion.
 
 ---
 
-## Sequence Sweeps
+## 2. The "Teach" Interface (Input)
 
-Each committed record may contain multiple deterministic sequence interpretations rather than a single resolved layout.
+Data collection is entirely user-driven through the interactive **Teach Panel** in the HYWE editor. The goal is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space.
 
-This allows alternate organizational conditions to be evaluated from the same relational structure.
+### Abstract & Spatial Tags
+When designing a layout, the user categorizes their architectural intent using descriptive tags:
+- **Scale**: *Layout, Building, Masterplan*
+- **Typology**: *Residential, Commercial, Institutional*
+- **Flow**: *Sequential, Radial, Hierarchical*
+- **Character / Ambience**: *Organic, Structured, Intimate* (Allows for custom, ephemeral descriptors like *Dynamic* or *Monumental*).
+
+### The Narrative Generator
+Instead of manually typing a description of every layout, the Teach Panel features an automated **Summary Generator**.
+- It traverses the entire `Levels` and `Nests` hierarchy.
+- It calculates vertical circulation dependencies (e.g. `Level 1 (Ascending from Elevator Shaft on Level 0)`).
+- It natively identifies sub-nests (e.g. `Nest 2 (Anchored in Storage on Nest 1)`).
+- It blends these structural observations with the user's tags into a comprehensive "Spatial Intent Narrative".
+
+Users can also utilize built-in **Voice Transcription** to fluidly dictate additional context or logic into the dataset narrative before committing.
+
+---
+
+## 3. Data Collection Pipeline
+
+When a user clicks "Commit to Dataset," the engine processes the layout using a closed-loop pipeline:
+
+`Designer Intent (Tags & Voice)` ➔ `HYWE Syntax Generation` ➔ `Cache Retrieval (24 Variations)` ➔ `Hynteract Ingestion` ➔ `JSONL Dataset Commit`
+
+1. **Procedural Extraction**: The engine extracts the Base36 syntax and the final intent narrative.
+2. **Zero-Compute Cache Fetch**: Instead of recalculating geometry for all sequences, the Teach engine instantly extracts the 24 pre-computed topological variations directly from the local UI `LayoutCache`.
+3. **Hynteract API**: The data is fired to the **Hynteract** serverless endpoint, which structures the raw geometry into token-efficient JSON Lines.
+
+---
+
+## 4. Dataset Format & Logic (Output)
+
+The finalized records pushed to Hugging Face follow a strict JSONL schema designed for machine learning.
+
+Each record contains three top-level fields:
+1. `definition`: The source-of-truth **HYWE Syntax** (Base36 rules, node specifications, and constraints).
+2. `description`: The natural language narrative generated in the Teach panel.
+3. `configuration`: An array of container-scoped strings representing the actual layout coordinates.
+
+### Sequence Sweeps
+Every committed record contains **all 24 deterministic sequence variations** (e.g. `VRCCNE`, `HRCWWW`) for every container, regardless of which sequence the user was actively looking at. This ensures the AI can learn how sequence rules physically alter the exact same topological requirements.
+
+### Container-First Payload Format
+Each string in the `configuration` array strictly follows this delimiter-based, Base36 format:
+
+```
+Marker(ID_1;ID_2;...;ID_N | Variation_0 | Variation_1 | ... | Variation_23)
+```
+
+- **Marker**: Identifies the space (`L0` for Base Level, `N1` for Nest, etc.).
+- **IDs**: A semicolon-separated list of local nodes in the container (e.g. `1;1.1;1.2`).
+- **Positional Variations**: Inside each of the 24 variation blocks, the coordinate strings are semicolon-separated and **strictly align** by index with the `IDs` listed in the header.
+- **Base36 Coordinates**: Raw hexel spaces are encoded as a flat list of interleaved X,Y coordinates (e.g. `F,5,H,5`).
 
 ---
 
 ## Current Goal
 
-The current goal is to investigate whether relational architectural intent may contribute to alternative forms of computational spatial training data. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+The current goal is to investigate whether relational architectural intent, combined with rich ephemeral descriptors and multi-sequence caching, may contribute to alternative forms of computational spatial training data. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
