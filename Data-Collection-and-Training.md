@@ -76,6 +76,19 @@ Marker(ID_1;ID_2;...;ID_N | Variation_0 | Variation_1 | ... | Variation_23)
 - **Positional Variations**: Inside each of the 24 variation blocks, the coordinate strings are semicolon-separated and **strictly align** by index with the `IDs` listed in the header.
 - **Base36 Coordinates**: Raw hexel spaces are encoded as a flat list of interleaved X,Y coordinates (e.g. `F,5,H,5`).
 
+### Decoding Base36 to Base10
+
+Base36 is a positional numeral system using 36 as the radix. It utilizes standard numerals `0-9` for values 0-9, and the Latin letters `A-Z` for values 10-35.
+
+**Conversion Logic:**
+1. **Character Mapping:** Identify the base value of each character. `0`-`9` equals 0-9. `A` equals 10, `B` equals 11, continuing sequentially up to `Z` which equals 35.
+2. **Positional Weight:** For multi-character strings, multiply each digit by 36 raised to the power of its positional index (counting from right to left, starting at 0).
+   - E.g., `10` → `(1 × 36^1) + (0 × 36^0)` = `36`.
+   - E.g., `1A` → `(1 × 36^1) + (10 × 36^0)` = `46`.
+3. **Negative Values:** If a coordinate string begins with a `-` (e.g., `-F`), calculate the positive value first (`F` = 15), then apply the negative sign (`-15`).
+
+*(Note: Most modern programming languages provide built-in parsing functions to handle this conversion automatically).*
+
 ---
 
 ## Current Goal
