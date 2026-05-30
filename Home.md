@@ -29,6 +29,7 @@ Rather than beginning with fixed geometry, HYWE explores how architectural inten
 
 ## Computational Pipeline
 
+- [[Interactive-Boundary-Editor]]
 - [[Technical-Architecture-Expanded]]
 - [[Example-Workflows]]
 - [[Data-Collection-and-Training]]
