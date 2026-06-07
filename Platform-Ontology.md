@@ -12,13 +12,14 @@ By compiling architectural intent into a rigid mathematical taxonomy, HYWE ensur
 
 The core engine operates on a strict separation from the user interface. While features like nodes and links exist purely to facilitate user interaction in the UI layer, the underlying core engine processes spatial reality through a strict taxonomy of mathematical primitives and relational rules.
 
-### 1. Foundational Entities (What Exists)
+### 1. Foundational Entities & Chronology (What Exists)
 
-In traditional CAD, a wall or a room is a collection of fluid, arbitrary coordinates. In HYWE, space is discretized into foundational, integer-based structural classes that define the boundaries of existence:
+In traditional CAD, a wall or a room is a collection of fluid, arbitrary coordinates. In HYWE, space is discretized into foundational, integer-based structural classes that define a strict generational lineage:
 
-* **Hexel:** The absolute **atomic unit** of the HYWE universe. It is the indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid.
-* **Coxel:** A higher-order spatial block or cell. Coxels are composed of underlying atomic Hexels, defining distinct spatial boundaries and hosting nested architectures.
-* **Xyxel:** Specialized coordinate/lattice orientations that govern structural and spatial directionality alongside Hexels.
+* **Hexel:** The absolute **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid.
+* **Coxel:** A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is fundamentally a **collection of Hexels**, aggregating these atomic units to define distinct spatial boundaries and host nested architectures.
+* **Xyxel:** The primitive class responsible for **planar configurations**, mapping two-dimensional relationships, orientation, and structural logic across the lattice layer.
+* **Nexel:** The primitive class responsible for **stacked configurations**, resolving the vertical, multi-level relationships, step-ups, and volumetric sequencing of the system.
 
 ### 2. Spatial Axioms (The Rules of Reality)
 
@@ -29,10 +30,10 @@ An ontology must define the immutable constraints of its universe. HYWE enforces
 
 ### 3. Mereotopology (How Spaces Relate)
 
-The core value of HYWE’s ontology is its focus on defining relationships rather than static positions, evaluating how spaces partition, aggregate, and evolve:
+The core value of HYWE’s ontology is its focus on defining relationships rather than static positions, evaluating how spaces partition, aggregate, stack, and evolve:
 
 * **Recursive Self-Similar Hierarchy:** Space planning is endogenous. Higher-order spatial blocks (Coxels) dynamically host and distribute nested child spaces, establishing a strict, self-similar spatial genealogy built entirely out of atomic Hexel clusters.
-* **Procedural Topological Adjacency:** Rooms, circulation paths, and structural weight recognize their neighbors procedurally based on Hexel-to-Hexel connectivity. The engine resolves layout logic based on connectivity and sequence before physical lines are generated.
+* **Procedural Topological Adjacency:** Rooms, circulation paths, and structural weight recognize their neighbors procedurally based on Hexel, Xyxel, and Nexel connectivity. The engine resolves layout logic across both planar and stacked boundaries before physical lines are generated.
 
 ---
 
