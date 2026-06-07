@@ -16,27 +16,28 @@ The core engine operates on a strict separation from the user interface. While f
 
 In traditional CAD, a wall or a room is a collection of fluid, arbitrary coordinates. In HYWE, space is discretized into foundational, integer-based structural classes that define the boundaries of existence:
 
-* **Coxels:** The primary volumetric cells that define spatial boundaries and host nested architectures.
-* **Hexels & Xyxels:** The underlying lattice units governing structural, orthogonal, and hexagonal orientation.
+* **Hexel:** The absolute **atomic unit** of the HYWE universe. It is the indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid.
+* **Coxel:** A higher-order spatial block or cell. Coxels are composed of underlying atomic Hexels, defining distinct spatial boundaries and hosting nested architectures.
+* **Xyxel:** Specialized coordinate/lattice orientations that govern structural and spatial directionality alongside Hexels.
 
 ### 2. Spatial Axioms (The Rules of Reality)
 
 An ontology must define the immutable constraints of its universe. HYWE enforces these constraints to eliminate precision drift and ensure absolute mathematical predictability:
 
-* **Integer-Based Lattice:** The engine rejects arbitrary floating-point coordinates, anchoring all spatial transformations to a fixed orthogonal-hexagonal grid.
-* **Pure Mathematical Determinism:** The spatial platform relies on deterministic spatial logic and custom arithmetic. Given the same seed and structural parameters, the engine will compile identical spatial layouts every single time.
+* **Atomic Grid Constancy:** The engine rejects arbitrary floating-point coordinates. Every spatial element must resolve cleanly to the discrete, integer-based atomic Hexel lattice.
+* **Pure Mathematical Determinism:** The spatial platform relies on deterministic spatial logic and custom arithmetic. Given the same seed and structural parameters, the engine will compile identical spatial layouts every single time because the underlying atomic positions are mathematically absolute.
 
 ### 3. Mereotopology (How Spaces Relate)
 
-The core value of HYWE’s ontology is its focus on defining relationships rather than static positions, evaluating how spaces partition and evolve:
+The core value of HYWE’s ontology is its focus on defining relationships rather than static positions, evaluating how spaces partition, aggregate, and evolve:
 
-* **Recursive Self-Similar Hierarchy:** Space planning is endogenous. Parent spatial blocks dynamically host and distribute nested child spaces, establishing a strict, self-similar spatial genealogy.
-* **Procedural Topological Adjacency:** Rooms, circulation paths, and structural weight recognize their neighbors procedurally. The engine resolves layout logic based on connectivity and sequence before physical lines are generated.
+* **Recursive Self-Similar Hierarchy:** Space planning is endogenous. Higher-order spatial blocks (Coxels) dynamically host and distribute nested child spaces, establishing a strict, self-similar spatial genealogy built entirely out of atomic Hexel clusters.
+* **Procedural Topological Adjacency:** Rooms, circulation paths, and structural weight recognize their neighbors procedurally based on Hexel-to-Hexel connectivity. The engine resolves layout logic based on connectivity and sequence before physical lines are generated.
 
 ---
 
 ## Why a Strict Ontology Matters
 
-* **Token-Efficient Compiling:** Because space is governed by a unified taxonomy rather than heavy geometry, complex architectural layouts can be represented as lightweight, declarative strings. This makes the spatial data highly optimized for storage, transmission, and algorithmic manipulation.
+* **Token-Efficient Compiling:** Because space is governed by an atomic taxonomy rather than heavy geometry, complex architectural layouts can be represented as lightweight, declarative strings referencing Hexel configurations. This makes the spatial data highly optimized for storage, transmission, and algorithmic manipulation.
 * **Semantic Translation:** It bridges the gap between natural language design intent and physical geometry. The ontology allows a translation layer to map declarative architectural prompts directly to discrete spatial coordinates, grounding abstract human programs into a rule-bound spatial reality.
 * **Pure Structural Independence:** By decoupling the structural logic from external visual renderers, the engine remains highly performant, portable, and mathematically pure.
