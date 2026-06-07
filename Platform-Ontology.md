@@ -16,11 +16,24 @@ The core engine operates on a strict separation from the user interface. While f
 
 In traditional CAD, a wall or a room is a collection of fluid, arbitrary coordinates. In HYWE, space is discretized into foundational, integer-based structural classes that define a strict generational lineage:
 
-* **Hexel:** The absolute **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid.
-* **Coxel:** A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is fundamentally a **collection of Hexels**, aggregating these atomic units to define distinct spatial boundaries and host nested architectures.
-* **Xyxel:** The primitive class responsible for **planar configurations**, mapping two-dimensional relationships, orientation, and structural logic across the horizontal lattice layer.
-* **Zaxel:** The primitive class responsible for **stacked configurations**, resolving verticality, multi-level relationships, step-ups, and volumetric sequencing along the Z-axis.
-* **Nexel:** The primitive class responsible for **nesting configurations**, governing the internal recursive mechanics, self-similar containment, and programmatic structural inclusion within parent spaces.
+#### Hexel
+The absolute **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid. The Hexel functions primarily as a conceptual and computational spatial unit participating in relational organization and topology generation.
+* **Areas of Investigation:** Adjacency participation, local organizational behavior, topology propagation, spatial continuity, and clustering interaction.
+* *Note: The Hexel should currently be understood as an evolving computational abstraction rather than a finalized geometric or structural system.*
+
+#### Coxel
+A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is fundamentally a **collection of Hexels**, aggregating these atomic units to define distinct spatial boundaries and host nested architectures. It is associated with relational continuity, grouping behavior, and computational spatial organization.
+* **Areas of Investigation:** Relational grouping, adjacency continuity, topology propagation, organizational clustering, and nested relational behavior.
+* *Note: Rather than representing a fixed geometric object, the Coxel describes broader organizational conditions emerging from interconnected relationships. The precise distinction between Hexel and Coxel remains an active area of exploration.*
+
+#### Xyxel
+The primitive class responsible for **planar configurations**, mapping two-dimensional relationships, orientation, and structural logic across the horizontal lattice layer.
+
+#### Zaxel
+The primitive class responsible for **stacked configurations**, resolving verticality, multi-level relationships, step-ups, and volumetric sequencing along the Z-axis.
+
+#### Nexel
+The primitive class responsible for **nesting configurations**, governing the internal recursive mechanics, self-similar containment, and programmatic structural inclusion within parent spaces.
 
 ### 2. Spatial Axioms (The Rules of Reality)
 

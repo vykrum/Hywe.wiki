@@ -39,8 +39,6 @@ Rather than beginning with fixed geometry, HYWE explores how architectural inten
 
 ## Research Directions
 
-- [[Hexel]]
-- [[Coxel]]
 - [[Structural-Logic]]
 - [[Distributed-Analysis]]
 - [[Adaptive-Aggregation]]
