@@ -16,6 +16,14 @@ The core engine operates on a strict separation from the user interface. While f
 
 In traditional CAD, a wall or a room is a collection of fluid, arbitrary coordinates. In HYWE, space is discretized into foundational, integer-based structural classes that define a strict generational lineage:
 
+```mermaid
+graph TD
+    H["Hexel (Atomic Unit)"] --> C["Coxel (Aggregation)"]
+    C --> X["Xyxel (Planar Configurations)"]
+    C --> Z["Zaxel (Stacked Configurations)"]
+    C --> N["Nexel (Nesting Configurations)"]
+```
+
 #### Hexel
 The absolute **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid. The Hexel functions primarily as a conceptual and computational spatial unit participating in relational organization and topology generation.
 * **Areas of Investigation:** Adjacency participation, local organizational behavior, topology propagation, spatial continuity, and clustering interaction.
