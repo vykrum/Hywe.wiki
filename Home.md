@@ -12,6 +12,7 @@ Rather than beginning with fixed geometry, HYWE explores how architectural inten
 
 - [[Intent-Over-Illustration]]
 - [[Design-Principles]]
+- [[Platform-Ontology]]
 - [[What-HYWE-Currently-Is]]
 
 ---
