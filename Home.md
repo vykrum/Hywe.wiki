@@ -49,6 +49,6 @@ Rather than beginning with fixed geometry, HYWE explores how architectural inten
 
 ## Critical Reflection
 
-- [[Current-Limitations]]
+- [[Explicit-Non-Goals]]
 - [[Open-Problems]]
 - [[System-Status]]

@@ -1,10 +1,10 @@
-# Current Limitations
+# Explicit Non-Goals
 
 HYWE is an actively evolving experimental system and many aspects remain exploratory.
 
 ---
 
-## Current Limitations
+## Explicit Non-Goals
 
 - Early-stage spatial exploration focus
 - Limited architectural resolution
