@@ -38,6 +38,17 @@ Outputs:
 
 ---
 
+## Nexel
+
+Handles spatial nesting and internal recursive configurations.
+
+Outputs:
+- nested layout
+- hierarchical containment
+- sub-configurations
+
+---
+
 ## Zaxel
 
 Handles vertical aggregation and volumetric interpretation.
