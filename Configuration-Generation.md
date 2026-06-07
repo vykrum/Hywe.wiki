@@ -10,8 +10,6 @@ The examples below demonstrate how increasingly complex relational hierarchies i
 
 As relational depth increases, spatial organization evolves through adjacency inheritance and nested continuity.
 
-Insert progressive hierarchy examples and configuration images here.
-
 ---
 
 ## Sequence Variation
@@ -32,7 +30,7 @@ The same syntax may produce alternate deterministic configurations through seque
 
 ---
 
-## Hieracrcial Relationships
+## Hierarchical Relationships
 
 |Space Flow Design Intent| Hywe Syntax| Hywe  Space Configuration
 |---|---|---|

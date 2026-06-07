@@ -70,6 +70,7 @@ Each string in the `configuration` array strictly follows this delimiter-based, 
 ```
 Marker(ID_1;ID_2;...;ID_N | Variation_0 | Variation_1 | ... | Variation_23)
 ```
+*Example:* `L0(1;1.1 | F,5,H,5 | G,6,I,6 | ...)`
 
 - **Marker**: Identifies the space (`L0` for Base Level, `N1` for Nest, etc.).
 - **IDs**: A semicolon-separated list of local nodes in the container (e.g. `1;1.1;1.2`).

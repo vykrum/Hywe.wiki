@@ -39,8 +39,8 @@ Rather than producing randomness, sequence variation explores structured organiz
 
 ## Reference Table
 
-Sequence| Description
----|---
+Sequence | Description
+--- | ---
 VRCWEE | Orientation: Vertical Sequence: Clockwise Start: East
 VRCWSE | Orientation: Vertical Sequence: Clockwise Start: South-East
 VRCWSW | Orientation: Vertical Sequence: Clockwise Start: South-West
@@ -66,8 +66,8 @@ HRCCSS | Orientation: Horizontal Sequence: Counter-Clockwise Start: South
 HRCCSW | Orientation: Horizontal Sequence: Counter-Clockwise Start: South-West
 HRCCNW | Orientation: Horizontal Sequence: Counter-Clockwise Start: North-West
 
-I| Start Zone | Description
--- | -- | --
+Index | Start Zone | Description
+--- | --- | ---
 0 | NW | Top-Left
 1 | NN | Top-Middle
 2 | NE | Top-Right
