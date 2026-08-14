@@ -26,8 +26,8 @@ HYWE offers two ways to interact with your architectural program:
 ### The Hyweave Button
 The primary execution trigger. Clicking **Hyweave** compiles your current tree state, invokes the deterministic geometry solver, and generates the spatial layout on the canvas below. 
 
-### Alternate Configurations
-Because HYWE uses deterministic sequence rules, a single Interactive Tree can be evaluated into multiple valid topologies. This control allows you to sweep through the 24 possible topological sequences (e.g., `VRCCNE`, `HRCWWW`) to explore alternative spatial arrangements for the exact same architectural program.
+### Alternate Configurations Slider
+Because HYWE uses deterministic sequence rules, a single Interactive Tree can be evaluated into multiple valid topologies. This slider allows you to instantly sweep through the 24 possible topological sequences (e.g., `VRCCNE`, `HRCWWW`) to explore alternative spatial arrangements for the exact same architectural program.
 
 ### Waggle Exchange
 The Waggle exchange serves as the communication and import/export mechanism. It allows you to load predefined **Presets** to quickly scaffold new layouts, completely **Reset** your current workspace, package your configurations, or share your deterministic strings across sessions.

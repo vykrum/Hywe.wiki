@@ -31,4 +31,5 @@ Once you've familiarized yourself with the interface guides above, try building 
 1. Go to the **Input** section and create a "Site Boundary" parent node.
 2. Add a few functional zones as child nodes.
 3. Switch to the **Boundary** tab to draw your site constraints.
-4. Click the **Hyweave** button and switch to the **Layout** tab to watch your spatial topology evolve deterministically!
+4. Click the **Hyweave** button and switch to the **Layout** tab to watch your spatial topology evolve.
+5. Use the **Alternate Configurations Slider** (next to the Hyweave button) to instantly sweep through the 24 different sequence variations of your exact same program!
