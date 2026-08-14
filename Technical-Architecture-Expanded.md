@@ -27,6 +27,17 @@ Responsible for higher-order clustering and relational grouping.
 
 ---
 
+## Goxel
+
+Responsible for deterministic geometric evaluation and polygon cleaning.
+
+Outputs:
+- geometric primitives
+- bounded areas
+- mathematically exact spatial shapes
+
+---
+
 ## Xyxel
 
 Handles planar configuration and 2D spatial interpretation.
@@ -69,3 +80,14 @@ Investigates spatial metrics and organizational evaluation.
 ## Teach / Hynteract
 
 Supports dataset generation and deterministic training data collection.
+
+---
+
+## State Management
+
+Handles the persistence and sharing of deterministic configurations.
+
+Outputs:
+- Elmish/Bolero state tracking
+- Base34 serialization via Lexel
+- Compressed shareable URL generation

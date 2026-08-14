@@ -20,23 +20,9 @@ This approach enables:
 
 ## 2. The "Teach" Interface (Input)
 
-Data collection is entirely user-driven through the interactive **Teach Panel** in the HYWE editor. The goal is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space.
+Data collection is entirely user-driven through the interactive **Teach** interface in the HYWE editor. The goal is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space.
 
-### Abstract & Spatial Tags
-When designing a layout, the user categorizes their architectural intent using descriptive tags:
-- **Scale**: *Layout, Building, Masterplan*
-- **Typology**: *Residential, Commercial, Institutional*
-- **Flow**: *Sequential, Radial, Hierarchical*
-- **Character / Ambience**: *Organic, Structured, Intimate* (Allows for custom, ephemeral descriptors like *Dynamic* or *Monumental*).
-
-### The Narrative Generator
-Instead of manually typing a description of every layout, the Teach Panel features an automated **Summary Generator**.
-- It traverses the entire `Levels` and `Nests` hierarchy.
-- It calculates vertical circulation dependencies (e.g. `Level 1 (Ascending from Elevator Shaft on Level 0)`).
-- It natively identifies sub-nests (e.g. `Nest 2 (Anchored in Storage on Nest 1)`).
-- It blends these structural observations with the user's tags into a comprehensive "Spatial Intent Narrative".
-
-Users can also utilize built-in **Voice Transcription** to fluidly dictate additional context or logic into the dataset narrative before committing.
+*(For a detailed guide on how to use the Narrative Generator, Spatial Tags, and Voice Transcription tools, please see the dedicated [[Interface-Teach]] guide).*
 
 ---
 

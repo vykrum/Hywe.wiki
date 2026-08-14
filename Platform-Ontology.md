@@ -18,11 +18,17 @@ In traditional CAD, a wall or a room is a collection of fluid, arbitrary coordin
 
 ```mermaid
 graph TD
+    L["Lexel (Parser / Interpreter)"] --> H
     H["Hexel (Atomic Unit)"] --> C["Coxel (Aggregation)"]
-    C --> X["Xyxel (Planar Configurations)"]
-    C --> Z["Zaxel (Stacked Configurations)"]
-    C --> N["Nexel (Nesting Configurations)"]
+    C --> G["Goxel (Geometry Engine)"]
+    G --> X["Xyxel (Planar Configurations)"]
+    G --> Z["Zaxel (Stacked Configurations)"]
+    G --> N["Nexel (Nesting Configurations)"]
 ```
+
+#### Lexel
+The **parser and lexical interpreter** of the HYWE universe. It is responsible for parsing declarative architectural intent (such as structural strings or Base34 URLs) and extracting the semantic architectural program into a logical tree node state.
+* **Areas of Investigation:** Syntax parsing, state serialization, and declarative string evaluation.
 
 #### Hexel
 The absolute **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid. The Hexel functions primarily as a conceptual and computational spatial unit participating in relational organization and topology generation.
@@ -34,14 +40,21 @@ A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is 
 * **Areas of Investigation:** Relational grouping, adjacency continuity, topology propagation, organizational clustering, and nested relational behavior.
 * *Note: Rather than representing a fixed geometric object, the Coxel describes broader organizational conditions emerging from interconnected relationships. The precise distinction between Hexel and Coxel remains an active area of exploration.*
 
+#### Goxel
+The **geometry engine** of the spatial grid. It translates aggregate Coxel relationships into strict geometric primitives. It handles line generation, polygon cleaning, graph relationship maintenance, winding normalization, and geometric area calculations.
+* **Areas of Investigation:** Deterministic geometry solving, spatial coordinate extraction, polygon evaluation, and boundary logic.
+
 #### Xyxel
-The primitive class responsible for **planar configurations**, mapping two-dimensional relationships, orientation, and structural logic across the horizontal lattice layer.
+The primitive class responsible for **planar configurations**, mapping two-dimensional relationships, orientation, and structural logic across the horizontal lattice layer. It executes integer-based boundary partitioning and produces 2D layout vectors from the underlying Goxel geometry.
+* **Areas of Investigation:** Planimetric boundary conformance, 2D layout generation, orientation mapping, and planar clustering logic.
 
 #### Zaxel
-The primitive class responsible for **stacked configurations**, resolving verticality, multi-level relationships, step-ups, and volumetric sequencing along the Z-axis.
+The primitive class responsible for **stacked configurations**, resolving verticality, multi-level relationships, step-ups, and volumetric sequencing along the Z-axis. It reads thickness rules and layers 2D Xyxel layouts into vertically stacked 3D coordinates.
+* **Areas of Investigation:** Z-axis stacking logic, elevation mapping, vertical continuity, and 3D volume derivation.
 
 #### Nexel
-The primitive class responsible for **nesting configurations**, governing the internal recursive mechanics, self-similar containment, and programmatic structural inclusion within parent spaces.
+The primitive class responsible for **nesting configurations**, governing the internal recursive mechanics, self-similar containment, and programmatic structural inclusion within parent spaces. It establishes the "Nesting Context", computing how child spaces (sub-components) are generated and bounded by a parent Coxel's boundary.
+* **Areas of Investigation:** Parent-child boundary containment, recursive topological distribution, nesting constraints, and internal layout generation.
 
 ### 2. Spatial Axioms (The Rules of Reality)
 
