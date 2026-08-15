@@ -143,5 +143,5 @@ The core value of HYWE’s ontology is its focus on defining relationships rathe
 ## Why a Strict Ontology Matters
 
 * **Token-Efficient Compiling:** Because space is governed by an atomic taxonomy rather than heavy geometry, complex architectural layouts can be represented as lightweight, declarative strings referencing Hexel configurations. This makes the spatial data highly optimized for storage, transmission, and algorithmic manipulation.
-* **Semantic Translation:** It bridges the gap between natural language design intent and physical geometry. The ontology allows a translation layer to map declarative architectural prompts directly to discrete spatial coordinates, grounding abstract human programs into a rule-bound spatial reality.
+* **Semantic Translation:** It bridges the gap between human intent and physical geometry. The ontology allows the engine to map a declarative hierarchical syntax directly to discrete spatial coordinates, grounding abstract programs into a rule-bound spatial reality.
 * **Pure Structural Independence:** By decoupling the structural logic from external visual renderers, the engine remains highly performant, portable, and mathematically pure.

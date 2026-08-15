@@ -153,8 +153,9 @@ Extrusion parameters are read, transforming the 2D polygon footprint into 3D bou
 Z-Massing(1.1): Z_Base = 0.0, Z_Height = 3.0
 ```
 
-**8. EVALUATION & ANALYSIS**
-Given the determinism of the operators, we can define an evaluation function to score the resulting layout against the program and boundaries:
-$$Score = E(C | P, O, I)$$
-Where $E$ measures adjacency satisfaction, circulation efficiency, compactness, and visibility. The 24 operators ($S$) act as an experimentally controlled candidate set.
-*(Currently an area of active theoretical research - a future unified evaluation function will score the layout's adjacency and circulation efficiency against the computed Adjacency Matrix).*
+**8. EVALUATION & ANALYSIS (Research Boundary)**
+This trace reveals the current computational boundary of the project:
+* HYWE currently has a fully defined **Generation Function**: $G(P,Q,L,O,I) \rightarrow C$
+* HYWE does not yet have a fully defined **Evaluation Function**: $E(C,P) \rightarrow score$
+
+Given the determinism of the generation operators, defining $E$ to measure adjacency satisfaction, circulation efficiency, compactness, and visibility is an area of active theoretical research. The 24 operators ($S$) act as an experimentally controlled candidate set for this future scoring function.

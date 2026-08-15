@@ -19,6 +19,12 @@ measuring how well a deterministic topology ($C$) satisfies the program ($P$), b
 
 ---
 
+## Evaluation and Quality Metrics
+
+Given two or more mathematically valid topological configurations, how does HYWE measure their relative quality?
+
+---
+
 ## Emergence vs Control
 
 How much organizational behavior should emerge computationally versus being intentionally directed by the designer?
