@@ -9,7 +9,7 @@ This page provides brief definitions for evolving terminology within HYWE.
 
 ## Hygrid
 
-A hybrid orthogonal-hexagonal spatial framework used for organizational interpretation and topology generation.
+Orthogonal Cartesian coordinates plus hexagonal adjacency, used as the spatial framework for organizational interpretation and topology generation.
 
 ---
 
