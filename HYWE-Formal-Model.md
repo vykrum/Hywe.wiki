@@ -100,7 +100,7 @@ Properties verified by conformance tests across the tested input space.
 
 ### System-Level Guarantees
 Properties of the complete pipeline under stated version/configuration conditions.
-1. **Reproducibility:** Given identical inputs and an identical engine version, the system will produce byte-identical canonical serializations.
+1. **Reproducibility:** Given identical inputs and an identical engine version, the system will produce the exact same discrete topological state.
 
 ---
 
