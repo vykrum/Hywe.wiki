@@ -1,0 +1,81 @@
+# The 24 Sequence Operators
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
+HYWE does not use randomized algorithms or stochastic solvers to generate variations of a floorplan. Instead, the engine relies on a strict topological permutation sweep consisting of **24 Sequence Operators**.
+
+By passing the exact same architectural program (Lexel tree) through each of the 24 operators, the engine computes 24 distinct, deterministic topological configurations.
+
+## The Sequence Nomenclature
+
+A Sequence operator (represented by the `Sqn` type in the core engine) is a 6-character code that defines how adjacent spaces (Hexels and Coxels) wrap and cluster around their parent base point. 
+
+The nomenclature follows a strict pattern: `[Orientation][Rotation][StartPoint]`
+
+### 1. Orientation (V or H)
+Determines the primary orientation of the underlying grid.
+- **V (Vertical):** Hexagons are oriented with flat tops and bottoms.
+- **H (Horizontal):** Hexagons are oriented with pointy tops and bottoms.
+
+### 2. Rotation (RCW or RCC)
+Determines the direction in which child spaces wrap around the parent space.
+- **RCW:** Rotate Clockwise.
+- **RCC:** Rotate Counter-Clockwise.
+
+### 3. Start Point (2 characters)
+Determines the first coordinate where a child space attempts to dock to the parent space.
+- **Vertical Starts:** `EE` (East), `SE` (SouthEast), `SW` (SouthWest), `WW` (West), `NW` (NorthWest), `NE` (NorthEast).
+- **Horizontal Starts:** `NN` (North), `NE` (NorthEast), `SE` (SouthEast), `SS` (South), `SW` (SouthWest), `NW` (NorthWest).
+
+---
+
+## The 24 Operators
+
+Below are all 24 sequence operators used by the HYWE engine during a permutation sweep.
+
+### Vertical Configurations
+
+| Operator | Orientation | Rotation | Start Point | Expected Topological Effect |
+| :--- | :--- | :--- | :--- | :--- |
+| `VRCWEE` | Vertical | Clockwise | East | Starts right, wraps downwards. |
+| `VRCCEE` | Vertical | Counter-Clockwise | East | Starts right, wraps upwards. |
+| `VRCWSE` | Vertical | Clockwise | South-East | Starts bottom-right, wraps left. |
+| `VRCCSE` | Vertical | Counter-Clockwise | South-East | Starts bottom-right, wraps up. |
+| `VRCWSW` | Vertical | Clockwise | South-West | Starts bottom-left, wraps up. |
+| `VRCCSW` | Vertical | Counter-Clockwise | South-West | Starts bottom-left, wraps right. |
+| `VRCWWW` | Vertical | Clockwise | West | Starts left, wraps upwards. |
+| `VRCCWW` | Vertical | Counter-Clockwise | West | Starts left, wraps downwards. |
+| `VRCWNW` | Vertical | Clockwise | North-West | Starts top-left, wraps right. |
+| `VRCCNW` | Vertical | Counter-Clockwise | North-West | Starts top-left, wraps down. |
+| `VRCWNE` | Vertical | Clockwise | North-East | Starts top-right, wraps down. |
+| `VRCCNE` | Vertical | Counter-Clockwise | North-East | Starts top-right, wraps left. |
+
+### Horizontal Configurations
+
+| Operator | Orientation | Rotation | Start Point | Expected Topological Effect |
+| :--- | :--- | :--- | :--- | :--- |
+| `HRCWNN` | Horizontal | Clockwise | North | Starts top, wraps right. |
+| `HRCCNN` | Horizontal | Counter-Clockwise | North | Starts top, wraps left. |
+| `HRCWNE` | Horizontal | Clockwise | North-East | Starts top-right, wraps down. |
+| `HRCCNE` | Horizontal | Counter-Clockwise | North-East | Starts top-right, wraps up/left. |
+| `HRCWSE` | Horizontal | Clockwise | South-East | Starts bottom-right, wraps left. |
+| `HRCCSE` | Horizontal | Counter-Clockwise | South-East | Starts bottom-right, wraps up. |
+| `HRCWSS` | Horizontal | Clockwise | South | Starts bottom, wraps left. |
+| `HRCCSS` | Horizontal | Counter-Clockwise | South | Starts bottom, wraps right. |
+| `HRCWSW` | Horizontal | Clockwise | South-West | Starts bottom-left, wraps up. |
+| `HRCCSW` | Horizontal | Counter-Clockwise | South-West | Starts bottom-left, wraps right/down. |
+| `HRCWNW` | Horizontal | Clockwise | North-West | Starts top-left, wraps right. |
+| `HRCCNW` | Horizontal | Counter-Clockwise | North-West | Starts top-left, wraps down. |
+
+---
+
+## Example: Topological Permutation
+
+Imagine a simple program: A central `Living Room` with two children: a `Kitchen` and a `Dining Room`.
+
+- **Under `VRCWEE`**: The Kitchen will dock to the East (right) of the Living Room. The sequence dictates Clockwise wrapping, so the next available space (the Dining Room) will attempt to dock to the South-East or South (below the Kitchen).
+- **Under `VRCCEE`**: The Kitchen still docks to the East. But the sequence is Counter-Clockwise, so the Dining Room wraps to the North-East or North (above the Kitchen).
+- **Under `VRCWWW`**: The Kitchen docks to the West (left).
+
+By instantly recalculating the layout using all 24 sequences (as seen in the [[Interface-Batch]] tab), HYWE generates 24 completely unique configurations of the exact same programmatic intent, ensuring a comprehensive, mathematically rigorous exploration of topological possibilities without resorting to random genetic algorithms.

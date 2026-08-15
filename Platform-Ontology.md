@@ -27,34 +27,85 @@ graph TD
 ```
 
 #### Lexel
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 The **parser and lexical interpreter** of the HYWE universe. It is responsible for parsing declarative architectural intent (such as structural strings or Base34 URLs) and extracting the semantic architectural program into a logical tree node state.
-* **Areas of Investigation:** Syntax parsing, state serialization, and declarative string evaluation.
+
+**Data Model:**
+- **Type**: Record (`LexelAttributes`, `LexelNode`, `LexelBlock`)
+- **Fields (Node)**: `Id` (string), `Area` (int), `Label` (string), `Extrusion` (float option), `Base` (string option)
+- **Fields (Attributes)**: `Sequence`, `Level`, `Base`, `Scale`, `Entry`, `OuterBoundary`, `Islands`, `Thickness`, `Width`, `Height`
+- **Invariants**: All nodes must resolve to a strict hierarchical tree grouped by Dot-notation ID.
 
 #### Hexel
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 The absolute **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid. The Hexel functions primarily as a conceptual and computational spatial unit participating in relational organization and topology generation.
-* **Areas of Investigation:** Adjacency participation, local organizational behavior, topology propagation, spatial continuity, and clustering interaction.
-* *Note: The Hexel should currently be understood as an evolving computational abstraction rather than a finalized geometric or structural system.*
+
+**Data Model:**
+- **Type**: Discriminated Union (`Hxl`)
+- **States**: 
+  - `AV` (Available: `x: int, y: int, z: int`)
+  - `RV` (Reserved: `x: int, y: int, z: int`)
+  - `EX` (Exposed/External: `x: int, y: int, z: int`)
+- **Invariants**: Hexels resolve entirely to integer coordinate systems (`x,y,z`), with layout logic strictly enforced by 24 predefined `Sqn` (Sequence) operators.
 
 #### Coxel
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is fundamentally a **collection of Hexels**, aggregating these atomic units to define distinct spatial boundaries and host nested architectures. It is associated with relational continuity, grouping behavior, and computational spatial organization.
-* **Areas of Investigation:** Relational grouping, adjacency continuity, topology propagation, organizational clustering, and nested relational behavior.
-* *Note: Rather than representing a fixed geometric object, the Coxel describes broader organizational conditions emerging from interconnected relationships. The precise distinction between Hexel and Coxel remains an active area of exploration.*
+
+**Data Model:**
+- **Type**: Record (`Cxl`)
+- **Fields**: `Name` (Prp), `Rfid` (Prp), `Size` (Prp), `Seqn` (Sqn), `Base` (Hxl), `Hxls` (Hxl[])
+- **Properties (Prp)**: `Label`, `Refid`, `Count`
+- **Invariants**: A Coxel is defined by a Base Hexel and an array of adjacent child Hexels. Spatial collisions must be resolved through topological rules.
 
 #### Goxel
 The **geometry engine** of the spatial grid. It translates aggregate Coxel relationships into strict geometric primitives. It handles line generation, polygon cleaning, graph relationship maintenance, winding normalization, and geometric area calculations.
 * **Areas of Investigation:** Deterministic geometry solving, spatial coordinate extraction, polygon evaluation, and boundary logic.
 
 #### Xyxel
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 The primitive class responsible for **planar configurations**, mapping two-dimensional relationships, orientation, and structural logic across the horizontal lattice layer. It executes integer-based boundary partitioning and produces 2D layout vectors from the underlying Goxel geometry.
-* **Areas of Investigation:** Planimetric boundary conformance, 2D layout generation, orientation mapping, and planar clustering logic.
+
+**Data Model:**
+- **Type**: Record (`LayoutContext`, `LayoutTree`)
+- **Fields**: `Seq`, `Elevation`, `Boundary`, `Islands`, `EntryFallback`, `InitialOcc`, `ScaledTree`, `Ratio`, `Parent`
+- **Invariants**: Xyxel executes "reproportioning" (scaling node areas to fit physical boundaries) and guarantees topological collision avoidance by validating Base Coxels against the boundary matrix before resolving the final 2D geometric configuration.
 
 #### Zaxel
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 The primitive class responsible for **stacked configurations**, resolving verticality, multi-level relationships, step-ups, and volumetric sequencing along the Z-axis. It reads thickness rules and layers 2D Xyxel layouts into vertically stacked 3D coordinates.
-* **Areas of Investigation:** Z-axis stacking logic, elevation mapping, vertical continuity, and 3D volume derivation.
+
+**Data Model:**
+- **Type**: Record (`BuildState`)
+- **Fields**: `Cxls`, `Bounds`, `Elvs`, `Ratio`, `RootW`, `RootH`, `RootO`, `RootI`
+- **Invariants**: Zaxel operates as a purely functional state-carrying loop over Xyxel, preserving a uniform scaling ratio across all vertical layers to ensure identical massing proportions, linking multi-story `Base` nodes to their corresponding host Coxels on lower levels.
 
 #### Nexel
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 The primitive class responsible for **nesting configurations**, governing the internal recursive mechanics, self-similar containment, and programmatic structural inclusion within parent spaces. It establishes the "Nesting Context", computing how child spaces (sub-components) are generated and bounded by a parent Coxel's boundary.
-* **Areas of Investigation:** Parent-child boundary containment, recursive topological distribution, nesting constraints, and internal layout generation.
+
+**Data Model:**
+- **Type**: Record (`NestData`)
+- **Fields**: `Marker` (string), `BaseNodeId` (string), `Attributes` (`LexelAttributes`), `Nodes` (`LexelNode list`)
+- **Invariants**: Nexel acts as a topological router, translating a parent Coxel's outer Hexel ring (`outerHxls`) into boundary constraints (`OuterStr`) before delegating internal layout generation back to the planar Xyxel engine.
 
 ### 2. Spatial Axioms (The Rules of Reality)
 

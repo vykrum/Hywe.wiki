@@ -1,5 +1,8 @@
 # Getting Started
 
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 Welcome to HYWE! Unlike traditional CAD or vector drafting tools where you manually draw floating-point lines and polygons, HYWE is a **deterministic spatial logic platform**. You do not draw shapes; instead, you declare *relationships*, and the engine computes the spatial reality.
 
 This guide acts as your launchpad into the HYWE interface. The workspace is divided into two primary sections: the **Upper Half (Input)** and the **Lower Half (Outputs & Tools)**.
@@ -19,7 +22,7 @@ The lower half of the screen contains dedicated tabs for constraining, visualizi
 * **[[Interface-Boundary]]**: Define the rigid, outer constraints (property lines, keep-out zones) that your layout must conform to.
 * **[[Interface-Layout]]**: Read the live, computed spatial canvas (Xyxel floorplans and Zaxel massing). Watch how spaces automatically reflow and reorganize to maintain adjacency constraints.
 * **[[Interface-Analysis]]**: Evaluate the organizational efficiency and performance of your generated topologies.
-* **[[Interface-Batch]]**: Simultaneously compute and evaluate all 24 deterministic topological sequences to find the most successful spatial permutations.
+* **[[Interface-Batch]]**: Simultaneously compute and evaluate all 24 deterministic topological sequences to find the most successful spatial permutations. (See **[[The-24-Sequence-Operators]]**).
 * **[[Interface-Teach]]**: Generate spatial intent narratives, apply descriptive tags, and commit your layouts to the architectural training dataset.
 * **[[Interface-Report]]**: View the exact geometric area calculations and adjacency matrices extracted from the grid.
 
