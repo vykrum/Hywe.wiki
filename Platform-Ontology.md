@@ -81,7 +81,7 @@ A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is 
 - **Type**: Record (`Cxl`)
 - **Fields**: `Name` (Prp), `Rfid` (Prp), `Size` (Prp), `Seqn` (Sqn), `Base` (Hxl), `Hxls` (Hxl[])
 - **Properties (Prp)**: `Label`, `Refid`, `Count`
-- **Canonical Definition**: A set of connected Hexels logically grouped around a root Base Hexel, constructed sequentially by a fixed topological operator.
+- **Canonical Definition**: A set of connected Hexels logically grouped around a root Base Hexel, constructed sequentially by a fixed topological operator. (Note: The computational distinction is defined by the current formal model; broader geometric and semantic interpretations remain an area of research).
 - **Invariants**: A Coxel is defined by a Base Hexel and an array of adjacent child Hexels. Spatial collisions must be resolved through topological rules.
 
 #### Goxel
@@ -129,7 +129,7 @@ The primitive class responsible for **nesting configurations**, governing the in
 An ontology must define the immutable constraints of its universe. HYWE enforces these constraints to eliminate precision drift and ensure mathematical predictability:
 
 * **Atomic Grid Constancy:** The engine rejects arbitrary floating-point coordinates. Every spatial element must resolve cleanly to the discrete, integer-based atomic Hexel lattice.
-* **Pure Mathematical Determinism:** The spatial platform relies on deterministic spatial logic and custom arithmetic. Given the same seed and structural parameters, the engine will compile identical spatial layouts every single time because the underlying atomic positions are mathematically exact.
+* **Pure Mathematical Determinism:** The spatial platform relies on deterministic spatial logic and custom arithmetic. Given identical program, sequence, level, boundary, island constraints, and engine version, HYWE produces the same discrete configuration every single time because the underlying atomic positions are mathematically exact.
 
 ### 3. Mereotopology (How Spaces Relate)
 

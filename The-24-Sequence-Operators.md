@@ -23,6 +23,8 @@ Where:
 - **$R$ (Rotation)** $= \{CW, CCW\}$ (Clockwise or Counter-Clockwise wrapping)
 - **$D$ (Directional Start)** $= \{D_1, D_2, D_3, D_4, D_5, D_6\}$ (The six available docking faces on the base Hexagon)
 
+*Symmetry Note*: There are eight possible starting zones globally (`NW, NN, NE, EE, SE, SS, SW, WW`). However, the system relies on two orientation-specific subsets to define the six available docking faces ($D$) for a given orientation. Vertical orientations use `{EE, SE, SW, WW, NW, NE}`, while Horizontal orientations use `{NN, NE, SE, SS, SW, NW}`.
+
 Therefore, the total cardinality of the operator space is:
 $$|S| = 2 \times 2 \times 6 = 24$$
 

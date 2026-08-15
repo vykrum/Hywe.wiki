@@ -66,12 +66,12 @@ HYWE distinguishes formally between different types of spatial relations. Let $A
 
 These relations are computationally distinct; adjacency does not imply connectivity.
 
-## 4. What transformation produces topology?
+## 4. What transformation produces discrete spatial topology?
 
-Topology in HYWE is the non-geometric relationship of how spaces connect, border, or contain each other.
+Discrete Spatial Topology in HYWE is the non-geometric relationship of how spaces connect, border, or contain each other.
 
 * **Layer 1 (Intent)** defines that Space A is a parent of Space B and C.
-* **Layer 2 (Topology)** translates this intent by assigning a Base Hexel to Space A, and sequentially clustering Hexels for Space B and C according to the active Sequence operator ($Q$) and the adjacency rules defined in the Coxel module. The topology is deterministic: given the exact same sequence and grid parameters, the same Hexel allocation always occurs.
+* **Layer 2 (Discrete Spatial Topology)** translates this intent by assigning a Base Hexel to Space A, and sequentially clustering Hexels for Space B and C according to the active Sequence operator ($Q$) and the adjacency rules defined in the Coxel module. The topology is deterministic: given the exact same sequence and grid parameters, the same Hexel allocation always occurs.
 
 ## 5. What transformation produces geometry?
 
