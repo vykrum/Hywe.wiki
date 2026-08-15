@@ -1,5 +1,8 @@
 # Sequence and Orientation
 
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 HYWE supports directional sequencing systems that influence how relational structures propagate spatially.
 
 These sequencing modes affect:

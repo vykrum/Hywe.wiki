@@ -1,5 +1,8 @@
 # Spatial Encoding
 
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 HYWE explores how programmatic intent may be encoded computationally through relationships, hierarchy, adjacency, and organizational logic before formal geometry is fully resolved.
 
 ---
@@ -31,7 +34,7 @@ This encodes:
 
 Current investigations focus on:
 
-- relational topology
+- discrete spatial topology
 - graph-driven organization
 - adjacency interpretation
 - deterministic configuration generation
