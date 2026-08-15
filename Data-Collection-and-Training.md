@@ -11,19 +11,24 @@ HYWE operates a continuous, deterministic data collection workflow supporting th
 
 ## 1. Data Philosophy
 
-Rather than storing heavy boundary representations (like OBJ, IFC, or DXF) or unstructured pixel matrices, HYWE captures compact, relational intent through its proprietary syntax encoding. 
+HYWE does not attempt to train generative models to produce spatial geometry "from scratch." Instead, it operates on a much cleaner experimental setup:
+
+`Deterministic candidate generation` &rarr; `Measurable features` &rarr; `Human preference data`
+
+The dataset is designed to answer a specific, highly constrained question: *Given a finite set of deterministic spatial alternatives generated from the exact same programmatic intent, which organizational configurations do humans prefer and why?*
 
 This approach enables:
+- **A constrained experimental setup**: Evaluating complete, procedurally generated topologies rather than hallucinating unstructured geometry.
 - **Lightweight representation**: Massive buildings defined in a few kilobytes of Base36 alphanumeric tokens.
 - **Deterministic regeneration**: Guaranteed identical layout recreation on any device without float drifting.
 - **Procedural variation**: A single relational intent node tree evaluated across 24 distinct topology sequences.
-- **Efficient dataset structuring**: Pure, token-dense arrays perfect for LLM and spatial AI ingestion.
+- **Efficient dataset structuring**: Pure, token-dense arrays perfect for future spatial analysis.
 
 ---
 
 ## 2. The "Teach" Interface (Input)
 
-Data collection is entirely user-driven through the interactive **Teach** interface in the HYWE editor. The goal is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space.
+Data collection is entirely user-driven through the interactive **Teach** interface in the HYWE editor. The interface acts as an active preference-collection tool, allowing designers to tag and describe *why* a specific deterministic variation is successful. The goal is to pair the designer's logical selection with a high-quality natural language description.
 
 *(For a detailed guide on how to use the Narrative Generator, Spatial Tags, and Voice Transcription tools, please see the dedicated [[Interface-Teach]] guide).*
 
@@ -83,4 +88,4 @@ Base36 is a positional numeral system using 36 as the radix. It utilizes standar
 
 ## Current Goal
 
-The current goal is to investigate whether relational programmatic intent, combined with rich ephemeral descriptors and multi-sequence caching, may contribute to alternative forms of computational spatial training data. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+The data collection pipeline is currently active, but it is strictly focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich ephemeral descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
