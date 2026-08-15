@@ -80,7 +80,7 @@ Geometry is the physical resolution of the topology into coordinates.
 * **Layer 3 (Geometry)** reads the topological Hexel allocations of a Coxel and passes them through the Goxel utility module.
 * Functions like `hxlPgn` (Hexel Polygon generation) trace the outer boundaries of the Hexel cluster.
 * Sawtooth artifacts (inherent to grid-based allocations) are removed using integer math (`removeSawtooth`).
-* Winding orders are normalized (`normalizeWinding`), resulting in a clean, absolute physical layout that can be rendered.
+* Winding orders are normalized (`normalizeWinding`), resulting in a clean physical layout that can be rendered.
 
 ## 6. What guarantees does the engine provide?
 
@@ -88,7 +88,7 @@ HYWE stratifies its claims into three distinct layers of rigor:
 
 ### Mathematical Invariants
 Properties proven from the algorithm itself.
-1. **Absolute Determinism:** 
+1. **Determinism:** 
    $$Configuration = F(P, Q, L, O, I)$$
    Given identical inputs, the function $F$ mathematically yields identical discrete topological state.
 2. **Adjacency Equivalence:** Two configurations $A$ and $B$ are considered adjacency-equivalent ($A \equiv_{adj} B$) if and only if their functional Adjacency Matrices (`cxlAdj`) are identical.

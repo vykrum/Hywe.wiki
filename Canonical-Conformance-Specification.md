@@ -9,7 +9,7 @@ This document acts as the formal specification for HYWE's deterministic guarante
 
 These properties follow necessarily from the definition of the algorithm itself.
 
-### 1. Absolute Determinism
+### 1. Determinism
 
 For any given input program $P$, sequence operator $Q$, level $L$, outer boundary $O$, and internal islands $I$, the topology resolution function $F$ must yield exactly the same discrete relational topology $C$ on every execution.
 
@@ -21,7 +21,7 @@ $$F(P, Q, L, O, I) \rightarrow C$$
 
 Two configurations $A$ and $B$ are adjacency-equivalent ($A \equiv_{adj} B$) if their connectivity matrices (shared edges/nodes) are identical.
 
-**Invariant**: Sequence operators that result in the same physical clustering arrangement must yield mathematically identical functional Adjacency Matrices (`cxlAdj`), regardless of absolute coordinate orientation.
+**Invariant**: Sequence operators that result in the same physical clustering arrangement must yield mathematically identical functional Adjacency Matrices (`cxlAdj`), regardless of global coordinate orientation.
 
 ## Implementation Invariants
 

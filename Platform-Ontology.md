@@ -7,7 +7,7 @@
 
 HYWE is not a conventional vector canvas, a floating-point drafting tool, or a wrapper for external 3D libraries. It is a **deterministic spatial logic platform** built on a strict information science ontology. Instead of storing arbitrary geometric shapes, the core engine establishes a formal framework of spatial existence, semantic intent, and topological relationships.
 
-By compiling programmatic intent into a rigid mathematical taxonomy, HYWE ensures absolute repeatability and algorithmic clarity. This ontology defines a formal, logical system of what can exist spatially and how those spaces are permitted to interact, ensuring that data structures carry inherent structural meaning.
+By compiling programmatic intent into a rigid mathematical taxonomy, HYWE ensures repeatability and algorithmic clarity. This ontology defines a formal, logical system of what can exist spatially and how those spaces are permitted to interact, ensuring that data structures carry inherent structural meaning.
 
 ---
 
@@ -60,7 +60,7 @@ The **parser and lexical interpreter** of the HYWE universe. It is responsible f
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-The absolute **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid. The Hexel functions primarily as a conceptual and computational spatial unit participating in relational organization and topology generation.
+The **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid. The Hexel functions primarily as a conceptual and computational spatial unit participating in relational organization and topology generation.
 
 **Data Model:**
 - **Type**: Discriminated Union (`Hxl`)
@@ -126,10 +126,10 @@ The primitive class responsible for **nesting configurations**, governing the in
 
 ### 2. Spatial Axioms (The Rules of Reality)
 
-An ontology must define the immutable constraints of its universe. HYWE enforces these constraints to eliminate precision drift and ensure absolute mathematical predictability:
+An ontology must define the immutable constraints of its universe. HYWE enforces these constraints to eliminate precision drift and ensure mathematical predictability:
 
 * **Atomic Grid Constancy:** The engine rejects arbitrary floating-point coordinates. Every spatial element must resolve cleanly to the discrete, integer-based atomic Hexel lattice.
-* **Pure Mathematical Determinism:** The spatial platform relies on deterministic spatial logic and custom arithmetic. Given the same seed and structural parameters, the engine will compile identical spatial layouts every single time because the underlying atomic positions are mathematically absolute.
+* **Pure Mathematical Determinism:** The spatial platform relies on deterministic spatial logic and custom arithmetic. Given the same seed and structural parameters, the engine will compile identical spatial layouts every single time because the underlying atomic positions are mathematically exact.
 
 ### 3. Mereotopology (How Spaces Relate)
 
