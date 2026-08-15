@@ -12,3 +12,6 @@
 | Distributed Analysis | Speculative |
 | Adaptive Aggregation | Speculative |
 | DFMA Integration | Conceptual |
+
+---
+*Status last reviewed: 15 August 2026*

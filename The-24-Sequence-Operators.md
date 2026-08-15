@@ -7,11 +7,23 @@ HYWE does not use randomized algorithms or stochastic solvers to generate variat
 
 By passing the exact same architectural program (Lexel tree) through each of the 24 operators, the engine computes 24 distinct, deterministic topological configurations.
 
-## The Sequence Nomenclature
+## The Formal Operator Set ($S$)
 
-A Sequence operator (represented by the `Sqn` type in the core engine) is a 6-character code that defines how adjacent spaces (Hexels and Coxels) wrap and cluster around their parent base point. 
+A Sequence Operator ($Q$) defines how adjacent spaces (Hexels and Coxels) wrap and cluster around their parent base point.
 
-The nomenclature follows a strict pattern: `[Orientation][Rotation][StartPoint]`
+The complete finite set of sequence operators ($S$) is defined as a Cartesian product of three discrete parameters:
+
+$$S = O \times R \times D$$
+
+Where:
+- **$O$ (Orientation)** $= \{V, H\}$ (Vertical or Horizontal grid alignment)
+- **$R$ (Rotation)** $= \{CW, CCW\}$ (Clockwise or Counter-Clockwise wrapping)
+- **$D$ (Directional Start)** $= \{D_1, D_2, D_3, D_4, D_5, D_6\}$ (The six available docking faces on the base Hexagon)
+
+Therefore, the total cardinality of the operator space is:
+$$|S| = 2 \times 2 \times 6 = 24$$
+
+Any valid sequence operator $Q \in S$ is represented in the syntax by a 6-character code (e.g., `VRCWEE`), strictly enforcing one of these 24 possible topological routing behaviors.
 
 ### 1. Orientation (V or H)
 Determines the primary orientation of the underlying grid.

@@ -8,7 +8,7 @@ The input domain consists of a declarative, hierarchical expression of architect
 
 **Input Variables:**
 - **Program:** A hierarchical list of spaces declared via Lexel nodes (e.g., `(ID/Area/Label/Extrusion/B=Base)`).
-- **Sequence ($Q$):** A predefined topological permutation (one of 24 operators) that dictates the order in which adjacent spaces wrap or cluster.
+- **Sequence Operator ($Q$):** A topological sequence operator from the finite set $S$ ($Q \in S$) that dictates the order in which adjacent spaces wrap or cluster.
 - **Level ($L$):** The vertical tier or elevation index.
 - **Constraints ($O, I$):** The outer boundary and internal islands, represented as strings of coordinates.
 
@@ -63,21 +63,62 @@ Geometry is the physical resolution of the topology into coordinates.
 
 HYWE provides several absolute guarantees:
 
-1. **Integer Constancy:** The core engine operations (including polygon evaluation, cross-products, and adjacency tracking) are executed entirely using integers or discretized states. This completely eliminates floating-point drift and guarantees precision.
+1. **Integer Constancy:** Core topological operations (including polygon evaluation, cross-products, and adjacency tracking) use integer/discrete arithmetic, eliminating floating-point rounding error from those specific operations.
 2. **Absolute Determinism:** 
    $$Configuration = F(P, Q, L, O, I)$$
-   Given identical inputs, the engine will produce byte-identical topological outputs every single time.
-3. **Equivalence Relation:** Two configurations $A$ and $B$ are considered topologically equivalent ($A \equiv B$) if and only if their functional Adjacency Matrices (`cxlAdj`) are identical, regardless of minor geometric variations in outer boundary rendering.
+   Given identical inputs and engine version, the core engine produces identical topological state every single time.
+3. **Adjacency Equivalence:** Two configurations $A$ and $B$ are considered adjacency-equivalent ($A \equiv_{adj} B$) if and only if their functional Adjacency Matrices (`cxlAdj`) are identical. Note: this captures relational connectivity, but not necessarily full topological equivalence (which would include hierarchical containment and absolute boundary orientation).
 
 ---
 
-## 6. Worked Example
+## 6. Computational Trace (Worked Example)
 
-**1. Architectural Intent:** A single Level (`L0`) housing a primary container (`1`) which nests a smaller room (`1.1`).
-**2. HYWE syntax:** `(Q=VRCWEE/L=0) (1/100/Main) (1.1/30/SubRoom)`
-**3. Lexel tree:** The Lexel parser evaluates the string and constructs a tree with node `1` as the parent and `1.1` as the child, attaching the `VRCWEE` sequence and level `0`.
-**4. Hexel/Coxel topology:** `Coxel.fs` allocates a Base Hexel for `1`. It computes its cluster, then hands the child `1.1` off to `Nexel`.
-**5. Xyxel configuration:** `Xyxel` evaluates the total area (130) against the parent boundaries, establishes the exact bounding parameters, and scales the area ratios.
-**6. Nexel nesting:** `Nexel` determines the interior boundary of `1` and forces `1.1` to route its layout strictly inside `1`'s footprint.
-**7. Zaxel massing:** `Zaxel` evaluates the thickness constraints and creates the 3D volume parameters.
-**8. Analysis:** *(Currently an area of active theoretical research - a future unified evaluation function will score the layout's adjacency and circulation efficiency).*
+To illustrate the deterministic transformation from syntax to massing, consider a program with a primary container housing a smaller nested room.
+
+**1. INPUT (Architectural Intent)**
+```text
+(Q=VRCWEE/L=0)
+(1/100/Main)
+(1.1/30/SubRoom/3.0/B=1)
+```
+
+**2. LEXEL (Parser)**
+The `Lexel` engine constructs a rooted relational tree containing the active sequence $Q \in S$ and level $L$:
+```text
+Tree:
+1 (Area: 100, Extrusion: None)
+└── 1.1 (Area: 30, Extrusion: 3.0)
+Context: Q = VRCWEE, L = 0
+```
+
+**3. XYXEL / NEXEL (Constraint Mapping)**
+`Xyxel` evaluates the total unconstrained area against physical boundaries, while `Nexel` registers `1` as the bounding constraint for `1.1`.
+
+**4. HEXEL / COXEL (Topology Allocation)**
+`Coxel.fs` allocates discrete integer coordinates. Using the `VRCWEE` sequence operator, `1` is anchored and wrapped. `1.1` is anchored inside the boundary of `1`.
+```text
+Coxel(1): Base = AV(0,0,0), Hxls = [AV(0,0,0), AV(2,0,0), ...]
+Coxel(1.1): Base = AV(2,2,0), Hxls = [AV(2,2,0), ...]
+```
+
+**5. ADJACENCY MATRIX**
+The engine computes connectivity based on shared edges.
+```text
+cxlAdj: [ Main ↔ SubRoom ]
+```
+
+**6. GOXEL (Geometry Resolution)**
+The discrete integer coordinates are converted into 2D vectorized boundaries using `hxlPgn` and winding normalization.
+```text
+Polygon(1): [(0,2), (4,4), (4,0), ...]
+Polygon(1.1): [(2,4), (4,5), (4,3), ...]
+```
+
+**7. ZAXEL (Massing)**
+Extrusion parameters are read, transforming the 2D polygon footprint into 3D bounding boxes.
+```text
+Z-Massing(1.1): Z_Base = 0.0, Z_Height = 3.0
+```
+
+**8. ANALYSIS**
+*(Currently an area of active theoretical research - a future unified evaluation function will score the layout's adjacency and circulation efficiency against the computed Adjacency Matrix).*

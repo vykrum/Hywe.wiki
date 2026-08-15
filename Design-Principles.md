@@ -20,7 +20,7 @@ Spatial organization is explored through adjacency, sequence, and relational con
 
 ## Syntax as Source of Truth
 
-The system treats syntax as the primary encoding layer from which organizational behavior and spatial configurations emerge.
+Architectural intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (such as sequence operators and boundary definitions).
 
 ---
 
