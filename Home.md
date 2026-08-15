@@ -30,10 +30,10 @@ Rather than beginning with fixed geometry, HYWE explores how architectural inten
 ---
 
 ## 03 — Computational Engine
-*The underlying formal models and deterministic architecture.*
-
+How the system processes intent into topology and geometry.
 - [[HYWE-Formal-Model]]
 - [[Technical-Architecture-Expanded]]
+- [[HYWE-Guarantees-and-Non-Guarantees]]
 - [[Structural-Logic]]
 
 ---

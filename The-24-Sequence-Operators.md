@@ -5,7 +5,7 @@
 
 HYWE does not use randomized algorithms or stochastic solvers to generate variations of a floorplan. Instead, the engine relies on a strict topological permutation sweep consisting of **24 Sequence Operators**.
 
-By passing the exact same architectural program (Lexel tree) through each of the 24 operators, the engine computes 24 distinct, deterministic topological configurations.
+By passing the exact same architectural program (Lexel tree) through each of the 24 operators, the engine computes **up to 24 distinct** deterministic topological configurations, depending on the complexity of the input program.
 
 ## The Formal Operator Set ($S$)
 
@@ -90,4 +90,4 @@ Imagine a simple program: A central `Living Room` with two children: a `Kitchen`
 - **Under `VRCCEE`**: The Kitchen still docks to the East. But the sequence is Counter-Clockwise, so the Dining Room wraps to the North-East or North (above the Kitchen).
 - **Under `VRCWWW`**: The Kitchen docks to the West (left).
 
-By instantly recalculating the layout using all 24 sequences (as seen in the [[Interface-Batch]] tab), HYWE generates 24 completely unique configurations of the exact same programmatic intent, ensuring a comprehensive, mathematically rigorous exploration of topological possibilities without resorting to random genetic algorithms.
+By instantly recalculating the layout using all 24 sequences (as seen in the [[Interface-Batch]] tab), HYWE generates **up to 24 completely unique** configurations of the exact same programmatic intent, ensuring a comprehensive, mathematically rigorous exploration of topological possibilities without resorting to random genetic algorithms.

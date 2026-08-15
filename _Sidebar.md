@@ -14,6 +14,7 @@
 ### 03 — Computational Engine
 - [[HYWE-Formal-Model]]
 - [[Technical-Architecture-Expanded]]
+- [[HYWE-Guarantees-and-Non-Guarantees]]
 - [[Structural-Logic]]
 
 ### 04 — Algorithms
