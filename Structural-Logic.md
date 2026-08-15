@@ -1,5 +1,8 @@
 # Structural Logic
 
+> [!NOTE]
+> **Status:** RESEARCH
+
 HYWE currently does not implement structural analysis or engineering validation systems.
 
 However, future research directions may investigate whether relational spatial organization can also support distributed structural interpretation.

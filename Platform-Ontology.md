@@ -16,14 +16,27 @@ The core engine operates on a strict separation from the user interface. While f
 
 In traditional CAD, a wall or a room is a collection of fluid, arbitrary coordinates. In HYWE, space is discretized into foundational, integer-based structural classes that define a strict generational lineage:
 
-```mermaid
-graph TD
-    L["Lexel (Parser / Interpreter)"] --> H
-    H["Hexel (Atomic Unit)"] --> C["Coxel (Aggregation)"]
-    C --> G["Goxel (Geometry Engine)"]
-    G --> X["Xyxel (Planar Configurations)"]
-    G --> Z["Zaxel (Stacked Configurations)"]
-    G --> N["Nexel (Nesting Configurations)"]
+```text
+DESIGNER
+   │
+   ▼
+Intent / Program
+   │
+   ▼
+Lexel ─── parses meaning
+   │
+   ▼
+Hexel ─── discrete spatial atoms
+   │
+   ▼
+Coxel ─── spatial groups
+   │
+   ├── Xyxel ── 2D
+   ├── Nexel ── nesting
+   └── Zaxel ── 3D
+   │
+   ▼
+Geometry / Massing
 ```
 
 #### Lexel

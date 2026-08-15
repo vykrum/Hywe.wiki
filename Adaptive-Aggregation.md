@@ -1,5 +1,8 @@
 # Adaptive Aggregation
 
+> [!NOTE]
+> **Status:** SPECULATIVE
+
 Adaptive Aggregation is an experimental research direction within HYWE investigating how spatial organization may evolve through relational interaction rather than fixed composition.
 
 This area remains speculative and is not currently implemented as a finalized system.

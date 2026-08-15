@@ -7,6 +7,9 @@ HYWE does not use randomized algorithms or stochastic solvers to generate variat
 
 By passing the exact same architectural program (Lexel tree) through each of the 24 operators, the engine computes **up to 24 distinct** deterministic topological configurations, depending on the complexity of the input program.
 
+> [!NOTE]
+> The performance and behavioral characteristics of these operators (such as expected Compactness and Adjacency Satisfaction against canonical topologies) are continuously evaluated and tracked by the `BenchmarkTests` suite.
+
 ## The Formal Operator Set ($S$)
 
 A Sequence Operator ($Q$) defines how adjacent spaces (Hexels and Coxels) wrap and cluster around their parent base point.

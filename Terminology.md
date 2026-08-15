@@ -49,3 +49,16 @@ The volumetric stacking layer responsible for vertical spatial aggregation and m
 ## Hynteract
 
 The data ingestion and dataset contribution framework supporting training data generation.
+
+---
+
+## Relational Types
+
+To accurately reason about spatial architecture, HYWE formally distinguishes between different types of relationships:
+
+* **Adjacency**: A physically neighboring relationship between two discrete units (e.g., shared boundaries).
+* **Connectivity**: A traversable relationship between spaces (e.g., doors, corridors).
+* **Flow**: A directed or weighted movement relationship (e.g., expected circulation patterns).
+* **Visibility**: A perceptual relationship (e.g., lines of sight between rooms).
+* **Containment**: A parent/child spatial relationship (handled via Nexel).
+* **Hierarchy**: A programmatic or organizational relationship (handled via Lexel).

@@ -12,13 +12,21 @@ The HYWE core engine explicitly guarantees the following properties when evaluat
 4. **Hierarchical interpretation:** A nested child node in the syntax will strictly be routed to exist within the boundary footprint of its parent node.
 5. **Reproducibility:** Given identical inputs (Program, Sequence, Level, Boundary, Islands) and an identical engine version, the engine will produce the exact same discrete topological state.
 
+> [!NOTE]
+> These core guarantees are continuously mathematically proven by the `ConformanceTests` suite, which explicitly verifies the engine's Absolute Determinism across multiple runs and its Integer Constancy (exact one-to-one area scaling mapping without rounding loss).
+
 ## What is NOT Guaranteed
 
 HYWE currently makes no claims regarding the following properties:
 
 1. **24 unique outputs for every input:** The 24 Sequence Operators will not necessarily yield 24 *unique* topological configurations. For simple programs with few nodes, multiple sequence operators may result in the exact same adjacency matrix.
 2. **Architectural optimality:** The engine produces geometrically valid layouts based on intent, but it does not guarantee that the result is the "best" or most efficient layout for human habitation.
-3. **Continuous geometric exactness:** While the discrete integer grid is mathematically exact, transforming that grid into 2D vectorized boundaries introduces unavoidable discretization approximation relative to true continuous geometry.
+3. **Continuous geometric exactness:** While the discrete integer grid is mathematically exact, transforming that grid into 2D vectorized boundaries introduces unavoidable discretization approximation relative to true continuous geometry. Certain architectural phenomena cannot be represented naturally by the lattice, such as:
+   - Diagonal or curved circulation and walls
+   - Irregular or non-orthogonal room proportions
+   - Radial spatial organizations
+   - Organic site boundaries
+   - Fine-grained furniture-scale constraints and turning radii
 4. **Structural validity:** The engine calculates topology and massing but performs no physics or structural load-bearing analysis.
 5. **Circulation quality:** Passageways and adjacencies are mapped, but the *quality* or code-compliance of that circulation is not evaluated.
 6. **Universal feasibility:** The generated layout may be topologically correct while remaining practically unbuildable due to site context or material constraints.
