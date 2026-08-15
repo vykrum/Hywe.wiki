@@ -84,13 +84,23 @@ Geometry is the physical resolution of the topology into coordinates.
 
 ## 6. What guarantees does the engine provide?
 
-HYWE provides several absolute guarantees:
+HYWE stratifies its claims into three distinct layers of rigor:
 
-1. **Integer Constancy:** Core topological operations (including polygon evaluation, cross-products, and adjacency tracking) use integer/discrete arithmetic, eliminating floating-point rounding error from those specific operations.
-2. **Absolute Determinism:** 
+### Mathematical Invariants
+Properties proven from the algorithm itself.
+1. **Absolute Determinism:** 
    $$Configuration = F(P, Q, L, O, I)$$
-   Given identical inputs and engine version, HYWE produces identical discrete topological state. Any canonical serialization applied to that state will produce byte-identical representations.
-3. **Adjacency Equivalence:** Two configurations $A$ and $B$ are considered adjacency-equivalent ($A \equiv_{adj} B$) if and only if their functional Adjacency Matrices (`cxlAdj`) are identical. Note: this captures relational connectivity, but not necessarily full topological equivalence (which would include hierarchical containment and absolute boundary orientation).
+   Given identical inputs, the function $F$ mathematically yields identical discrete topological state.
+2. **Adjacency Equivalence:** Two configurations $A$ and $B$ are considered adjacency-equivalent ($A \equiv_{adj} B$) if and only if their functional Adjacency Matrices (`cxlAdj`) are identical.
+
+### Implementation Invariants
+Properties verified by conformance tests across the tested input space.
+1. **Integer Constancy:** Core topological operations execute using integer math, eliminating floating-point rounding error.
+2. **Collision Avoidance:** Two Coxels on the same level will never claim the same underlying Hexel coordinate.
+
+### System-Level Guarantees
+Properties of the complete pipeline under stated version/configuration conditions.
+1. **Reproducibility:** Given identical inputs and an identical engine version, the system will produce byte-identical canonical serializations.
 
 ---
 
