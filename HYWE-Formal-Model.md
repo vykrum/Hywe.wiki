@@ -10,7 +10,7 @@ The input domain consists of a declarative, hierarchical expression of architect
 - **Program:** A hierarchical list of spaces declared via Lexel nodes (e.g., `(ID/Area/Label/Extrusion/B=Base)`).
 - **Sequence Operator ($Q$):** A topological sequence operator from the finite set $S$ ($Q \in S$) that dictates the order in which adjacent spaces wrap or cluster.
 - **Level ($L$):** The vertical tier or elevation index.
-- **Constraints ($O, I$):** The outer boundary and internal islands, represented as strings of coordinates.
+- **Constraints ($O, I$):** The semantic physical boundary ($O : Boundary$) and internal exclusions ($I : Set<Boundary>$) within which the topology must route.
 
 *Mathematically:*
 $Input = F(P, Q, L, O, I)$ where $P$ is a rooted tree of Lexel nodes.
@@ -22,7 +22,7 @@ The system does not represent spaces as floating-point polygons. It discretizes 
 ### Lexel (The Parser)
 - **State**: A structured `LexelBlock` consisting of parsed properties.
 - **Fields**: `Sequence`, `Level`, `Base`, `Scale`, `Entry`, `OuterBoundary`, `Islands`.
-- **Node**: `{ Id, Area, Label, Extrusion, Base }`
+- **Node**: `{ Id, RequestedAreaWeight, Label, Extrusion, Base }`
 
 ### Coxel (The Topological Cluster)
 - **State**: An aggregation of Hexels around a Base Hexel.
@@ -66,7 +66,7 @@ HYWE provides several absolute guarantees:
 1. **Integer Constancy:** Core topological operations (including polygon evaluation, cross-products, and adjacency tracking) use integer/discrete arithmetic, eliminating floating-point rounding error from those specific operations.
 2. **Absolute Determinism:** 
    $$Configuration = F(P, Q, L, O, I)$$
-   Given identical inputs and engine version, the core engine produces identical topological state every single time.
+   Given identical inputs and engine version, HYWE produces identical discrete topological state. Any canonical serialization applied to that state will produce byte-identical representations.
 3. **Adjacency Equivalence:** Two configurations $A$ and $B$ are considered adjacency-equivalent ($A \equiv_{adj} B$) if and only if their functional Adjacency Matrices (`cxlAdj`) are identical. Note: this captures relational connectivity, but not necessarily full topological equivalence (which would include hierarchical containment and absolute boundary orientation).
 
 ---
@@ -86,13 +86,13 @@ To illustrate the deterministic transformation from syntax to massing, consider 
 The `Lexel` engine constructs a rooted relational tree containing the active sequence $Q \in S$ and level $L$:
 ```text
 Tree:
-1 (Area: 100, Extrusion: None)
-└── 1.1 (Area: 30, Extrusion: 3.0)
+1 (ReqAreaWeight: 100, Extrusion: None)
+└── 1.1 (ReqAreaWeight: 30, Extrusion: 3.0)
 Context: Q = VRCWEE, L = 0
 ```
 
 **3. XYXEL / NEXEL (Constraint Mapping)**
-`Xyxel` evaluates the total unconstrained area against physical boundaries, while `Nexel` registers `1` as the bounding constraint for `1.1`.
+`Xyxel` evaluates the total unconstrained requested area against the physical boundaries ($O, I$), reproportioning the weights into $A_{realized}$, while `Nexel` registers `1` as the bounding constraint for `1.1`.
 
 **4. HEXEL / COXEL (Topology Allocation)**
 `Coxel.fs` allocates discrete integer coordinates. Using the `VRCWEE` sequence operator, `1` is anchored and wrapped. `1.1` is anchored inside the boundary of `1`.

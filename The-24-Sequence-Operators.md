@@ -25,6 +25,17 @@ $$|S| = 2 \times 2 \times 6 = 24$$
 
 Any valid sequence operator $Q \in S$ is represented in the syntax by a 6-character code (e.g., `VRCWEE`), strictly enforcing one of these 24 possible topological routing behaviors.
 
+### Operator Semantics
+
+Functionally, each operator $Q$ acts as a pure transformation dictating the ordered traversal of adjacent discrete nodes. 
+Conceptually:
+$$Q: (BaseCoordinate, OccupiedSet, Orientation) \rightarrow OrderedCandidates$$
+
+When evaluating a new child space against a parent, the operator $Q$ defines:
+1. **Starting coordinate**: The initial preferred docking face on the parent grid.
+2. **Traversal direction**: The strict wrapping rule (CW or CCW) for iterating through available neighbors.
+3. **Collision behavior**: If the candidate coordinate is in the `OccupiedSet`, $Q$ advances to the next face in the ordered sequence.
+
 ### 1. Orientation (V or H)
 Determines the primary orientation of the underlying grid.
 - **V (Vertical):** Hexagons are oriented with flat tops and bottoms.
