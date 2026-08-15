@@ -1,6 +1,6 @@
 # Technical Architecture Expanded
 
-HYWE is structured as a deterministic computational pipeline transforming architectural intent into spatial organization.
+HYWE is structured as a deterministic computational pipeline transforming programmatic intent into spatial organization.
 
 ---
 

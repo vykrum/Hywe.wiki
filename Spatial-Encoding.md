@@ -1,6 +1,6 @@
 # Spatial Encoding
 
-HYWE explores how architectural intent may be encoded computationally through relationships, hierarchy, adjacency, and organizational logic before formal geometry is fully resolved.
+HYWE explores how programmatic intent may be encoded computationally through relationships, hierarchy, adjacency, and organizational logic before formal geometry is fully resolved.
 
 ---
 

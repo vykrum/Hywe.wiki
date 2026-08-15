@@ -1,5 +1,8 @@
 # Open Problems
 
+> [!NOTE]
+> **Status:** RESEARCH
+
 HYWE is an evolving research framework and many fundamental questions remain unresolved.
 
 ---
@@ -10,7 +13,9 @@ Can mathematically coherent organizational systems consistently produce inhabita
 
 A fundamental open problem is that **relational and topological coherence is not equivalent to architectural quality**. A generated layout can be mathematically valid, collision-free, and deterministic while remaining a poor architectural design. 
 
-To bridge this gap, HYWE is developing formal evaluation functions through continuous testing. Tools like the `BenchmarkTests` suite serve as our experimental instrument—measuring Compactness, Adjacency Satisfaction, and Circulation against the 24 Sequence Operators across canonical architectural problems. Identifying measurable quality metrics (e.g., flow, visibility) to score these valid configurations remains our highest priority.
+To bridge this gap, HYWE is developing formal evaluation functions through continuous testing. The goal is to define an explicit scoring function:
+$$Score(C | P, O, I)$$
+measuring how well a deterministic topology ($C$) satisfies the program ($P$), boundaries ($O$), and islands ($I$). Tools like the `BenchmarkTests` suite serve as our experimental instrument—measuring Compactness, Adjacency Satisfaction, and Circulation against the 24 Sequence Operators ($S$) across canonical architectural problems. The operators provide an experimentally controlled candidate set. Identifying measurable quality metrics (e.g., flow, visibility) to score these valid configurations remains our highest priority.
 
 ---
 

@@ -3,7 +3,7 @@
 Data collection in HYWE is entirely user-driven through the interactive **Teach** tab. The goal of this interface is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space, contributing to the HYWE architectural training dataset.
 
 ## 1. Abstract & Spatial Tags
-When designing a layout, the user categorizes their architectural intent using descriptive tags directly in the interface:
+When designing a layout, the user categorizes their programmatic intent using descriptive tags directly in the interface:
 * **Scale**: *Layout, Building, Masterplan*
 * **Typology**: *Residential, Commercial, Institutional*
 * **Flow**: *Sequential, Radial, Hierarchical*

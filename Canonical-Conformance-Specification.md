@@ -1,0 +1,39 @@
+# Canonical Conformance Specification
+
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
+This document acts as the formal specification for HYWE's deterministic guarantees. It defines the invariants that must hold for every valid input, which the `ConformanceTests` suite continuously verifies.
+
+## 1. Absolute Determinism
+
+For any given input program $P$, sequence operator $Q$, level $L$, outer boundary $O$, and internal islands $I$, the topology resolution function $F$ must yield exactly the same discrete relational topology $C$ on every execution.
+
+$$F(P, Q, L, O, I) \rightarrow C$$
+
+**Invariant**: Identical inputs evaluated on the same engine version must result in byte-identical canonical serializations of the spatial state.
+
+## 2. Integer Constancy
+
+All core topological operations, boundary generation, and bounding-box mapping must execute using discrete integer arithmetic to avoid floating-point drift. 
+
+**Invariant**: For every Coxel $C_i$, the physical area $A(C_i)$ computed from its geometric polygon must strictly equal the topological area assigned by the `Xyxel` layout reproportioning, scaled by the global coordinate multiplier, without rounding error.
+
+## 3. Collision Avoidance
+
+The topological state is built on the atomic `Hexel` grid.
+
+**Invariant**: Let $H(C_i)$ denote the set of Hexels occupied by Coxel $C_i$. For any two distinct Coxels $C_i, C_j$ on the same level $L$:
+$$H(C_i) \cap H(C_j) = \emptyset$$
+
+## 4. Hierarchical Containment
+
+Nested spaces (handled via `Nexel`) are generated within the physical boundary constraint of their parent.
+
+**Invariant**: If $C_j$ is a child of $C_i$ ($C_j \subset C_i$), then all continuous geometric points bounded by $C_j$'s outer polygon must be contained strictly within or on the outer polygon of $C_i$.
+
+## 5. Adjacency Equivalence
+
+Two configurations $A$ and $B$ are adjacency-equivalent ($A \equiv_{adj} B$) if their connectivity matrices (shared edges/nodes) are identical.
+
+**Invariant**: Sequence operators that result in the same physical clustering arrangement must yield mathematically identical functional Adjacency Matrices (`cxlAdj`), regardless of absolute coordinate orientation.

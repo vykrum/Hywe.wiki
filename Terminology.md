@@ -1,5 +1,8 @@
 # Terminology
 
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 This page provides brief definitions for evolving terminology within HYWE.
 
 ---
@@ -56,9 +59,9 @@ The data ingestion and dataset contribution framework supporting training data g
 
 To accurately reason about spatial architecture, HYWE formally distinguishes between different types of relationships:
 
-* **Adjacency**: A physically neighboring relationship between two discrete units (e.g., shared boundaries).
-* **Connectivity**: A traversable relationship between spaces (e.g., doors, corridors).
-* **Flow**: A directed or weighted movement relationship (e.g., expected circulation patterns).
-* **Visibility**: A perceptual relationship (e.g., lines of sight between rooms).
-* **Containment**: A parent/child spatial relationship (handled via Nexel).
-* **Hierarchy**: A programmatic or organizational relationship (handled via Lexel).
+* **Adjacency ($A \sim B$)**: A physically neighboring relationship between two discrete units (e.g., shared boundaries).
+* **Connectivity ($A \leftrightarrow B$)**: A traversable relationship between spaces (e.g., doors, corridors). Adjacency does not imply connectivity.
+* **Flow ($A \xrightarrow{w} B$)**: A directed or weighted movement relationship (e.g., expected circulation patterns).
+* **Visibility ($A \rightleftharpoons B$)**: A perceptual relationship (e.g., lines of sight between rooms).
+* **Containment ($A \subset B$)**: A parent/child spatial relationship (handled via Nexel).
+* **Hierarchy ($A < B$)**: A programmatic or organizational relationship (handled via Lexel).

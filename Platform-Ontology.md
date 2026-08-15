@@ -1,10 +1,13 @@
 # Platform Ontology
 
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 ## Overview
 
 HYWE is not a conventional vector canvas, a floating-point drafting tool, or a wrapper for external 3D libraries. It is a **deterministic spatial logic platform** built on a strict information science ontology. Instead of storing arbitrary geometric shapes, the core engine establishes a formal framework of spatial existence, semantic intent, and topological relationships.
 
-By compiling architectural intent into a rigid mathematical taxonomy, HYWE ensures absolute repeatability and algorithmic clarity. This ontology defines a formal, logical system of what can exist spatially and how those spaces are permitted to interact, ensuring that data structures carry inherent structural meaning.
+By compiling programmatic intent into a rigid mathematical taxonomy, HYWE ensures absolute repeatability and algorithmic clarity. This ontology defines a formal, logical system of what can exist spatially and how those spaces are permitted to interact, ensuring that data structures carry inherent structural meaning.
 
 ---
 
@@ -44,7 +47,7 @@ Geometry / Massing
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-The **parser and lexical interpreter** of the HYWE universe. It is responsible for parsing declarative architectural intent (such as structural strings or Base34 URLs) and extracting the semantic architectural program into a logical tree node state.
+The **parser and lexical interpreter** of the HYWE universe. It is responsible for parsing declarative programmatic intent (such as structural strings or Base34 URLs) and extracting the semantic architectural program into a logical tree node state.
 
 **Data Model:**
 - **Type**: Record (`LexelAttributes`, `LexelNode`, `LexelBlock`)
@@ -78,6 +81,7 @@ A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is 
 - **Type**: Record (`Cxl`)
 - **Fields**: `Name` (Prp), `Rfid` (Prp), `Size` (Prp), `Seqn` (Sqn), `Base` (Hxl), `Hxls` (Hxl[])
 - **Properties (Prp)**: `Label`, `Refid`, `Count`
+- **Canonical Definition**: A set of connected Hexels logically grouped around a root Base Hexel, constructed sequentially by a fixed topological operator.
 - **Invariants**: A Coxel is defined by a Base Hexel and an array of adjacent child Hexels. Spatial collisions must be resolved through topological rules.
 
 #### Goxel

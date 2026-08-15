@@ -83,4 +83,4 @@ Base36 is a positional numeral system using 36 as the radix. It utilizes standar
 
 ## Current Goal
 
-The current goal is to investigate whether relational architectural intent, combined with rich ephemeral descriptors and multi-sequence caching, may contribute to alternative forms of computational spatial training data. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+The current goal is to investigate whether relational programmatic intent, combined with rich ephemeral descriptors and multi-sequence caching, may contribute to alternative forms of computational spatial training data. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.

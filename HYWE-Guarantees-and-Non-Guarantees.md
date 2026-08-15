@@ -1,5 +1,8 @@
 # HYWE Guarantees & Non-Guarantees
 
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
 As an experimental spatial computing engine, HYWE provides a very specific set of mathematical and computational guarantees. It is equally important to understand what the engine does *not* currently guarantee, in order to clearly separate its deterministic topological solver from broader architectural requirements.
 
 ## What is Guaranteed
@@ -13,7 +16,7 @@ The HYWE core engine explicitly guarantees the following properties when evaluat
 5. **Reproducibility:** Given identical inputs (Program, Sequence, Level, Boundary, Islands) and an identical engine version, the engine will produce the exact same discrete topological state.
 
 > [!NOTE]
-> These core guarantees are continuously mathematically proven by the `ConformanceTests` suite, which explicitly verifies the engine's Absolute Determinism across multiple runs and its Integer Constancy (exact one-to-one area scaling mapping without rounding loss).
+> `ConformanceTests` suite continuously verifies these invariants across the tested input space, including the engine's Absolute Determinism across multiple runs and its Integer Constancy (exact one-to-one area scaling mapping without rounding loss). Formal mathematical proofs for specific invariants are detailed in the `Canonical-Conformance-Specification`.
 
 ## What is NOT Guaranteed
 

@@ -1,6 +1,9 @@
 # Spatial Syntax
 
-HYWE uses a lightweight relational syntax to describe architectural intent through hierarchy, adjacency, and organizational relationships.
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
+HYWE uses a lightweight relational syntax to describe programmatic intent through hierarchy, adjacency, and organizational relationships.
 
 The syntax does not directly define geometry. Instead, it establishes computational relationships from which spatial configurations may emerge.
 
@@ -13,14 +16,15 @@ To accommodate varying levels of detail, the HYWE parser (Lexel) accepts three f
 ### 1. Minimal Syntax
 Used for rapid programmatic sketching where only the core hierarchy is needed.
 ```
-(ID / Area / Label)
+(ID / RequestedAreaWeight / Label)
 ```
 *Example:* `(1 / 100 / LivingRoom)`
+- **RequestedAreaWeight:** Represents relative weight, not necessarily exact square units. Xyxel reproportions weights to fit the physical boundary area.
 
 ### 2. Extended Syntax
 Used when specific 3D volume or nested containment rules must be established.
 ```
-(ID / Area / Label / Extrusion / B=Base)
+(ID / RequestedAreaWeight / Label / Extrusion / B=Base)
 ```
 *Example:* `(1.1 / 30 / Kitchen / 3.0 / B=1)`
 - **Extrusion (Optional):** Defines Z-axis thickness.
@@ -49,4 +53,4 @@ Which reads: *On level 0, using the Vertical-Clockwise-East operator, create a 1
 
 ## Syntax Philosophy
 
-Architectural intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (Sequence Operators and Boundaries).
+programmatic intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (Sequence Operators and Boundaries).

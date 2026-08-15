@@ -1,10 +1,13 @@
 # HYWE Formal Model
 
-This document outlines the strict mathematical and computational model that drives the HYWE engine. It answers the fundamental questions of how architectural intent is formally evaluated, how topology is computed deterministically, and what guarantees the system provides.
+> [!NOTE]
+> **Status:** IMPLEMENTED
+
+This document outlines the strict mathematical and computational model that drives the HYWE engine. It answers the fundamental questions of how programmatic intent is formally evaluated, how topology is computed deterministically, and what guarantees the system provides.
 
 ## 1. What is the Input?
 
-The input domain consists of a declarative, hierarchical expression of architectural intent, defined through the **HYWE Syntax**.
+The input domain consists of a declarative, hierarchical expression of programmatic intent (a relational specification), defined through the **HYWE Syntax**.
 
 **Input Variables:**
 - **Program:** A hierarchical list of spaces declared via Lexel nodes (e.g., `(ID/Area/Label/Extrusion/B=Base)`).
@@ -23,34 +26,54 @@ The system does not represent spaces as floating-point polygons. It discretizes 
 - **State**: A structured `LexelBlock` consisting of parsed properties.
 - **Fields**: `Sequence`, `Level`, `Base`, `Scale`, `Entry`, `OuterBoundary`, `Islands`.
 - **Node**: `{ Id, RequestedAreaWeight, Label, Extrusion, Base }`
+- **Invariants**: Represents the raw relational specification tree. Must resolve to a strictly hierarchical tree grouped by Dot-notation ID.
+
+### Hexel (The Atomic Unit)
+- **State**: `AV` (Available), `RV` (Reserved), or `EX` (Exposed).
+- **Invariants**: The fundamental indivisible unit of spatial discretization, anchoring the system to an integer grid without floating-point coordinates.
 
 ### Coxel (The Topological Cluster)
-- **State**: An aggregation of Hexels around a Base Hexel.
+- **State**: An aggregation of Hexels around a single Base Hexel.
 - **Fields**: `{ Name, Rfid, Size, Seqn, Base, Hxls }`
+- **Canonical Definition**: A set of connected Hexels logically grouped around a root Base Hexel, constructed sequentially by a fixed topological operator ($Q$).
 - **Invariants**: A Coxel cannot occupy Hexels already claimed by another Coxel on the same level (Collision Avoidance). Its topology is strictly guided by the active Sequence ($Q$).
 
 ### Goxel (The Geometric Engine)
-Unlike Lexel or Coxel, the Goxel layer does not retain stateful objects. Instead, it acts as a functional utility module mapping Hexel/Coxel coordinates into standard 2D vector geometry using integer-based operations (winding normalization, collinear point removal, area checking).
+- **State**: Stateless functional utility.
+- **Invariants**: Maps discrete integer Hexel/Coxel coordinates into standard 2D vector geometry using purely integer-based boundary tracing, preventing floating-point drift at the topological boundary.
 
 ### Xyxel (Planar Configurations)
 - **State**: A computed `LayoutContext` defining the boundaries and constraints.
-- **Invariants**: Scales node areas to fit physical boundaries (reproportioning) and resolves 2D layout geometry.
+- **Invariants**: Reproportions requested node area weights to fit physical boundaries exactly and resolves 2D layout geometry deterministically.
 
 ### Nexel (Nested Configurations)
-- **State**: A topological router mapping parent Coxel outer boundaries into nested child bounding constraints.
+- **State**: A topological router mapping parent Coxel boundaries into nested child constraints.
+- **Invariants**: Enforces strict hierarchical spatial containment ($Child \subset Parent$).
 
 ### Zaxel (Stacked Configurations)
 - **State**: A purely functional state loop carrying `BuildState` across multiple levels.
-- **Invariants**: Preserves uniform scaling across floors to maintain volumetric logic.
+- **Invariants**: Preserves uniform scaling and relational continuity across floors to maintain massing volumetric logic.
 
-## 3. What transformation produces topology?
+## 3. The Relation Algebra
+
+HYWE distinguishes formally between different types of spatial relations. Let $A$ and $B$ be two distinct Coxels:
+* **Adjacency ($A \sim B$)**: A physically neighboring relationship (shared boundaries).
+* **Connectivity ($A \leftrightarrow B$)**: A traversable relationship (e.g., doors).
+* **Flow ($A \xrightarrow{w} B$)**: A directed or weighted movement path.
+* **Visibility ($A \rightleftharpoons B$)**: A perceptual sightline relationship.
+* **Containment ($A \subset B$)**: A parent/child spatial relationship (handled via Nexel).
+* **Hierarchy ($A < B$)**: A programmatic/organizational relationship (handled via Lexel).
+
+These relations are computationally distinct; adjacency does not imply connectivity.
+
+## 4. What transformation produces topology?
 
 Topology in HYWE is the non-geometric relationship of how spaces connect, border, or contain each other.
 
 * **Layer 1 (Intent)** defines that Space A is a parent of Space B and C.
 * **Layer 2 (Topology)** translates this intent by assigning a Base Hexel to Space A, and sequentially clustering Hexels for Space B and C according to the active Sequence operator ($Q$) and the adjacency rules defined in the Coxel module. The topology is deterministic: given the exact same sequence and grid parameters, the same Hexel allocation always occurs.
 
-## 4. What transformation produces geometry?
+## 5. What transformation produces geometry?
 
 Geometry is the physical resolution of the topology into coordinates.
 
@@ -59,7 +82,7 @@ Geometry is the physical resolution of the topology into coordinates.
 * Sawtooth artifacts (inherent to grid-based allocations) are removed using integer math (`removeSawtooth`).
 * Winding orders are normalized (`normalizeWinding`), resulting in a clean, absolute physical layout that can be rendered.
 
-## 5. What guarantees does the engine provide?
+## 6. What guarantees does the engine provide?
 
 HYWE provides several absolute guarantees:
 
@@ -71,11 +94,11 @@ HYWE provides several absolute guarantees:
 
 ---
 
-## 6. Computational Trace (Worked Example)
+## 7. Computational Trace (Worked Example)
 
 To illustrate the deterministic transformation from syntax to massing, consider a program with a primary container housing a smaller nested room.
 
-**1. INPUT (Architectural Intent)**
+**1. INPUT (Programmatic Intent)**
 ```text
 (Q=VRCWEE/L=0)
 (1/100/Main)
@@ -120,5 +143,8 @@ Extrusion parameters are read, transforming the 2D polygon footprint into 3D bou
 Z-Massing(1.1): Z_Base = 0.0, Z_Height = 3.0
 ```
 
-**8. ANALYSIS**
+**8. EVALUATION & ANALYSIS**
+Given the determinism of the operators, we can define an evaluation function to score the resulting layout against the program and boundaries:
+$$Score = E(C | P, O, I)$$
+Where $E$ measures adjacency satisfaction, circulation efficiency, compactness, and visibility. The 24 operators ($S$) act as an experimentally controlled candidate set.
 *(Currently an area of active theoretical research - a future unified evaluation function will score the layout's adjacency and circulation efficiency against the computed Adjacency Matrix).*

@@ -20,7 +20,7 @@ Spatial organization is explored through adjacency, sequence, and relational con
 
 ## Syntax as Source of Truth
 
-Architectural intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (such as sequence operators and boundary definitions).
+programmatic intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (such as sequence operators and boundary definitions).
 
 ---
 
