@@ -104,4 +104,4 @@ Imagine a simple program: A central `Living Room` with two children: a `Kitchen`
 - **Under `VRCCEE`**: The Kitchen still docks to the East. But the sequence is Counter-Clockwise, so the Dining Room wraps to the North-East or North (above the Kitchen).
 - **Under `VRCWWW`**: The Kitchen docks to the West (left).
 
-By instantly recalculating the layout using all 24 sequences (as seen in the [[Interface-Batch]] tab), HYWE generates **up to 24 completely unique** configurations of the exact same programmatic intent, ensuring a comprehensive, mathematically rigorous exploration of topological possibilities without resorting to random genetic algorithms.
+By instantly recalculating the layout using all 24 sequences (as seen in the [[Interface-Batch]] tab), the engine evaluates the program under all 24 deterministic sequence operators, producing up to 24 configurations; duplicate topologies are possible. This ensures a comprehensive, mathematically rigorous exploration of topological possibilities without resorting to random genetic algorithms.
