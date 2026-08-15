@@ -75,7 +75,7 @@ The absolute **atomic unit** of the HYWE universe. It is the first and most basi
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is fundamentally a **collection of Hexels**, aggregating these atomic units to define distinct spatial boundaries and host nested architectures. It is associated with relational continuity, grouping behavior, and computational spatial organization.
+A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is fundamentally an **aggregation of connected Hexels logically grouped around a root Base Hexel**, defining distinct spatial boundaries and hosting nested architectures. It is associated with relational continuity, grouping behavior, and computational spatial organization.
 
 **Data Model:**
 - **Type**: Record (`Cxl`)

@@ -21,13 +21,13 @@ The parsing layer responsible for interpreting relational syntax and architectur
 
 ## Hexel
 
-An evolving atomic spatial primitive participating in relational organization.
+The fundamental, indivisible atomic spatial unit of the HYWE universe, anchoring the system to an integer grid.
 
 ---
 
 ## Coxel
 
-A higher-order organizational grouping or clustering of Hexels.
+A formal aggregation of connected Hexels logically grouped around a root Base Hexel, constructed sequentially by a fixed topological operator.
 
 ---
 
