@@ -1,3 +1,14 @@
+### Getting Started & Tutorials
+- [[Getting-Started]]
+- [[Interface-Input]]
+- [[Interface-Boundary]]
+- [[Interactive-Boundary-Editor]]
+- [[Interface-Layout]]
+- [[Interface-Analysis]]
+- [[Interface-Batch]]
+- [[Interface-Teach]]
+- [[Interface-Report]]
+
 ### Philosophy
 - [[What-HYWE-Currently-Is]]
 - [[Intent-Over-Illustration]]
@@ -27,13 +38,10 @@
 - [[HYWE-Formal-Model]]
 - [[Canonical-Conformance-Specification]]
 - [[Input]]
-  - [[Interface-Input]]
 - [[Parsing]]
 - [[Intermediate-representation]]
 - [[Resolution]]
 - [[Output]]
-  - [[Interface-Report]]
-  - [[Interface-Layout]]
   - [[WebGPU-Massing]]
 
 ### Permutation Engine
@@ -50,17 +58,12 @@
 - [[Performance]]
 - [[Edge-cases]]
 - [[Failure-modes]]
-- [[Interface-Analysis]]
-- [[Interface-Batch]]
 
 ### Design Studies
 - [[Examples]]
   - [[Example-Workflows]]
 - [[Comparisons]]
 - [[Designer-observations]]
-- [[Interface-Teach]]
-- [[Interface-Boundary]]
-- [[Interactive-Boundary-Editor]]
 
 ### Future Research
 - [[Open-Problems]]
