@@ -53,7 +53,6 @@
   - [[Sequence-and-Orientation]]
 - [[Determinism]]
 - [[Completeness]]
-- [[Scaling]]
 - [[Configuration-Generation]]
 
 ### Experiments
