@@ -1,29 +1,77 @@
 # Repeatability
 Validation of exact reproducibility of topology signatures for canonical inputs across repeated executions.
 
-| Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
-|----------|------------|------------------|--------------|-------------------------|
-| VRCWEE | 100 | true | 100% | `3E7566D3` |
-| VRCCEE | 100 | true | 100% | `31352D7A` |
-| VRCWSE | 100 | true | 100% | `770214D2` |
-| VRCCSE | 100 | true | 100% | `C5E7D05A` |
-| VRCWSW | 100 | true | 100% | `770214D2` |
-| VRCCSW | 100 | true | 100% | `C5E7D05A` |
-| VRCWWW | 100 | true | 100% | `770214D2` |
-| VRCCWW | 100 | true | 100% | `C5E7D05A` |
-| VRCWNW | 100 | true | 100% | `770214D2` |
-| VRCCNW | 100 | true | 100% | `977ADE9A` |
-| VRCWNE | 100 | true | 100% | `46C86AC` |
-| VRCCNE | 100 | true | 100% | `63F8015B` |
-| HRCWNN | 100 | true | 100% | `B0D80987` |
-| HRCCNN | 100 | true | 100% | `6EFA0668` |
-| HRCWNE | 100 | true | 100% | `E3D8F5C7` |
-| HRCCNE | 100 | true | 100% | `7D72438C` |
-| HRCWSE | 100 | true | 100% | `17605AF8` |
-| HRCCSE | 100 | true | 100% | `9C554319` |
-| HRCWSS | 100 | true | 100% | `74AE5C6D` |
-| HRCCSS | 100 | true | 100% | `9C554319` |
-| HRCWSW | 100 | true | 100% | `74AE5C6D` |
-| HRCCSW | 100 | true | 100% | `9C554319` |
-| HRCWNW | 100 | true | 100% | `74AE5C6D` |
-| HRCCNW | 100 | true | 100% | `9C554319` |
+| Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
+|--------|----------|------------|------------------|--------------|-------------------------|
+| Simple | VRCWEE | 10 | true | 100% | `BD15381B` |
+| Simple | VRCCEE | 10 | true | 100% | `53A8A6C` |
+| Simple | VRCWSE | 10 | true | 100% | `1E68B2` |
+| Simple | VRCCSE | 10 | true | 100% | `B0C6A81B` |
+| Simple | VRCWSW | 10 | true | 100% | `783DA456` |
+| Simple | VRCCSW | 10 | true | 100% | `B0C6A81B` |
+| Simple | VRCWWW | 10 | true | 100% | `783DA456` |
+| Simple | VRCCWW | 10 | true | 100% | `2C6BAAF9` |
+| Simple | VRCWNW | 10 | true | 100% | `D7690548` |
+| Simple | VRCCNW | 10 | true | 100% | `21DA2EFC` |
+| Simple | VRCWNE | 10 | true | 100% | `2D3D7506` |
+| Simple | VRCCNE | 10 | true | 100% | `127D6AF` |
+| Simple | HRCWNN | 10 | true | 100% | `14A0B4C6` |
+| Simple | HRCCNN | 10 | true | 100% | `3683D861` |
+| Simple | HRCWNE | 10 | true | 100% | `33C39DB7` |
+| Simple | HRCCNE | 10 | true | 100% | `9996639A` |
+| Simple | HRCWSE | 10 | true | 100% | `BAF16D6B` |
+| Simple | HRCCSE | 10 | true | 100% | `DFF5B43C` |
+| Simple | HRCWSS | 10 | true | 100% | `51EB4E9C` |
+| Simple | HRCCSS | 10 | true | 100% | `A39D660C` |
+| Simple | HRCWSW | 10 | true | 100% | `E509A58C` |
+| Simple | HRCCSW | 10 | true | 100% | `A39D660C` |
+| Simple | HRCWNW | 10 | true | 100% | `E509A58C` |
+| Simple | HRCCNW | 10 | true | 100% | `FAEFBE57` |
+| Branched | VRCWEE | 10 | true | 100% | `4B5B788` |
+| Branched | VRCCEE | 10 | true | 100% | `6CC84F25` |
+| Branched | VRCWSE | 10 | true | 100% | `87667F93` |
+| Branched | VRCCSE | 10 | true | 100% | `58A98C43` |
+| Branched | VRCWSW | 10 | true | 100% | `28A9EB17` |
+| Branched | VRCCSW | 10 | true | 100% | `9BBDBDDF` |
+| Branched | VRCWWW | 10 | true | 100% | `3A3F6FCD` |
+| Branched | VRCCWW | 10 | true | 100% | `B63A55B9` |
+| Branched | VRCWNW | 10 | true | 100% | `4A8B9AE3` |
+| Branched | VRCCNW | 10 | true | 100% | `C876CE3F` |
+| Branched | VRCWNE | 10 | true | 100% | `87F096FA` |
+| Branched | VRCCNE | 10 | true | 100% | `AA3CE93E` |
+| Branched | HRCWNN | 10 | true | 100% | `9E677EA1` |
+| Branched | HRCCNN | 10 | true | 100% | `C61F3EFC` |
+| Branched | HRCWNE | 10 | true | 100% | `FA6F5AF2` |
+| Branched | HRCCNE | 10 | true | 100% | `CECF7E42` |
+| Branched | HRCWSE | 10 | true | 100% | `EC1A6579` |
+| Branched | HRCCSE | 10 | true | 100% | `4FF0B34` |
+| Branched | HRCWSS | 10 | true | 100% | `DFC1F0BD` |
+| Branched | HRCCSS | 10 | true | 100% | `9079BDAB` |
+| Branched | HRCWSW | 10 | true | 100% | `EFBCE51B` |
+| Branched | HRCCSW | 10 | true | 100% | `F38465EE` |
+| Branched | HRCWNW | 10 | true | 100% | `32A1506D` |
+| Branched | HRCCNW | 10 | true | 100% | `EF14F996` |
+| Stacked | VRCWEE | 10 | true | 100% | `1316FEB3` |
+| Stacked | VRCCEE | 10 | true | 100% | `FCBCC439` |
+| Stacked | VRCWSE | 10 | true | 100% | `F014D7E7` |
+| Stacked | VRCCSE | 10 | true | 100% | `17FCD8C` |
+| Stacked | VRCWSW | 10 | true | 100% | `AF78146D` |
+| Stacked | VRCCSW | 10 | true | 100% | `17FCD8C` |
+| Stacked | VRCWWW | 10 | true | 100% | `AF78146D` |
+| Stacked | VRCCWW | 10 | true | 100% | `EFC3B840` |
+| Stacked | VRCWNW | 10 | true | 100% | `853B5CCA` |
+| Stacked | VRCCNW | 10 | true | 100% | `62F46567` |
+| Stacked | VRCWNE | 10 | true | 100% | `E9BFC4EC` |
+| Stacked | VRCCNE | 10 | true | 100% | `CA1AAF92` |
+| Stacked | HRCWNN | 10 | true | 100% | `58B3D599` |
+| Stacked | HRCCNN | 10 | true | 100% | `E870C1E9` |
+| Stacked | HRCWNE | 10 | true | 100% | `EA66A66D` |
+| Stacked | HRCCNE | 10 | true | 100% | `FF28F3F0` |
+| Stacked | HRCWSE | 10 | true | 100% | `C9CC88C4` |
+| Stacked | HRCCSE | 10 | true | 100% | `C224D3A6` |
+| Stacked | HRCWSS | 10 | true | 100% | `57E4828D` |
+| Stacked | HRCCSS | 10 | true | 100% | `C5F8EE8C` |
+| Stacked | HRCWSW | 10 | true | 100% | `38F6A1E7` |
+| Stacked | HRCCSW | 10 | true | 100% | `C5F8EE8C` |
+| Stacked | HRCWNW | 10 | true | 100% | `38F6A1E7` |
+| Stacked | HRCCNW | 10 | true | 100% | `7F7C79DF` |
