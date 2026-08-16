@@ -1,4 +1,5 @@
 ### Getting Started & Tutorials
+- [[Home]]
 - [[Getting-Started]]
 - [[Interface-Input]]
 - [[Interface-Boundary]]
@@ -11,6 +12,7 @@
 
 ### Philosophy
 - [[What-HYWE-Currently-Is]]
+- [[System-Status]]
 - [[Intent-Over-Illustration]]
 - [[Design-Principles]]
 
@@ -36,6 +38,7 @@
 
 ### Compiler
 - [[HYWE-Formal-Model]]
+- [[Technical-Architecture-Expanded]]
 - [[Canonical-Conformance-Specification]]
 - [[Input]]
 - [[Parsing]]
@@ -55,7 +58,8 @@
 
 ### Experiments
 - [[Repeatability]]
-- [[Performance]]
+- [[Performance Benchmark]]
+- [[Scaling Benchmark]]
 - [[Edge-cases]]
 - [[Failure-modes]]
 
@@ -70,4 +74,5 @@
 - [[Data-Collection-and-Training]]
 - [[Distributed-Analysis]]
 - [[Adaptive-Aggregation]]
+- [[Structural-Logic]]
 - [[DFMA-Integration]]
