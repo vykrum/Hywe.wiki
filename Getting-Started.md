@@ -1,8 +1,5 @@
 # Getting Started
 
-> [!NOTE]
-> **Status:** IMPLEMENTED
-
 Welcome to HYWE! HYWE is a **deterministic spatial logic platform**. You do not draw shapes,instead, you declare *relationships* and the engine computes spatial configurations.
 
 ---
