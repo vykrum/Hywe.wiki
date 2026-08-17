@@ -3,15 +3,14 @@
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-Welcome to HYWE! Unlike traditional CAD or vector drafting tools where you manually draw floating-point lines and polygons, HYWE is a **deterministic spatial logic platform**. You do not draw shapes; instead, you declare *relationships*, and the engine computes the spatial reality.
-
-This guide acts as your launchpad into the HYWE interface. The workspace is divided into two primary sections: the **Upper Half (Input)** and the **Lower Half (Outputs & Tools)**.
+Welcome to HYWE! HYWE is a **deterministic spatial logic platform**. You do not draw shapes,instead, you declare *relationships* and the engine computes spatial configurations.
 
 ---
 
-## 1. The Input Section (Upper Half)
+## Interactive Node Tree
 
-The upper half of the screen is where you build the programmatic logic of your building. This is where you declare your architectural hierarchy before it becomes physical geometry.
+The **Interactive Node Tree** is where you build the programmatic logic of your layout. This is where you begin by abstractly declaring your architectural hierarchy.
+
 
 * **[[Input]]**: Dive deep into how to use the **Interactive Tree**, toggle to the **Lexel Code View**, trigger the **Hyweave** layout generator, sweep through **Alternate Configurations**, and use the **Waggle Exchange**.
 
