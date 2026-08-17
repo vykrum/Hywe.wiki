@@ -30,7 +30,7 @@ This approach enables:
 
 Data collection is entirely user-driven through the interactive **Teach** interface in the HYWE editor. The interface acts as an active preference-collection tool, allowing designers to tag and describe *why* a specific deterministic variation is successful. The goal is to pair the designer's logical selection with a high-quality natural language description.
 
-*(For a detailed guide on how to use the Narrative Generator, Spatial Tags, and Voice Transcription tools, please see the dedicated [[Interface-Teach]] guide).*
+*(For a detailed guide on how to use the Narrative Generator, Spatial Tags, and Voice Transcription tools, please see the dedicated [[Teach]] guide).*
 
 ---
 
@@ -89,3 +89,4 @@ Base36 is a positional numeral system using 36 as the radix. It utilizes standar
 ## Current Goal
 
 The data collection pipeline is currently active, but it is strictly focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich ephemeral descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+

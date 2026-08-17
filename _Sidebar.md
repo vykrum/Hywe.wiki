@@ -1,73 +1,47 @@
-### Getting Started & Tutorials
+### HYWE 
 - [[Home]]
+
+### Tutorials
 - [[Getting-Started]]
-- [[Interface-Input]]
-- [[Interface-Boundary]]
-- [[Interactive-Boundary-Editor]]
-- [[Interface-Layout]]
-- [[Interface-Analysis]]
-- [[Interface-Batch]]
-- [[Interface-Teach]]
-- [[Interface-Report]]
+
+### Interface
+- [[Input]]
+- [[Boundary]]
+- [[Layout]]
+- [[Analysis]]
+- [[Batch]]
+- [[Teach]]
+- [[Report]]
 
 ### Philosophy
 - [[What-HYWE-Currently-Is]]
 - [[System-Status]]
 - [[Intent-Over-Illustration]]
 - [[Design-Principles]]
-
-### Design Problem
 - [[HYWE-Guarantees-and-Non-Guarantees]]
 
-### HYWE Syntax
-- [[Tokens]]
+### Syntax
 - [[Grammar]]
-  - [[Spatial-Syntax]]
-- [[Encoding]]
-  - [[Spatial-Encoding]]
 - [[Terminology]]
 
 ### Spatial Model
-- [[Hygrid]]
-- [[Hexel]]
-- [[Coxel]]
-- [[Xyxel]]
-- [[Zaxel]]
 - [[Platform-Ontology]]
 - [[Relational-Hierarchy]]
+- [[24-states]]
+- [[Determinism]]
+- [[Configuration-Generation]]
 
 ### Compiler
 - [[HYWE-Formal-Model]]
 - [[Technical-Architecture-Expanded]]
 - [[Canonical-Conformance-Specification]]
-- [[Input]]
 - [[Parsing]]
-- [[Intermediate-representation]]
 - [[Resolution]]
-- [[Output]]
-  - [[WebGPU-Massing]]
+- [[WebGPU-Massing]]
 
-### Permutation Engine
-- [[24-states]]
-  - [[The-24-Sequence-Operators]]
-  - [[Sequence-and-Orientation]]
-- [[Determinism]]
-- [[Completeness]]
-- [[Configuration-Generation]]
-
-### Experiments
-- [[Testing]]
-- [[Repeatability]]
-- [[Performance Benchmark]]
-- [[Scaling Benchmark]]
-- [[Edge-cases]]
-- [[Failure-modes]]
-
-### Design Studies
+### Implementation
 - [[Examples]]
-  - [[Example-Workflows]]
-- [[Comparisons]]
-- [[Designer-observations]]
+- [[Benchmarks]]
 
 ### Future Research
 - [[Open-Problems]]
@@ -76,3 +50,7 @@
 - [[Adaptive-Aggregation]]
 - [[Structural-Logic]]
 - [[DFMA-Integration]]
+
+
+
+
