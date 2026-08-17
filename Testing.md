@@ -12,7 +12,7 @@ This ensures that the algorithms are tested directly in the environment they run
 
 ``javascript
 // Run the main Performance Benchmark (Benchmark B)
-DotNet.invokeMethodAsync('Hywe.Web', 'RunBenchmarkB');
+DotNet.invokeMethodAsync('Hywe.Web', 'RunPerformanceBenchmark');
 
 // Run algorithmic integrity checks (Integer Constancy and Absolute Determinism)
 DotNet.invokeMethodAsync('Hywe.Web', 'RunConformanceTests');
