@@ -5,7 +5,7 @@
 - [[Getting-Started]]
 
 ### Interface
-- [[Input]]
+- [[Node-Tree]]
 - [[Boundary]]
 - [[Layout]]
 - [[Analysis]]
