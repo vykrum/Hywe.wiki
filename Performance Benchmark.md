@@ -92,3 +92,18 @@ Performance benchmarking of the compilation pipeline across multiple inputs and 
 
 Across 720 compilation runs, mean latency was 57.12 ms, with all tested configurations completing in under 108 ms. Latency varied systematically with layout complexity, with Branched configurations generally exhibiting higher execution times than Simple and Stacked configurations.
 
+
+### Benchmark B — Production / WebAssembly (hywe.in)
+
+- **Note**: Release build. Metrics gathered via browser execution on WebAssembly.
+- **Client System**: [To be filled]
+- **Browser**: [To be filled]
+- **Runtime**: WebAssembly
+- **Build Configuration**: Release (AOT status: [To be filled])
+
+| Layout | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) | Total Time (ms) |
+|--------|----------|------------|------------------|------------------|------------------|---------|-----------------|
+| Simple | VRCWEE   | 10         | TBD              | TBD              | TBD              | TBD     | TBD             |
+| Simple | VRCCEE   | 10         | TBD              | TBD              | TBD              | TBD     | TBD             |
+
+*(Note: Additional operators omitted for brevity. Please populate these values by measuring compilation latency directly in the browser console when running on https://hywe.in.)*
