@@ -80,7 +80,7 @@ Index | Start Zone | Description
 6 | SW | Bottom-Left
 7 | WW | Left-Middle
 
-# The 24 Sequence Operators
+# Alternate Configurations
 
 > [!NOTE]
 > **Status:** IMPLEMENTED
@@ -189,5 +189,6 @@ Imagine a simple program: A central `Living Room` with two children: a `Kitchen`
 - **Under `VRCWWW`**: The Kitchen docks to the West (left).
 
 By instantly recalculating the layout using all 24 sequences (as seen in the [[Batch]] tab), the engine evaluates the program under all 24 deterministic sequence operators, producing up to 24 configurations; duplicate topologies are possible. This ensures a comprehensive, mathematically rigorous exploration of topological possibilities without resorting to random genetic algorithms.
+
 
 

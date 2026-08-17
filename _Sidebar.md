@@ -27,7 +27,7 @@
 ### Spatial Model
 - [[Platform-Ontology]]
 - [[Relational-Hierarchy]]
-- [[24-states]]
+- [[Alternate-Configurations]]
 - [[Determinism]]
 - [[Configuration-Generation]]
 
@@ -49,7 +49,3 @@
 - [[Adaptive-Aggregation]]
 - [[Structural-Logic]]
 - [[DFMA-Integration]]
-
-
-
-

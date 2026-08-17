@@ -22,7 +22,7 @@ The lower half of the screen contains dedicated tabs for constraining, visualizi
 * **[[Boundary]]**: Define the rigid, outer constraints (property lines, keep-out zones) that your layout must conform to.
 * **[[Layout]]**: Read the live, computed spatial canvas (Xyxel floorplans and Zaxel massing). Watch how spaces automatically reflow and reorganize to maintain adjacency constraints.
 * **[[Analysis]]**: Evaluate the organizational efficiency and performance of your generated topologies.
-* **[[Batch]]**: Simultaneously compute and evaluate all 24 deterministic topological sequences to find the most successful spatial permutations. (See **[[24-states]]**).
+* **[[Batch]]**: Simultaneously compute and evaluate all 24 deterministic topological sequences to find the most successful spatial permutations. (See **[[Alternate-Configurations]]**).
 * **[[Teach]]**: Generate spatial intent narratives, apply descriptive tags, and commit your layouts to the architectural training dataset.
 * **[[Report]]**: View the exact geometric area calculations and adjacency matrices extracted from the grid.
 
@@ -36,5 +36,6 @@ Once you've familiarized yourself with the interface guides above, try building 
 3. Switch to the **Boundary** tab to draw your site constraints.
 4. Click the **Hyweave** button and switch to the **Layout** tab to watch your spatial topology evolve.
 5. Use the **Alternate Configurations Slider** (next to the Hyweave button) to instantly sweep through the 24 different sequence variations of your exact same program!
+
 
 

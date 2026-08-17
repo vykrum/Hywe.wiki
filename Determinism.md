@@ -14,7 +14,7 @@ $$Configuration = F(P, Q, L, O, I)$$
 
 Where:
 * **$P$** = Programmatic Intent (the parsed relational tree from the Lexel)
-* **$Q$** = Sequence Operator (one of the [[24-states]])
+* **$Q$** = Sequence Operator (one of the [[Alternate-Configurations]])
 * **$L$** = Level/Elevation
 * **$O$** = Outer Boundary Constraints 
 * **$I$** = Internal Obstructions/Keep-Out Zones
@@ -34,4 +34,5 @@ To achieve strict determinism, HYWE implements several low-level guarantees:
 - **Collision Avoidance Rules:** Resolution of conflicting space claims (when two spaces want the same coordinate) is governed by strict, predictable fallback rules defined by the sequence operator, rather than random assignment.
 
 For proof of this determinism in action across hundreds of runs, see the exact topological signature hashes in the [[Benchmarks]] benchmark.
+
 
