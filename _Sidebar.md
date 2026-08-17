@@ -37,6 +37,7 @@
 - [[Parsing]]
 - [[Resolution]]
 - [[WebGPU-Massing]]
+- [[Technical-Architecture-Expanded]]
 
 ### Implementation
 - [[Examples]]
