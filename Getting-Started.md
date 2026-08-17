@@ -9,8 +9,8 @@ Welcome to HYWE! HYWE is a **deterministic spatial logic platform**. You do not 
 
 ## Interactive Node Tree
 
-The **Interactive Node Tree** is where you build the programmatic logic of your layout. This is where you begin by abstractly declaring your architectural hierarchy.
-
+The **Interactive Node Tree** is where you build the programmatic logic of your layout. This is where you abstractly begin declaring your architectural hierarchy.
+<img width="308" height="171" alt="NodeTree-1" src="https://github.com/user-attachments/assets/c5aa1c6f-e2cd-41a5-8009-4597db616ec9" />
 
 * **[[Input]]**: Dive deep into how to use the **Interactive Tree**, toggle to the **Lexel Code View**, trigger the **Hyweave** layout generator, sweep through **Alternate Configurations**, and use the **Waggle Exchange**.
 
