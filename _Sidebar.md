@@ -18,7 +18,7 @@
 - [[System-Status]]
 - [[Intent-Over-Illustration]]
 - [[Design-Principles]]
-- [[HYWE-Guarantees-and-Non-Guarantees]]
+- [[Guarantees-and-Non-Guarantees]]
 
 ### Syntax
 - [[Grammar]]
@@ -32,8 +32,7 @@
 - [[Configuration-Generation]]
 
 ### Compiler
-- [[HYWE-Formal-Model]]
-- [[Technical-Architecture-Expanded]]
+- [[Formal-Model]]
 - [[Canonical-Conformance-Specification]]
 - [[Parsing]]
 - [[Resolution]]
