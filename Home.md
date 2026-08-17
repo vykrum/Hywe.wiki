@@ -24,6 +24,7 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 
 - [[Getting-Started]]
 - [[Input]]
+- [[Node-Tree]]
 - [[Boundary]]
 - [[Layout]]
 - [[Analysis]]
