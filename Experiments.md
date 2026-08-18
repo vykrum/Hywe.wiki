@@ -27,3 +27,4 @@ A core set of canonical experiments that connect HYWE's theoretical research que
 ### Experiment 06 — Architectural interpretation
 - **Question:** How successfully can the generated relational configurations be interpreted into recognizable architectural elements?
 - **Status:** *Future*
+

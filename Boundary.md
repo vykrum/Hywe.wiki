@@ -99,3 +99,4 @@ Only the resulting boundary geometry becomes part of the HYWE generation process
 
 > **Important:** Maps are entirely optional. Whether a boundary is drawn using a real-world map or on a blank canvas, HYWE computes spatial organization from the defined topology and geometric constraints—not from the map imagery itself.
 
+

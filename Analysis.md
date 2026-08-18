@@ -14,3 +14,4 @@ While the *Report* tab focuses on static geometric facts (like raw area or physi
 * **Spatial Metrics:** Evaluates organizational efficiency, circulation paths, and spatial distribution logic.
 * **Topological Evaluation:** Analyzes how effectively the computed `Xyxel` layout satisfies the relational hierarchy declared in the Interactive Tree.
 * **Performance Tracking:** Allows designers to objectively compare different sequence configurations (e.g., comparing a radial layout against a sequential layout) based on strict computational scores rather than subjective aesthetics.
+

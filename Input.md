@@ -35,3 +35,4 @@ The Waggle exchange serves as the communication and import/export mechanism. It 
 
 ### Install
 Allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities.
+

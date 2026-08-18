@@ -42,3 +42,4 @@ HYWE currently makes no claims regarding the following properties:
 5. **Circulation quality:** Passageways and adjacencies are mapped, but the *quality* or code-compliance of that circulation is not evaluated.
 6. **Universal feasibility:** The generated layout may be topologically correct while remaining practically unbuildable due to site context or material constraints.
 7. **Semantic architectural correctness:** A "Bathroom" node and a "Living Room" node are treated identically by the topology solver (differentiated only by area and hierarchy), regardless of their real-world semantic requirements (e.g., plumbing walls, natural light).
+

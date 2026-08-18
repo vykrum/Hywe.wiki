@@ -27,3 +27,4 @@ When child spaces are deployed within a parent boundary:
 * The report calculates the gross area of the parent space.
 * It calculates the net usable area allocated to the nested child spaces.
 * It evaluates spatial efficiency and ensures that child spaces fit within the mathematically generated `Xyxel` boundary of their parent.
+

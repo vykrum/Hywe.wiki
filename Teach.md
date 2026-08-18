@@ -22,3 +22,4 @@ Users can also utilize built-in **Voice Transcription** to fluidly dictate addit
 When a user clicks "Commit to Dataset," the engine instantly extracts the 24 pre-computed topological variations directly from the local UI cache and fires the structured data to the serverless endpoint.
 
 *(For a deep dive into the strict JSONL schema and dataset philosophy, see the [[Data-Collection-and-Training]] core guide).*
+

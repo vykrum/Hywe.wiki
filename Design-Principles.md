@@ -51,3 +51,4 @@ The goal is not singular perfect solutions, but the exploration of alternate org
 ## Open Computational Systems
 
 HYWE remains an evolving research framework. Concepts, terminology, and implementation continue to develop over time.
+

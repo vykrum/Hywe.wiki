@@ -19,7 +19,7 @@ The dataset is designed to answer a specific, highly constrained question: *Give
 
 This approach enables:
 - **A constrained experimental setup**: Evaluating complete, procedurally generated topologies rather than hallucinating unstructured geometry.
-- **Lightweight representation**: Massive buildings defined in a few kilobytes of Base36 alphanumeric tokens.
+- **Lightweight representation**: Massive buildings defined in a few kilobytes of Base34 alphanumeric tokens.
 - **Deterministic regeneration**: Guaranteed identical layout recreation on any device without float drifting.
 - **Procedural variation**: A single relational intent node tree evaluated across 24 distinct topology sequences.
 - **Efficient dataset structuring**: Pure, token-dense arrays perfect for future spatial analysis.
@@ -40,7 +40,7 @@ When a user clicks "Commit to Dataset," the engine processes the layout using a 
 
 `Designer Intent (Tags & Voice)` ➔ `HYWE Syntax Generation` ➔ `Cache Retrieval (24 Variations)` ➔ `Hynteract Ingestion` ➔ `JSONL Dataset Commit`
 
-1. **Procedural Extraction**: The engine extracts the Base36 syntax and the final intent narrative.
+1. **Procedural Extraction**: The engine extracts the Base34 syntax and the final intent narrative.
 2. **Zero-Compute Cache Fetch**: Instead of recalculating geometry for all sequences, the Teach engine instantly extracts the 24 pre-computed topological variations directly from the local UI `LayoutCache`.
 3. **Hynteract API**: The data is fired to the **Hynteract** serverless endpoint, which structures the raw geometry into token-efficient JSON Lines.
 
@@ -51,7 +51,7 @@ When a user clicks "Commit to Dataset," the engine processes the layout using a 
 The finalized records pushed to Hugging Face follow a strict JSONL schema designed for machine learning.
 
 Each record contains three top-level fields:
-1. `definition`: The source-of-truth **HYWE Syntax** (Base36 rules, node specifications, and constraints).
+1. `definition`: The source-of-truth **HYWE Syntax** (Base34 rules, node specifications, and constraints).
 2. `description`: The natural language narrative generated in the Teach panel.
 3. `configuration`: An array of container-scoped strings representing the actual layout coordinates.
 
@@ -59,7 +59,7 @@ Each record contains three top-level fields:
 Every committed record contains **all 24 deterministic sequence variations** (e.g. `VRCCNE`, `HRCWWW`) for every container, regardless of which sequence the user was actively looking at. This ensures the AI can learn how sequence rules physically alter the exact same topological requirements.
 
 ### Container-First Payload Format
-Each string in the `configuration` array strictly follows this delimiter-based, Base36 format:
+Each string in the `configuration` array strictly follows this delimiter-based, Base34 format:
 
 ```
 Marker(ID_1;ID_2;...;ID_N | Variation_0 | Variation_1 | ... | Variation_23)
@@ -69,11 +69,11 @@ Marker(ID_1;ID_2;...;ID_N | Variation_0 | Variation_1 | ... | Variation_23)
 - **Marker**: Identifies the space (`L0` for Base Level, `N1` for Nest, etc.).
 - **IDs**: A semicolon-separated list of local nodes in the container (e.g. `1;1.1;1.2`).
 - **Positional Variations**: Inside each of the 24 variation blocks, the coordinate strings are semicolon-separated and **strictly align** by index with the `IDs` listed in the header.
-- **Base36 Coordinates**: Raw hexel spaces are encoded as a flat list of interleaved X,Y coordinates (e.g. `F,5,H,5`).
+- **Base34 Coordinates**: Raw hexel spaces are encoded as a flat list of interleaved X,Y coordinates (e.g. `F,5,H,5`).
 
-### Decoding Base36 to Base10
+### Decoding Base34 to Base10
 
-Base36 is a positional numeral system using 36 as the radix. It utilizes standard numerals `0-9` for values 0-9, and the Latin letters `A-Z` for values 10-35.
+Base34 is a positional numeral system using 34 as the radix. It utilizes standard numerals `0-9` for values 0-9, and the Latin letters `A-Z` for values 10-35.
 
 **Conversion Logic:**
 1. **Character Mapping:** Identify the base value of each character. `0`-`9` equals 0-9. `A` equals 10, `B` equals 11, continuing sequentially up to `Z` which equals 35.
@@ -89,4 +89,5 @@ Base36 is a positional numeral system using 36 as the radix. It utilizes standar
 ## Current Goal
 
 The data collection pipeline is currently active, but it is strictly focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich ephemeral descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+
 

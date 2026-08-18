@@ -159,3 +159,4 @@ This trace reveals the current computational boundary of the project:
 * HYWE does not yet have a fully defined **Evaluation Function**: $E(C,P) \rightarrow score$
 
 Given the determinism of the generation operators, defining $E$ to measure adjacency satisfaction, circulation efficiency, compactness, and visibility is an area of active theoretical research. The 24 operators ($S$) act as an experimentally controlled candidate set for this future scoring function.
+

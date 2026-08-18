@@ -15,3 +15,4 @@ When you click the `Hyweave` button, the engine calculates the deterministic geo
 The Spatial Canvas is not a static drawing; it is a live computational output. 
 * **Dynamic Reflow:** If you increase the Area weight of a central room in the Interactive Tree and re-weave, you will watch the surrounding rooms procedurally reorganize and flow around the expanded space to maintain their adjacency constraints.
 * **No Drag-and-Drop:** You cannot click and drag the walls directly on the canvas. To alter the size, location, or adjacency of a room, you must change its semantic relationships in the Interactive Tree above.
+

@@ -12,3 +12,4 @@ The WebGPU Massing module is responsible for rendering the 3D deterministic mode
 * The renderer reads the vertical stacking configurations derived from the `Zaxel` primitives.
 * It uses `Goxel` boundaries to generate polygonal meshes.
 * Further optimizations for massing and sequence visualization are currently under active development.
+

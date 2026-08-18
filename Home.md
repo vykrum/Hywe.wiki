@@ -74,3 +74,4 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 - [[Adaptive-Aggregation]]
 - [[Structural-Logic]]
 - [[DFMA-Integration]]
+
