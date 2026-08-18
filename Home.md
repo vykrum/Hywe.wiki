@@ -9,6 +9,7 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 ## Philosophy
 *Concepts, positioning, and critical reflections guiding the HYWE engine.*
 
+- [[Research-Questions]]
 - [[What-HYWE-Currently-Is]]
 - [[System-Status]]
 - [[Intent-Over-Illustration]]
