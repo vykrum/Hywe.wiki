@@ -1,7 +1,5 @@
 # HYWE Wiki
 
-**[🔙 Back to the main HYWE Repository](https://github.com/vykrum/Hywe)**
-
 HYWE is a **deterministic spatial-programming engine for architectural topology exploration**. 
 
 Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It does not act as a CAD tool or a conventional generative solver; it is a computational environment for strict topological relationships.
