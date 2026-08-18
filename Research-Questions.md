@@ -14,3 +14,16 @@ By explicitly framing HYWE around these questions, the project maintains a persi
 2. **What HYWE demonstrates:** Things supported by experiments.
 3. **What HYWE hypothesizes:** Interesting propositions that haven't yet been demonstrated.
 4. **What HYWE might become:** Future research.
+
+## Current Investigations
+
+The following table maps the research questions to their primary areas of investigation within the project:
+
+| Research question | Current investigation |
+|---|---|
+| Spatial intent independent of geometry | [[Grammar]], [[Formal-Model]] |
+| Deterministic compilation | [[Determinism]], [[Canonical-Conformance-Specification]], [[Resolution]] |
+| Design-space exploration | [[Alternate-Configurations]], [[Configuration-Generation]] |
+| Configuration-space growth | [[Benchmarks]], [[Experiments]] |
+| Architectural knowledge without templates | [[Teach]], [[Data-Collection-and-Training]] |
+| Intermediate representation | [[Structural-Logic]], [[DFMA-Integration]], [[Analysis]] |

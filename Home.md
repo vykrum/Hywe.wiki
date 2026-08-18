@@ -1,24 +1,22 @@
 # HYWE Wiki
 
-HYWE is a **deterministic spatial-programming engine for architectural topology exploration**. 
+HYWE is a **research project and experimental computational environment** for architectural topology exploration. 
 
-Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It does not act as a CAD tool or a conventional generative solver; it is a computational environment for strict topological relationships.
+Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It provides a computational environment in which architectural intent can be expressed, resolved, and explored as topology before being realized geometrically.
 
 ---
 
-## Philosophy
-*Concepts, positioning, and critical reflections guiding the HYWE engine.*
+## HYWE Research
+*Foundational concepts, positioning, and critical reflections guiding the HYWE project.*
 
 - [[Research-Questions]]
 - [[What-HYWE-Currently-Is]]
-- [[System-Status]]
-- [[Intent-Over-Illustration]]
 - [[Design-Principles]]
 - [[Guarantees-and-Non-Guarantees]]
 
 ---
 
-## Tutorials & Interface
+## Use (Tutorials & Interface)
 *User-facing tools, inputs, and outputs.*
 
 - [[Getting-Started]]
@@ -33,7 +31,7 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 
 ---
 
-## Syntax & Spatial Model
+## Model (Syntax & Spatial Model)
 *The relational grammar and ontology used to define architectural logic.*
 
 - [[Grammar]]
@@ -46,7 +44,7 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 
 ---
 
-## Compiler & Implementation
+## Implementation (Compiler)
 *How the system processes intent into topology and geometry.*
 
 - [[Formal-Model]]
@@ -55,8 +53,15 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 - [[Resolution]]
 - [[WebGPU-Massing]]
 - [[Technical-Architecture-Expanded]]
-- [[Examples]]
+
+---
+
+## Experiments & Observations
+*Empirical record of canonical experiments and system performance.*
+
+- [[Experiments]]
 - [[Benchmarks]]
+- [[Examples]]
 
 ---
 

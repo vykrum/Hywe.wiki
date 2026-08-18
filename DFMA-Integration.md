@@ -1,7 +1,7 @@
 # DFMA Integration
 
 > [!NOTE]
-> This system is currently **Conceptual**.
+> **Status:** CONCEPTUAL
 
 ## Overview
 

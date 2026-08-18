@@ -1,11 +1,15 @@
-### HYWE 
+### HYWE Research
 - [[Home]]
 - [[Research-Questions]]
+- [[What-HYWE-Currently-Is]]
+- [[System-Status]]
+- [[Intent-Over-Illustration]]
+- [[Design-Principles]]
+- [[Guarantees-and-Non-Guarantees]]
 
-### Tutorials
+### Use
 - [[Getting-Started]]
-
-### Interface
+- [[Input]]
 - [[Node-Tree]]
 - [[Boundary]]
 - [[Layout]]
@@ -14,25 +18,16 @@
 - [[Teach]]
 - [[Report]]
 
-### Philosophy
-- [[What-HYWE-Currently-Is]]
-- [[System-Status]]
-- [[Intent-Over-Illustration]]
-- [[Design-Principles]]
-- [[Guarantees-and-Non-Guarantees]]
-
-### Syntax
+### Model
 - [[Grammar]]
 - [[Terminology]]
-
-### Spatial Model
 - [[Platform-Ontology]]
 - [[Relational-Hierarchy]]
 - [[Alternate-Configurations]]
 - [[Determinism]]
 - [[Configuration-Generation]]
 
-### Compiler
+### Implementation
 - [[Formal-Model]]
 - [[Canonical-Conformance-Specification]]
 - [[Parsing]]
@@ -40,9 +35,10 @@
 - [[WebGPU-Massing]]
 - [[Technical-Architecture-Expanded]]
 
-### Implementation
-- [[Examples]]
+### Experiments & Observations
+- [[Experiments]]
 - [[Benchmarks]]
+- [[Examples]]
 
 ### Future Research
 - [[Open-Problems]]
@@ -50,4 +46,4 @@
 - [[Distributed-Analysis]]
 - [[Adaptive-Aggregation]]
 - [[Structural-Logic]]
-- [[DFMA-Integration]]
+- [[DFMA-Integration]]

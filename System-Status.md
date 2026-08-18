@@ -1,5 +1,16 @@
 # System Status
 
+HYWE classifies its progress across two different dimensions: **Epistemic Status** (what do we know?) and **System Status** (what state is the implementation in?).
+
+### Epistemic Status
+
+- **Implemented** — exists and is testable
+- **Demonstrated** — supported by experiment
+- **Hypothesis** — proposition under investigation
+- **Future** — not yet implemented
+
+### System Status
+
 | System | Status |
 |---|---|
 | Spatial Syntax | Active |
