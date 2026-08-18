@@ -14,7 +14,7 @@ Properties proven from the algorithm itself:
 1. **Deterministic sequence evaluation:** Given the same sequence operator ($Q \in S$), the engine will always execute the same topological routing logic.
 
 ### Implementation Invariants
-Properties verified by `ConformanceTests`:
+Properties verified by the WebAssembly benchmark suite:
 2. **Discrete/integer topological operations:** Core operations like adjacency tracking and polygon generation are handled via integer math, preventing floating-point rounding errors at the topological layer.
 3. **Collision avoidance:** Two Coxels on the same level ($L$) will never claim the same underlying Hexel coordinate.
 4. **Hierarchical interpretation:** A nested child node in the syntax will strictly be routed to exist within the boundary footprint of its parent node.
@@ -24,7 +24,7 @@ Properties of the complete pipeline under stated version conditions:
 5. **Reproducibility:** Given identical inputs and an identical engine version, the engine will produce the exact same discrete topological state.
 
 > [!NOTE]
-> `ConformanceTests` continuously verify the Implementation Invariants and System-level Guarantees across the tested input space, ensuring exact one-to-one area scaling mapping without rounding loss. Formal mathematical proofs for specific algorithms (Mathematical Invariants) are detailed in the `Canonical-Conformance-Specification`.
+> The WebAssembly benchmark suite continuously verifies the Implementation Invariants and System-level Guarantees across the tested input space, ensuring exact one-to-one area scaling mapping without rounding loss. Formal mathematical proofs for specific algorithms (Mathematical Invariants) are detailed in the `Canonical-Conformance-Specification`.
 
 ## What is NOT Guaranteed
 

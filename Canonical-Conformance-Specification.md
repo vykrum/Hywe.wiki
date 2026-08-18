@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-This document acts as the formal specification for HYWE's deterministic guarantees. It defines the invariants that must hold for every valid input, which the `ConformanceTests` suite continuously verifies.
+This document acts as the formal specification for HYWE's deterministic guarantees. It defines the invariants that must hold for every valid input, which the WebAssembly benchmark suite verifies.
 
 ## Mathematical Invariants
 
@@ -25,7 +25,7 @@ Two configurations $A$ and $B$ are adjacency-equivalent ($A \equiv_{adj} B$) if 
 
 ## Implementation Invariants
 
-These properties describe the behavior of the software implementation and are actively verified by the `ConformanceTests` suite.
+These properties describe the behavior of the software implementation and are actively verified by the WebAssembly benchmark suite.
 
 ### 3. Integer Constancy
 

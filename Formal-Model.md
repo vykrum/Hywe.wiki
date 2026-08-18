@@ -94,7 +94,7 @@ Properties proven from the algorithm itself.
 2. **Adjacency Equivalence:** Two configurations $A$ and $B$ are considered adjacency-equivalent ($A \equiv_{adj} B$) if and only if their functional Adjacency Matrices (`cxlAdj`) are identical.
 
 ### Implementation Invariants
-Properties verified by conformance tests across the tested input space.
+Properties verified by the WebAssembly benchmark suite across the tested input space.
 1. **Integer Constancy:** Core topological operations execute using integer math, eliminating floating-point rounding error.
 2. **Collision Avoidance:** Two Coxels on the same level will never claim the same underlying Hexel coordinate.
 
