@@ -31,6 +31,12 @@ A formal aggregation of connected Hexels logically grouped around a root Base He
 
 ---
 
+## Goxel
+
+The geometry and coordinate-processing layer responsible for deterministic geometric evaluation, coordinate transformation, and polygon processing between discrete spatial organization and planar configuration.
+
+---
+
 ## Xyxel
 
 The planar spatial configuration layer responsible for 2D organizational interpretation.
@@ -51,7 +57,7 @@ The volumetric stacking layer responsible for vertical spatial aggregation and m
 
 ## Hynteract
 
-The data ingestion and dataset contribution framework supporting training data generation.
+The data ingestion and dataset structuring framework supporting the capture, pairing, and organization of architectural intent, HYWE Syntax, and deterministic spatial configurations.
 
 ---
 

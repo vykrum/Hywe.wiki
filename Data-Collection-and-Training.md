@@ -73,14 +73,14 @@ Marker(ID_1;ID_2;...;ID_N | Variation_0 | Variation_1 | ... | Variation_23)
 
 ### Decoding Base34 to Base10
 
-Base34 is a positional numeral system using 34 as the radix. It utilizes standard numerals `0-9` for values 0-9, and the Latin letters `A-Z` for values 10-35.
+Base34 is a positional numeral system using 34 as the radix. It utilizes a 34-character alphanumeric subset of standard numerals and Latin letters.
 
 **Conversion Logic:**
-1. **Character Mapping:** Identify the base value of each character. `0`-`9` equals 0-9. `A` equals 10, `B` equals 11, continuing sequentially up to `Z` which equals 35.
-2. **Positional Weight:** For multi-character strings, multiply each digit by 36 raised to the power of its positional index (counting from right to left, starting at 0).
-   - E.g., `10` → `(1 × 36^1) + (0 × 36^0)` = `36`.
-   - E.g., `1A` → `(1 × 36^1) + (10 × 36^0)` = `46`.
-3. **Negative Values:** If a coordinate string begins with a `-` (e.g., `-F`), calculate the positive value first (`F` = 15), then apply the negative sign (`-15`).
+1. **Character Mapping:** Identify the base value of each character based on the specific 34-character alphabet implemented, mapped sequentially from 0 to 33.
+2. **Positional Weight:** For multi-character strings, multiply the value of each character by 34 raised to the power of its positional index (counting from right to left, starting at 0).
+   - E.g., `10` → `(1 × 34^1) + (0 × 34^0)` = `34`.
+   - E.g., `1A` → `(1 × 34^1) + (A_value × 34^0)`.
+3. **Negative Values:** If a coordinate string begins with a `-` (e.g., `-F`), calculate the positive value first, then apply the negative sign.
 
 *(Note: Most modern programming languages provide built-in parsing functions to handle this conversion automatically).*
 
