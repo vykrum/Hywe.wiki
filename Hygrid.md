@@ -1,138 +1,52 @@
-# Hygrid Coordinate System
+# Hygrid
 
 > [!NOTE]
 > **Status:** IMPLEMENTED
+> **Role:** Spatial Substrate
 
-The **Hygrid** is the foundational spatial framework for HYWE. It is a custom discrete lattice designed so that every spatial operation in the engine stays inside pure integer arithmetic. It is neither a regular hexagonal lattice nor a simple square grid; it is a unique hybrid structure that supports six-way adjacency while remaining compatible with orthogonal boundaries.
+**Hygrid** is HYWE's discrete spatial substrate: an integer hybrid orthogonal-hexagonal lattice used to represent, transform, and resolve spatial topology before any continuous geometric projection occurs. 
 
----
-
-## 1. A Custom Discrete Geometry
-
-The Hygrid is an **integer hybrid lattice designed for deterministic topology-driven spatial synthesis**. It is a sparse, orientation-dependent point set on ℤ³ with 6-way anisotropic adjacency, using modular validation rules to maintain strict integer closure during generative design operations.
-
-By deliberately **sacrificing geometric isotropy for arithmetic determinism**, HYWE achieves something crucial for web-based spatial planning: **dependency-free, kernel-free execution in WebAssembly**.
-
-While it shares concepts with conventional coordinate systems, it diverges structurally to meet HYWE's specific architectural requirements:
-- **Unlike standard hexagonal systems** (such as cube, axial, or offset coordinates), the Hygrid relies on orientation-dependent parity constraints (`% 2` / `% 4`) rather than uniform offset math or 3-axis vectors.
-- **Unlike a regular hexagonal lattice**, its neighbour vectors and modular validation rules produce a sparse hybrid point set rather than regular hexagons.
-- **Unlike a simple square grid**, it explicitly enforces six-way adjacency tables mapped onto Cartesian coordinates.
-
-This specific combination of tagged integer triples and 24 hard-coded anisotropic neighbour tables allows HYWE to maintain orthogonal boundary compatibility while achieving the topological flexibility of a hex grid, without relying on continuous floating-point math.
+It is not the primary research proposition of HYWE, but rather the essential foundation that makes deterministic spatial computation possible.
 
 ---
 
-## 2. Core Coordinate Type
+## Why a Hybrid Grid? (Orthogonal + Hexagonal)
 
-At the lowest level, spatial coordinates are represented by the `Hxl` (Hexel) type. 
+Standard coordinate systems force a choice:
+- **Square grids** natively support orthogonal architectural massing but struggle with the topological flexibility required for organic spatial relationships.
+- **Regular hexagonal lattices** natively support organic, 6-way topological flow but are computationally heavy and map poorly to orthogonal architectural boundaries.
 
-```fsharp
-type Hxl =
-    | AV of x: int * y: int * z: int   // Available
-    | RV of x: int * y: int * z: int   // Reserved
-    | EX of x: int * y: int * z: int   // Excluded
-```
-
-- `x, y`: Planar integer coordinates.
-- `z`: Elevation/layer (also integer).
-- The three tags carry occupancy semantics used by the growth algorithms.
-
-Only a specific sparse subset of integer pairs `(x, y)` are legal on the Hygrid; the rest are rejected by strict validation rules. 
-
-Additionally, the exact center of the grid on any given elevation `(0, 0, elv)` is explicitly reserved as the **Identity Hexel** (`RV(0,0, elv)`) and acts as the structural root for coordinate mapping.
+The Hygrid resolves this by acting as a **hybrid**. It enforces six-way adjacency tables on an underlying Cartesian coordinate system. By sacrificing geometric isotropy for arithmetic determinism, it allows HYWE to seamlessly bridge abstract, organic topology and strict orthogonal massing.
 
 ---
 
-## 3. Orientation Families
+## The Hexel: The Atomic Spatial Unit
 
-The lattice exists in two orientations, selected by the active sequence operator. Because it is a topological distortion mapped to an orthogonal grid, these steps are larger and anisotropic compared to the unit vectors of a regular hexagonal lattice.
+The atomic unit of the Hygrid is the **Hexel** (`Hxl`), a tagged integer triple `(x, y, z)`:
+- `x, y`: Planar integer coordinates mapped to a sparse valid subset.
+- `z`: Elevation/layer.
+- **Tags**: Semantic occupancy states (`AV` Available, `RV` Reserved, `EX` Excluded).
 
-| Family | Sequence prefix | Primary axis alignment | Typical neighbour steps |
-|--------|-----------------|------------------------|-------------------------|
-| **Vertical** | `VR...` | columns more orthogonal | `(±2,0)`, `(±1,±2)` |
-| **Horizontal** | `HR...` | rows more orthogonal | `(0,±2)`, `(±2,±1)` |
-
----
-
-## 4. Validation / Lattice Constraints (`hxlVld`)
-
-Every coordinate is forced onto the legal lattice by a pair of parity rules that depend on the active orientation. The validation function (`hxlVld`) is applied twice for safety, resulting in a sparse integer point set that seamlessly mixes orthogonal and hexagonal connectivity.
-
-**Vertical Rules:**
-```fsharp
-| b % 4 = 0          → adjust x to even/odd consistency
-| a % 2 = 0          → force y even
-| otherwise          → force y even
-```
-
-**Horizontal Rules:**
-```fsharp
-| a % 4 = 0          → adjust y
-| b % 2 = 0          → force x even + nudge y
-| otherwise          → force x even
-```
+Because coordinates are pure integers, there is **no floating-point math** during the generation phase. This ensures perfect bit-exact reproducibility across devices and enables HYWE's dependency-free, kernel-free WebAssembly execution.
 
 ---
 
-## 5. Neighbour Generation and The 24 Configurations
+## Formation of Coxels
 
-Neighbours are **never** computed dynamically from a universal formula. Instead, they are looked up from one of the 24 hard-coded sequence tables:
-
-```fsharp
-sequence : Sqn → (int * int)[]   // self + 6 offsets
-```
-
-For example, a Vertical, Clockwise sequence starting East (`VRCWEE`) yields an array of exactly 7 coordinate offsets (`self` + 6 neighbours):
-```fsharp
-VRCWEE → [| 0,0;  2,0;  1,-2; -1,-2; -2,0; -1,2;  1,2 |]
-```
-
-These six offsets already incorporate both the hybrid anisotropic spacing and the chosen rotation/start direction. Adding them to a validated host coordinate yields the six mathematically adjacent cells (subject to `Hxl` occupancy checks).
-
-By passing an architectural program through each of the 24 hard-coded operators, the engine comprehensively explores topological possibilities deterministically.
+Hexels do not exist in isolation. During generation, they cluster into **Coxels** (simultaneously evolving spatial containers). Because the Hygrid substrate guarantees 6-way adjacency without complex floating-point kernels, Coxels can organically grow, collide, and negotiate boundaries purely through fast integer offset lookups.
 
 ---
 
-## 6. Why the Hygrid Design Exists
+## Permutations and The 24 Configurations
 
-- **Integer Closure:** All arithmetic stays in pure `int`. No floating-point coordinates or rounding errors exist until the final SVG/WebGPU geometric rendering phase.
-- **Orthogonal Compatibility:** Site boundaries, rectangular rooms, and strict architectural constraints map cleanly onto the lattice.
-- **Six-Way Topology:** Each cell still has up to six neighbours, granting the smooth, organic adjacency flexibility of a hexagonal grid.
-- **Deterministic Growth:** The exact same integer state combined with the exact same sequence operator mathematically guarantees the identical set of physical cells.
-- **Kernel-Free WASM Execution:** Because there is no dependency on a floating-point geometry kernel or heavy math libraries, the entire spatial engine compiles cleanly and executes extremely fast in WebAssembly.
+The exact shape a layout takes depends heavily on the orientation of the substrate. The Hygrid relies on 24 hard-coded, anisotropic neighbor tables. 
+
+By passing an architectural program through each of these 24 distinct sequence operators, the engine exhaustively and deterministically explores spatial permutations across the substrate. The substrate dictates the discrete pathways that topology can take.
 
 ---
 
-## 7. Practical Consequences
+## From Topology to Geometry
 
-| Operation | How it is performed |
-|-----------|---------------------|
-| **Neighbour test** | Fast `O(1)` offset lookup using a `HashSet`. Semantic tags (`RV`, `EX`) are normalized to `AV` before hashing to ensure pure coordinate equality checks. |
-| **Distance / range** | Not a classic cube distance; derived purely from the growth process itself. |
-| **Line drawing** | Custom integer stepping (`hxlLin`) that respects the specific orientation parity rules. |
-| **Boundary clipping** | Integer point-in-polygon style tests performed directly on the validated lattice. |
-| **Area** | A simple count of occupied integer cells (scaled later for display). |
-| **Serialization** | Because the grid is purely integer-based, coordinates and topological states are heavily compressed into **Base34 strings** (excluding 'I' and 'O') for clean, deterministic sharing. |
+The Hygrid operates purely in the realm of topology and integer state. It is only after the full spatial configuration (the Ensemble) is resolved on this discrete substrate that the system hands the data off to the geometry phase (Xyxel / Zaxel / Goxel).
 
----
-
-## 8. Relationship to Classical Systems
-
-To appreciate the Hygrid, it is useful to compare it against conventional approaches for mapping hexagons to computer memory:
-
-| Classical system | Hygrid relationship |
-|------------------|---------------------|
-| **Cube / Axial Coordinates** | Uses a completely different address space, different neighbour vectors, and drops the 3-axis $q+r+s=0$ constraint entirely. |
-| **Offset (odd-r / even-q)** | Shares the abstract idea of row parity, but Hygrid's actual spacing and modulo validation rules are entirely unique. |
-| **Square grid** | Orthogonal steps exist in the Hygrid, but six-way adjacency is formally retained. |
-| **Regular hexagonal tiling** | Explicitly avoided. Because of the integer mapping, the cells are **not regular hexagons**. They are a topological distortion. |
-
-### Summary
-
-Hygrid’s integer coordinate system is a sparse, orientation-dependent lattice defined by:
-1. Tagged integer triples (`x, y, z`).
-2. Strict modular validation parity rules.
-3. 24 sequence-specific, hard-coded neighbour offset tables.
-4. Pure integer arithmetic throughout the core engine.
-
-Its ultimate purpose is not geometric elegance, but **bit-exact, deterministic, kernel-free spatial computation**. All higher stages of HYWE ([Coxel](file:///c:/Users/vykru/source/repos/Hywe.wiki/Terminology.md#coxel) growth, Xyxel packing, Zaxel massing, and the 24-configuration permutation sweep) rest entirely on this integer foundation.
+At this final stage, the discrete topological units are projected into continuous space to generate the final SVG floor plans and WebGPU volumetric massing.
