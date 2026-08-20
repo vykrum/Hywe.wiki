@@ -9,7 +9,9 @@ The **Hygrid** is the foundational spatial framework for HYWE. It is a custom di
 
 ## 1. A Custom Discrete Geometry
 
-The Hygrid is a purpose-designed **integer hybrid orthogonal-hexagonal lattice**. Its primary engineering goal is bit-exact arithmetic and deterministic growth rather than geometric purity. 
+The Hygrid is an **integer hybrid lattice designed for deterministic topology-driven spatial synthesis**. It is a sparse, orientation-dependent point set on ℤ³ with 6-way anisotropic adjacency, using modular validation rules to maintain strict integer closure during generative design operations.
+
+By deliberately **sacrificing geometric isotropy for arithmetic determinism**, HYWE achieves something crucial for web-based spatial planning: **dependency-free, kernel-free execution in WebAssembly**.
 
 While it shares concepts with conventional coordinate systems, it diverges structurally to meet HYWE's specific architectural requirements:
 - **Unlike standard hexagonal systems** (such as cube, axial, or offset coordinates), the Hygrid relies on orientation-dependent parity constraints (`% 2` / `% 4`) rather than uniform offset math or 3-axis vectors.
@@ -97,6 +99,7 @@ By passing an architectural program through each of the 24 hard-coded operators,
 - **Orthogonal Compatibility:** Site boundaries, rectangular rooms, and strict architectural constraints map cleanly onto the lattice.
 - **Six-Way Topology:** Each cell still has up to six neighbours, granting the smooth, organic adjacency flexibility of a hexagonal grid.
 - **Deterministic Growth:** The exact same integer state combined with the exact same sequence operator mathematically guarantees the identical set of physical cells.
+- **Kernel-Free WASM Execution:** Because there is no dependency on a floating-point geometry kernel or heavy math libraries, the entire spatial engine compiles cleanly and executes extremely fast in WebAssembly.
 
 ---
 
