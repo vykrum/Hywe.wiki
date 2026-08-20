@@ -23,7 +23,7 @@ The following table maps the research questions to their primary areas of invest
 |---|---|
 | Spatial intent independent of geometry | [[Grammar]], [[Formal-Model]] |
 | Deterministic compilation | [[Determinism]], [[Canonical-Conformance-Specification]], [[Resolution]] |
-| Design-space exploration | [[Alternate-Configurations]], [[Configuration-Generation]] |
+| Design-space exploration | [[Hygrid]], [[Configuration-Generation]] |
 | Configuration-space growth | [[Benchmarks]], [[Experiments]] |
 | Architectural knowledge without templates | [[Teach]], [[Data-Collection-and-Training]] |
 | Intermediate representation | [[Structural-Logic]], [[DFMA-Integration]], [[Analysis]] |

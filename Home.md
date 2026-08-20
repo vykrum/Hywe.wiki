@@ -38,7 +38,7 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 - [[Terminology]]
 - [[Platform-Ontology]]
 - [[Relational-Hierarchy]]
-- [[Alternate-Configurations]]
+- [[Hygrid]]
 - [[Determinism]]
 - [[Configuration-Generation]]
 

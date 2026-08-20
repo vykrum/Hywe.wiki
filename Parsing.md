@@ -21,7 +21,7 @@ The Lexel checks the raw tokens against the expected types:
 - **ID:** Must be a valid hierarchical dotted notation (e.g., `1.1`).
 - **Area Weight:** Must be castable to a numeric float or integer.
 - **Label:** Read as a string.
-- **Sequence Operator ($Q$):** Must exactly match one of the [[Alternate-Configurations]].
+- **Sequence Operator ($Q$):** Must exactly match one of the 24 configurations defined in [[Hygrid]].
 
 If any node is malformed (e.g., missing a required parameter), the Lexel throws a compilation error, halting the engine before any spatial logic is executed.
 

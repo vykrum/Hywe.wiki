@@ -23,7 +23,7 @@
 - [[Terminology]]
 - [[Platform-Ontology]]
 - [[Relational-Hierarchy]]
-- [[Alternate-Configurations]]
+- [[Hygrid]]
 - [[Determinism]]
 - [[Configuration-Generation]]
 

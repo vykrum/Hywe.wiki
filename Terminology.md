@@ -9,7 +9,7 @@ This page provides brief definitions for evolving terminology within HYWE.
 
 ## Hygrid
 
-Orthogonal Cartesian coordinates plus hexagonal adjacency, used as the spatial framework for organizational interpretation and topology generation.
+Orthogonal Cartesian coordinates plus hexagonal adjacency, used as the spatial framework for organizational interpretation and topology generation. See [Hygrid Coordinate System](file:///c:/Users/vykru/source/repos/Hywe.wiki/Hygrid.md) for a detailed explanation.
 
 ---
 

@@ -14,7 +14,7 @@ $$Configuration = F(P, Q, L, O, I)$$
 
 Where:
 * **$P$** = Programmatic Intent (the parsed relational tree from the Lexel)
-* **$Q$** = Sequence Operator (one of the [[Alternate-Configurations]])
+* **$Q$** = Sequence Operator (one of the 24 configurations in [[Hygrid]])
 * **$L$** = Level/Elevation
 * **$O$** = Outer Boundary Constraints 
 * **$I$** = Internal Obstructions/Keep-Out Zones
