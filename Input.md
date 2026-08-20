@@ -25,7 +25,7 @@ The Interactive Tree is a visual representation of your spatial hierarchy. It is
 ### Node / Code Toggle & Undo/Redo
 HYWE offers two ways to interact with your architectural program:
 * **Node View (Default):** The visual Interactive Tree.
-* **Code View:** A raw text editor allowing you to write or edit the underlying **Lexel Syntax** (Base34 strings) directly. Advanced users can draft complex relational rules rapidly using text, which instantly syncs back to the visual tree.
+* **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree.
 * **Undo / Redo:** Located alongside the toggle, these controls allow you to safely step backward or forward through your recent programmatic changes.
 
 ### The Hyweave Button
