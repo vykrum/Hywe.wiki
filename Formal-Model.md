@@ -66,6 +66,17 @@ HYWE distinguishes formally between different types of spatial relations. Let $A
 
 These relations are computationally distinct; adjacency does not imply connectivity.
 
+### Relational Hierarchy (Indexing)
+
+HYWE organizes these spatial relationships through hierarchical indexing (e.g., `(3/20/C)`, `(3.1/15/CA)`, `(3.1.1/10/CAA)`).
+
+This establishes:
+- `C` as a parent space
+- `CA` as a nested relationship
+- `CAA` as a deeper relational branch
+
+This hierarchy is organizational rather than purely geometric. Nested indices allow spatial systems to evolve through relational continuity rather than isolated placement. This enables branching organizational structures, clustered adjacency behavior, nested spatial conditions, and topology propagation.
+
 ## 4. What transformation produces discrete spatial topology?
 
 Discrete Spatial Topology in HYWE is the non-geometric relationship of how spaces connect, border, or contain each other.

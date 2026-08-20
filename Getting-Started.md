@@ -28,12 +28,21 @@ The lower half of the screen contains dedicated tabs for constraining, visualizi
 ### Your First Layout
 
 Once you've familiarized yourself with the interface guides above, try building a simple programmatic layout:
-1. Go to the **Input** section and create a "Site Boundary" parent node.
-2. Add a few functional zones as child nodes.
-3. Switch to the **Boundary** tab to draw your site constraints.
-4. Click the **Hyweave** button and switch to the **Layout** tab to watch your spatial topology evolve.
-5. Use the **Alternate Configurations Slider** (next to the Hyweave button) to instantly sweep through the 24 different sequence variations of your exact same program!
 
+1. **Basic Organizational Input:** Go to the **Input** section and define relational syntax for functional zones. For example:
+   ```text
+   (1/15/Foyer)
+   (2/20/Living)
+   (3/18/Dining)
+   ```
+2. **Hierarchical Expansion:** Introduce nested relationships to group spaces inside a parent boundary:
+   ```text
+   (3.1/12/Kitchen)
+   (3.1.1/6/Utility)
+   ```
+3. **Boundary Interpretation:** Switch to the **Boundary** tab to draw your site constraints or footprint limits.
+4. **Spatial Review:** Click the **Hyweave** button and switch to the **Layout** tab to watch your spatial topology evolve. Review the generated topology, adjacency, and organizational flow.
+5. **Sequence Exploration:** Use the **Alternate Configurations Slider** (next to the Hyweave button) to instantly sweep through the 24 different sequence variations of your exact same program!
 
 
 

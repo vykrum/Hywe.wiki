@@ -7,16 +7,16 @@ The **Hygrid** is the foundational spatial framework for HYWE. It is a custom di
 
 ---
 
-## 1. A Novel Coordinate System (Originality)
+## 1. A Custom Discrete Geometry
 
-From everything visible in its structure and implementation, the Hygrid is a mathematically original coordinate system. It is a purpose-designed **integer hybrid orthogonal-hexagonal lattice** whose primary engineering goal is bit-exact arithmetic and deterministic growth, rather than geometric purity.
+The Hygrid is a purpose-designed **integer hybrid orthogonal-hexagonal lattice**. Its primary engineering goal is bit-exact arithmetic and deterministic growth rather than geometric purity. 
 
-It qualifies as a fundamentally new discrete geometry because:
-- It is **not** cube, axial, offset, or doubled (the four standard hexagonal systems used in games and computer science).
-- It is **not** a regular hexagonal lattice. The neighbour vectors and modular validation rules produce a sparse hybrid point set.
-- It is **not** a simple square or rectangular grid, yet it retains explicit six-way adjacency tables.
+While it shares concepts with conventional coordinate systems, it diverges structurally to meet HYWE's specific architectural requirements:
+- **Unlike standard hexagonal systems** (such as cube, axial, or offset coordinates), the Hygrid relies on orientation-dependent parity constraints (`% 2` / `% 4`) rather than uniform offset math or 3-axis vectors.
+- **Unlike a regular hexagonal lattice**, its neighbour vectors and modular validation rules produce a sparse hybrid point set rather than regular hexagons.
+- **Unlike a simple square grid**, it explicitly enforces six-way adjacency tables mapped onto Cartesian coordinates.
 
-The unique combination of tagged integer triples, orientation-dependent parity constraints (`% 2` / `% 4`), and 24 hard-coded anisotropic neighbour tables (encoding orientation, rotation, and start direction simultaneously) does not match any widely documented discrete lattice used in computational geometry or architectural layout engines. It is an entirely fresh coordinate system invented specifically for HYWE's deterministic topology engine.
+This specific combination of tagged integer triples and 24 hard-coded anisotropic neighbour tables allows HYWE to maintain orthogonal boundary compatibility while achieving the topological flexibility of a hex grid, without relying on continuous floating-point math.
 
 ---
 
@@ -35,7 +35,9 @@ type Hxl =
 - `z`: Elevation/layer (also integer).
 - The three tags carry occupancy semantics used by the growth algorithms.
 
-Only a specific sparse subset of integer pairs `(x, y)` are legal on the Hygrid; the rest are rejected by strict validation rules.
+Only a specific sparse subset of integer pairs `(x, y)` are legal on the Hygrid; the rest are rejected by strict validation rules. 
+
+Additionally, the exact center of the grid on any given elevation `(0, 0, elv)` is explicitly reserved as the **Identity Hexel** (`RV(0,0, elv)`) and acts as the structural root for coordinate mapping.
 
 ---
 
@@ -78,7 +80,7 @@ Neighbours are **never** computed dynamically from a universal formula. Instead,
 sequence : Sqn → (int * int)[]   // self + 6 offsets
 ```
 
-For example, a Vertical, Clockwise sequence starting East (`VRCWEE`) yields:
+For example, a Vertical, Clockwise sequence starting East (`VRCWEE`) yields an array of exactly 7 coordinate offsets (`self` + 6 neighbours):
 ```fsharp
 VRCWEE → [| 0,0;  2,0;  1,-2; -1,-2; -2,0; -1,2;  1,2 |]
 ```
@@ -102,11 +104,12 @@ By passing an architectural program through each of the 24 hard-coded operators,
 
 | Operation | How it is performed |
 |-----------|---------------------|
-| **Neighbour test** | Integer offset lookup + occupancy set check. |
+| **Neighbour test** | Fast `O(1)` offset lookup using a `HashSet`. Semantic tags (`RV`, `EX`) are normalized to `AV` before hashing to ensure pure coordinate equality checks. |
 | **Distance / range** | Not a classic cube distance; derived purely from the growth process itself. |
 | **Line drawing** | Custom integer stepping (`hxlLin`) that respects the specific orientation parity rules. |
 | **Boundary clipping** | Integer point-in-polygon style tests performed directly on the validated lattice. |
 | **Area** | A simple count of occupied integer cells (scaled later for display). |
+| **Serialization** | Because the grid is purely integer-based, coordinates and topological states are heavily compressed into **Base34 strings** (excluding 'I' and 'O') for clean, deterministic sharing. |
 
 ---
 

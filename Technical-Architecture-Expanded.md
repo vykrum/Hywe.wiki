@@ -69,6 +69,11 @@ Outputs:
 - volumetric continuity
 - WebGPU visualization
 
+> [!NOTE]
+> The WebGPU Massing renderer is currently **Experimental**.
+> 
+> It reads the vertical stacking configurations derived from Zaxel primitives and uses Goxel boundaries to generate 3D polygonal meshes. By leveraging the high-performance capabilities of WebGPU, HYWE can render complex deterministic topological massing rapidly in the browser. Further optimizations for massing and sequence visualization are actively under development.
+
 ---
 
 ## Analyze

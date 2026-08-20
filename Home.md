@@ -10,7 +10,8 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 *Foundational concepts, positioning, and critical reflections guiding the HYWE project.*
 
 - [[Research-Questions]]
-- [[What-HYWE-Currently-Is]]
+- [[System-Status]]
+- [[Intent-Over-Illustration]]
 - [[Design-Principles]]
 - [[Guarantees-and-Non-Guarantees]]
 
@@ -21,7 +22,6 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 
 - [[Getting-Started]]
 - [[Input]]
-- [[Node-Tree]]
 - [[Boundary]]
 - [[Layout]]
 - [[Analysis]]
@@ -37,7 +37,6 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 - [[Grammar]]
 - [[Terminology]]
 - [[Platform-Ontology]]
-- [[Relational-Hierarchy]]
 - [[Hygrid]]
 - [[Determinism]]
 - [[Configuration-Generation]]
@@ -50,8 +49,6 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 - [[Formal-Model]]
 - [[Canonical-Conformance-Specification]]
 - [[Parsing]]
-- [[Resolution]]
-- [[WebGPU-Massing]]
 - [[Technical-Architecture-Expanded]]
 
 ---
@@ -61,17 +58,11 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 
 - [[Experiments]]
 - [[Benchmarks]]
-- [[Examples]]
 
 ---
 
 ## Future Research
 *Future directions, speculative investigations, and machine learning integration.*
 
-- [[Open-Problems]]
 - [[Data-Collection-and-Training]]
 - [[Distributed-Analysis]]
-- [[Adaptive-Aggregation]]
-- [[Structural-Logic]]
-- [[DFMA-Integration]]
-
