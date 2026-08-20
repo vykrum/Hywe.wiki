@@ -9,10 +9,14 @@ The upper half of the HYWE interface is dedicated to the **Input Section**, wher
 
 The Interactive Tree is a visual representation of your spatial hierarchy. It is where you build the programmatic logic of your building before it becomes physical geometry.
 
-* **Adding and Grouping Nodes:** The tree represents structural containment (governed by the `Nexel` nesting context). Grouping nodes together (e.g., placing "Office A" under "Department Zone") tells the engine to physically nest those spaces inside a shared parent boundary on the canvas.
+* **Adding Nodes:** The tree represents structural containment (governed by the `Nexel` nesting context). Child nodes can be added by clicking the + at the bottom of the node.
+<img width="253" height="196" alt="node-add" src="https://github.com/user-attachments/assets/4ffe4472-502e-4296-a9a1-fda1093dd1ef" />
+
 * **Levels & Elevation:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
 * **Creating Adjacency:** Nodes that share a parent in the tree will be evaluated as adjacent peers in the layout.
 * **Modifying Node Properties:** You can define a node's target **Area/Weight**, **Base (Elevation)**, and **Extrusion (Height)** directly from the tree UI.
+* **Moving/Reordering:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
+<img width="540" height="207" alt="node-move" src="https://github.com/user-attachments/assets/39fb879e-853d-4b0b-b622-abad08505d33" />
 
 ---
 
