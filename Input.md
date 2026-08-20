@@ -13,10 +13,15 @@ The Interactive Tree is a visual representation of your spatial hierarchy. It is
 <img width="253" height="196" alt="node-add" src="https://github.com/user-attachments/assets/4ffe4472-502e-4296-a9a1-fda1093dd1ef" />
 
 * **Levels & Elevation:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
-* **Creating Adjacency:** Nodes that share a parent in the tree will be evaluated as adjacent peers in the layout.
-* **Modifying Node Properties:** You can define a node's target **Area/Weight**, **Base (Elevation)**, and **Extrusion (Height)** directly from the tree UI.
-* **Moving/Reordering:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
+
+* **Modifying Node Properties:** You can define a node's target **Area/Weight** and **Label** inline.
+<img width="253" height="196" alt="node-names" src="https://github.com/user-attachments/assets/1536d155-c830-4833-8d48-ce7297fb6e96" />
+
+* **Moving/Reordering Nodes:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
 <img width="540" height="207" alt="node-move" src="https://github.com/user-attachments/assets/39fb879e-853d-4b0b-b622-abad08505d33" />
+
+* **Deleting Nodes:** On selecting _Delete_ from the node menu the node changes color. Click on **DELETE** to reconfirm.
+<img width="253" height="196" alt="node-delete" src="https://github.com/user-attachments/assets/a1e3eaeb-7e12-4008-99e0-4aeea4b07917" />
 
 ---
 
