@@ -10,7 +10,7 @@ The upper half of the HYWE interface is dedicated to the **Input Section**, wher
 The Interactive Tree is a visual representation of your spatial hierarchy. It is where you build the programmatic logic of your building before it becomes physical geometry.
 
 * **Adding Nodes:** The tree represents structural containment (governed by the `Nexel` nesting context). Child nodes can be added by clicking the + at the bottom of the node.
-[Hywe-code.txt](https://github.com/user-attachments/files/31291894/Hywe-code.txt)
+<img width="253" height="196" alt="node-add" src="https://github.com/user-attachments/assets/b7115fcc-c2b9-452b-a5f6-1c4e23684198" />
 
 * **Levels & Elevation:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
 
