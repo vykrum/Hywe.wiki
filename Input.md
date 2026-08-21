@@ -9,20 +9,24 @@ The upper half of the HYWE interface is dedicated to the **Input Section**, wher
 
 The Interactive Tree is a visual representation of your spatial hierarchy. It is where you build the programmatic logic of your building before it becomes physical geometry.
 
-* **Adding Nodes:** The tree represents structural containment (governed by the `Nexel` nesting context). Child nodes can be added by clicking the + at the bottom of the node.
+* **Add Node:** The tree represents structural containment (governed by the `Nexel` nesting context). Child nodes can be added by clicking the + at the bottom of the node.
 <img width="253" height="196" alt="node-add" src="https://github.com/user-attachments/assets/b7115fcc-c2b9-452b-a5f6-1c4e23684198" />
 
-* **Levels & Elevation:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
-
-* **Modifying Node Properties:** You can define a node's target **Area/Weight** and **Label** inline.
+* **Modify Node:** You can define a node's target **Area/Weight** and **Label** inline.
 <img width="253" height="196" alt="node-name" src="https://github.com/user-attachments/assets/72e6f339-ccb4-4f50-aa39-4fad99acb521" />
 
 
-* **Moving/Reordering Nodes:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
+* **Move Node:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
 <img width="303" height="184" alt="node-move" src="https://github.com/user-attachments/assets/6b91af7c-e533-4cae-8e94-2d38eb2427bf" />
 
-* **Deleting Nodes:** On selecting _Delete_ from the node menu the node changes color. Click on **DELETE** to reconfirm.
+* **Delete Node:** On selecting _Delete_ from the node menu the node changes color. Click on **DELETE** to reconfirm.
 <img width="253" height="196" alt="node-delete" src="https://github.com/user-attachments/assets/4d3aedee-7e69-4f63-a60e-6dfdcb0447f8" />
+
+* **Elevate Node:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
+<img width="253" height="232" alt="node-elevate" src="https://github.com/user-attachments/assets/4eadb9bc-58f7-4350-b74b-df288336e166" />
+
+* **Nest Node:** Sub divide individual spaces at a level into smaller compartments. Nodes with children cannot be nested.
+<img width="253" height="232" alt="node-nest" src="https://github.com/user-attachments/assets/516855db-979d-4a26-ba1b-4eefb047fc67" />
 
 ---
 
