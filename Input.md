@@ -10,7 +10,7 @@ The upper half of the HYWE interface is dedicated to the **Input Section**, wher
 The Interactive Tree is a visual representation of your spatial hierarchy. It is where you build the programmatic logic of your building before it becomes physical geometry.
 
 * **Adding Nodes:** The tree represents structural containment (governed by the `Nexel` nesting context). Child nodes can be added by clicking the + at the bottom of the node.
-<img width="253" height="196" alt="node-add" src="https://github.com/user-attachments/assets/4ffe4472-502e-4296-a9a1-fda1093dd1ef" />
+[Hywe-code.txt](https://github.com/user-attachments/files/31291894/Hywe-code.txt)
 
 * **Levels & Elevation:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
 
@@ -19,10 +19,10 @@ The Interactive Tree is a visual representation of your spatial hierarchy. It is
 
 
 * **Moving/Reordering Nodes:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
-<img width="540" height="207" alt="node-move" src="https://github.com/user-attachments/assets/39fb879e-853d-4b0b-b622-abad08505d33" />
+<img width="303" height="184" alt="node-move" src="https://github.com/user-attachments/assets/6b91af7c-e533-4cae-8e94-2d38eb2427bf" />
 
 * **Deleting Nodes:** On selecting _Delete_ from the node menu the node changes color. Click on **DELETE** to reconfirm.
-<img width="253" height="196" alt="node-delete" src="https://github.com/user-attachments/assets/a1e3eaeb-7e12-4008-99e0-4aeea4b07917" />
+<img width="253" height="196" alt="node-delete" src="https://github.com/user-attachments/assets/4d3aedee-7e69-4f63-a60e-6dfdcb0447f8" />
 
 ---
 
