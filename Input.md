@@ -9,7 +9,7 @@ The upper half of the HYWE interface is dedicated to the **Input Section**, wher
 
 The Interactive Tree is a visual representation of your spatial hierarchy. It is where you build the programmatic logic of your building before it becomes physical geometry.
 
-* **Add Node:** The tree represents structural containment (governed by the `Nexel` nesting context). Child nodes can be added by clicking the + at the bottom of the node.
+* **Add Node:** The tree represents structural containment. Child nodes can be added by clicking the + at the bottom of the node.
 <img width="253" height="196" alt="node-add" src="https://github.com/user-attachments/assets/b7115fcc-c2b9-452b-a5f6-1c4e23684198" />
 
 * **Modify Node:** You can define a node's target **Area/Weight** and **Label** inline.
