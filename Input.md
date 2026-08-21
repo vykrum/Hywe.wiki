@@ -15,7 +15,8 @@ The Interactive Tree is a visual representation of your spatial hierarchy. It is
 * **Levels & Elevation:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
 
 * **Modifying Node Properties:** You can define a node's target **Area/Weight** and **Label** inline.
-https://github.com/user-attachments/assets/5cf5d0e0-6a43-420b-8ef2-1db81d5fda13
+<img width="253" height="196" alt="node-name" src="https://github.com/user-attachments/assets/72e6f339-ccb4-4f50-aa39-4fad99acb521" />
+
 
 * **Moving/Reordering Nodes:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
 <img width="540" height="207" alt="node-move" src="https://github.com/user-attachments/assets/39fb879e-853d-4b0b-b622-abad08505d33" />
