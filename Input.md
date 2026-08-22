@@ -2,8 +2,18 @@
 # Interface: Input
 
 The upper half of the HYWE interface is dedicated to the **Input Section**, where you declare your architectural program, manage your workflow, and trigger the layout generation engine. 
-
 ---
+## Core Input Controls
+
+### Node / Code Toggle & Undo/Redo
+HYWE offers two ways to interact with your architectural program:
+* **Node View (Default):** The visual Interactive Tree.
+<img width="837" height="556" alt="Node" src="https://github.com/user-attachments/assets/93640a3f-065c-4ecc-bf2f-1e6d300cacd9" />
+
+* **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree.
+<img width="837" height="582" alt="Code" src="https://github.com/user-attachments/assets/d146a3aa-b908-4478-adf7-4dfce80d886c" />
+
+* **Undo / Redo:** Located alongside the toggle, these controls allow you to safely step backward or forward through your recent programmatic changes.
 
 ## The Interactive Tree
 
@@ -30,13 +40,7 @@ The Interactive Tree is a visual representation of your spatial hierarchy. It is
 
 ---
 
-## Core Input Controls
 
-### Node / Code Toggle & Undo/Redo
-HYWE offers two ways to interact with your architectural program:
-* **Node View (Default):** The visual Interactive Tree.
-* **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree.
-* **Undo / Redo:** Located alongside the toggle, these controls allow you to safely step backward or forward through your recent programmatic changes.
 
 ### The Hyweave Button
 The primary execution trigger. Clicking **Hyweave** compiles your current tree state, invokes the deterministic geometry solver, and generates the spatial layout on the canvas below. 
