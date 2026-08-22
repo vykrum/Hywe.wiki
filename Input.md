@@ -1,21 +1,22 @@
 # Input
-# Interface: Input
 
 The upper half of the HYWE interface is dedicated to the **Input Section**, where you declare your architectural program, manage your workflow, and trigger the layout generation engine. 
----
-## Core Input Controls
 
-### Node / Code Toggle & Undo/Redo
-HYWE offers two ways to interact with your architectural program:
+## Switching and Navigating
+
+### Node / Code Toggle
+HYWE offers two ways to outline your intent. The control to switch between the two is located at the top right corner:
 * **Node View (Default):** The visual Interactive Tree.
 <img width="837" alt="Node" src="https://github.com/user-attachments/assets/93640a3f-065c-4ecc-bf2f-1e6d300cacd9" />
 
 * **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree.
 <img width="837" alt="Code" src="https://github.com/user-attachments/assets/6687df0a-128c-4904-aa70-57a397934e27" />
 
-* **Undo / Redo:** Located alongside the toggle, these controls allow you to safely step backward or forward through your recent programmatic changes.
+### Undo/Redo
+Located alongside the toggle, these controls allow you to safely step backward or forward through your recent programmatic changes.
 
-* **Install:** Located on the top right, allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities. Will not be visible if app is already installed.
+### Install
+Located on the top right, allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities. Will not be visible if app is already installed.
 
 ## The Interactive Tree
 
