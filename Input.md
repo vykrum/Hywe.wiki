@@ -8,7 +8,7 @@ The upper half of the HYWE interface is dedicated to the **Input Section**, wher
 ### Node / Code Toggle & Undo/Redo
 HYWE offers two ways to interact with your architectural program:
 * **Node View (Default):** The visual Interactive Tree.
-<img width="837" height="556" alt="Node" src="https://github.com/user-attachments/assets/93640a3f-065c-4ecc-bf2f-1e6d300cacd9" />
+<img width="837" alt="Node" src="https://github.com/user-attachments/assets/93640a3f-065c-4ecc-bf2f-1e6d300cacd9" />
 
 * **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree.
 <img width="837" height="483" alt="Code" src="https://github.com/user-attachments/assets/6687df0a-128c-4904-aa70-57a397934e27" />
