@@ -15,6 +15,8 @@ HYWE offers two ways to interact with your architectural program:
 
 * **Undo / Redo:** Located alongside the toggle, these controls allow you to safely step backward or forward through your recent programmatic changes.
 
+* **Install:** Located on the top right, allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities. Will not be visible if app is already installed.
+
 ## The Interactive Tree
 
 The Interactive Tree is a visual representation of your spatial hierarchy. It is where you build the programmatic logic of your building before it becomes physical geometry.
@@ -54,7 +56,4 @@ The Waggle exchange serves as the communication and import/export mechanism.
 <img width="342" height="487" alt="waggleExchange" src="https://github.com/user-attachments/assets/852a6510-1447-4c3d-9035-2a71d7edd180" />
 
 It allows you to load predefined **Presets** to quickly scaffold new layouts, completely **Reset** your current workspace, explore layout examples and illustrations in the **Gallery**, package your configurations, or share your deterministic strings across sessions.
-
-### Install
-Allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities.
 
