@@ -45,7 +45,11 @@ The primary execution trigger. Clicking **Hyweave** compiles your current tree s
 Because HYWE uses deterministic sequence rules, a single Interactive Tree can be evaluated into multiple valid topologies. This slider allows you to instantly sweep through the 24 possible topological sequences (e.g., `VRCCNE`, `HRCWWW`) to explore alternative spatial arrangements for the exact same architectural program.
 
 ### Waggle Exchange
-The Waggle exchange serves as the communication and import/export mechanism. It allows you to load predefined **Presets** to quickly scaffold new layouts, completely **Reset** your current workspace, explore layout examples and illustrations in the **Gallery**, package your configurations, or share your deterministic strings across sessions.
+The Waggle exchange serves as the communication and import/export mechanism.
+ 
+<img width="342" height="487" alt="waggleExchange" src="https://github.com/user-attachments/assets/852a6510-1447-4c3d-9035-2a71d7edd180" />
+
+It allows you to load predefined **Presets** to quickly scaffold new layouts, completely **Reset** your current workspace, explore layout examples and illustrations in the **Gallery**, package your configurations, or share your deterministic strings across sessions.
 
 ### Install
 Allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities.
