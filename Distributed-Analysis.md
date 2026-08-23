@@ -1,5 +1,3 @@
-# Distributed Analysis
-
 > [!NOTE]
 > **Status:** SPECULATIVE
 
