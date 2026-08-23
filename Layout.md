@@ -1,6 +1,6 @@
-# Interface: Layout
-
 The **Layout** tab is the primary output visualization window on the lower half of the HYWE interface. It displays the live, computed spatial reality resulting from your programmatic inputs.
+
+<img width="1763" height="1578" alt="HYWE_Layout" src="https://github.com/user-attachments/assets/d3457b62-70aa-45fe-abca-802b4f1a42f1" />
 
 ## The Spatial Canvas
 
@@ -14,5 +14,5 @@ When you click the `Hyweave` button, the engine calculates the deterministic geo
 
 The Spatial Canvas is not a static drawing; it is a live computational output. 
 * **Dynamic Reflow:** If you increase the Area weight of a central room in the Interactive Tree and re-weave, you will watch the surrounding rooms procedurally reorganize and flow around the expanded space to maintain their adjacency constraints.
-* **No Drag-and-Drop:** You cannot click and drag the walls directly on the canvas. To alter the size, location, or adjacency of a room, you must change its semantic relationships in the Interactive Tree above.
+* **No Drag-and-Drop:** You cannot click and drag to alter layouts directly on the canvas. To alter the size, location, or adjacency of a space, you must change its semantic relationships in the Interactive Tree above.
 
