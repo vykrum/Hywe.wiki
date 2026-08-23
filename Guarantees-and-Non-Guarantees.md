@@ -1,5 +1,3 @@
-# HYWE Guarantees & Non-Guarantees
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
