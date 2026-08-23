@@ -1,5 +1,3 @@
-# HYWE Formal Model
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
