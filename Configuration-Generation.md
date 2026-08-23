@@ -1,5 +1,3 @@
-# Configuration Generation
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
