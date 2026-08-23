@@ -1,5 +1,3 @@
-# Canonical Conformance Specification
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
