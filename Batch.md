@@ -1,10 +1,8 @@
-# Interface: Batch
-
 The **Batch** tab allows users to explore the full computational breadth of HYWE's deterministic layout engine.
 
-## Overview
-
 A single architectural program defined in the Interactive Tree does not have a single "correct" layout. Because HYWE is driven by sequential placement logic, changing the sequence in which nodes are mapped onto the `Hexel` grid results in radically different, yet entirely valid, topologies.
+
+<img width="1763" height="3076" alt="HYWE_Batch" src="https://github.com/user-attachments/assets/bbb8bfeb-e096-4177-975a-d4fe8458afc4" />
 
 ## Batch Processing
 
