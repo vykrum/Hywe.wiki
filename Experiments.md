@@ -1,5 +1,3 @@
-# Canonical Experiments
-
 A core set of canonical experiments that connect HYWE's theoretical research questions directly to empirical evidence. These experiments trace the growth of complexity and the deterministic guarantees of the spatial compiler.
 
 ## Planned Experiments
