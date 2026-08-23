@@ -1,5 +1,3 @@
-# Hygrid
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 > **Role:** Spatial Substrate
