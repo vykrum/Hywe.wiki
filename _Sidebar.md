@@ -35,5 +35,5 @@
 - [[Benchmarks]]
 
 ### Future Research
-- [[Data-Collection-and-Training]]
+- [[Data-Collection]]
 - [[Distributed-Analysis]]

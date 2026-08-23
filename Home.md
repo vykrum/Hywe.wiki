@@ -62,5 +62,5 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 ## Future Research
 *Future directions, speculative investigations, and machine learning integration.*
 
-- [[Data-Collection-and-Training]]
+- [[Data-Collection]]
 - [[Distributed-Analysis]]
