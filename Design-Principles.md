@@ -1,5 +1,3 @@
-# Design Principles
-
 HYWE is guided by a set of evolving computational and architectural principles.
 
 These principles are not rigid rules, but directional ideas shaping the development of the system.
