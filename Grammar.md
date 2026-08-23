@@ -1,5 +1,3 @@
-# Grammar
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
