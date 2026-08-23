@@ -1,5 +1,3 @@
-# Determinism
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
