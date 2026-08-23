@@ -1,5 +1,3 @@
-# Interface: Report
-
 The **Report** tab extracts precise, mathematically reliable spatial analytics from the deterministic grid without relying on manual drafting measurements or floating-point CAD area tools. 
 
 Because the environment is built on a rigid `Hexel` lattice and processed through the `Goxel` geometry engine, spatial reporting is inherently algorithmic and robust.
