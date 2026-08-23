@@ -1,5 +1,3 @@
-# Input
-
 The upper half of the HYWE interface is dedicated to the **Input Section**, where you declare your architectural program, manage your workflow, and trigger the layout generation engine. 
 
 ## Switching and Navigating
