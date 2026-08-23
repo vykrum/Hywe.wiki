@@ -1,6 +1,6 @@
 The **Layout** tab is the primary output visualization window on the lower half of the HYWE interface. It displays the live, computed spatial reality resulting from your programmatic inputs.
 
-<img width="1763" height="1578" alt="HYWE_Layout" src="https://github.com/user-attachments/assets/d3457b62-70aa-45fe-abca-802b4f1a42f1" />
+<img width="1763" alt="HYWE_Layout" src="https://github.com/user-attachments/assets/d3457b62-70aa-45fe-abca-802b4f1a42f1" />
 
 ## The Spatial Canvas
 
