@@ -1,10 +1,8 @@
-# Interface: Boundary
-
 The **Boundary** tab in the lower half of the interface provides an interactive environment for defining the rigid, outer constraints of your spatial site before layout generation occurs.
 
-## Overview
-
 Unlike the interactive tree, which focuses on the relational program, the Boundary interface allows you to sculpt the physical container that your generated layout must conform to. This is crucial for real-world architectural applications where a building must fit within a specific property line or existing structural shell.
+
+<img width="875" alt="HYWE_Boundary" src="https://github.com/user-attachments/assets/831a790c-f01a-4e0e-a08f-5c1a6d9628a5" />
 
 ## Functionality
 
