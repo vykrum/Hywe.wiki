@@ -1,5 +1,3 @@
-# Benchmarks
-
 - **Runtime**: WebAssembly (Mono)
 - **Build Configuration**: Release
 
