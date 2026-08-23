@@ -1,5 +1,3 @@
-# Intent Over Illustration
-
 <img width="800" height="100" alt="1" src="https://github.com/user-attachments/assets/edee720c-5097-4985-aade-3f4b31ddbf89" />
 
 ### The Burden
