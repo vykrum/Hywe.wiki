@@ -1,5 +1,3 @@
-# Platform Ontology
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
