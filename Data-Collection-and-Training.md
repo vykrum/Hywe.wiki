@@ -1,5 +1,3 @@
-# Data Collection and Training
-
 > [!NOTE]
 > **Status:** ACTIVE
 
