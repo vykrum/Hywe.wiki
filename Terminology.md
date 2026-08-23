@@ -1,5 +1,3 @@
-# Terminology
-
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
