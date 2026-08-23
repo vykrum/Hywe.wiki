@@ -1,13 +1,8 @@
 # Interface: Analysis
 
-> [!WARNING]
-> **Status:** SPECULATIVE / RESEARCH
+The Analysis tab evaluates the *performance* and *efficiency* to provide real-time computational evaluation of the selected spatial configuration. 
 
-The **Analysis** tab aims to provide real-time, computational evaluation of the generated spatial layout. 
-
-While the *Report* tab focuses on static geometric facts (like raw area or physical adjacency matrices), the Analysis tab is designed to evaluate the *performance* and *efficiency* of the spatial configuration against defined architectural metrics. 
-
-*(Note: A unified evaluation `Score` function is currently un-implemented and remains an active area of theoretical research. Once implemented, this function will mathematically expose the weights for properties like adjacency satisfaction, hierarchy preservation, and circulation efficiency to avoid "computationally better" becoming an opaque claim).*
+<img width="1763" alt="HYWE_Analysis" src="https://github.com/user-attachments/assets/fbc1c4f5-ce46-4447-9c33-72664ca3b1b7" />
 
 ## Proposed Key Features
 
