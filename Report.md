@@ -4,6 +4,8 @@ The **Report** tab extracts precise, mathematically reliable spatial analytics f
 
 Because the environment is built on a rigid `Hexel` lattice and processed through the `Goxel` geometry engine, spatial reporting is inherently algorithmic and robust.
 
+<img width="907" alt="HYWE_Report" src="https://github.com/user-attachments/assets/6876bbd0-85a2-4ef3-bc26-1400cf5e70cb" />
+
 ---
 
 ## 1. Geometric Area Calculation
