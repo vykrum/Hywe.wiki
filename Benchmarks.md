@@ -1,11 +1,11 @@
+### Current Data (.NET 10)
 - **Runtime**: WebAssembly (Mono)
-- **Browser**: Firefox (.NET 10) / Edge (.NET 8 Baseline)
+- **Browser**: Firefox
 - **Build Configuration**: Release
 
 ### Performance Benchmark
 Latency and standard deviation metrics for generating canonical topological presets.
 
-#### Current Benchmark Environment: .NET 10
 | Layout | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) | Total Time (ms) |
 |--------|----------|------------|------------------|------------------|------------------|---------|-----------------|
 | Simple | VRCWEE | 10 | 63.00 | 69.00 | 65.10 | 1.76 | 651.00 |
@@ -337,6 +337,9 @@ Latency metrics scaling up to 1,000 architectural nodes.
 ---
 
 ### Historical Data / Baseline (.NET 8)
+- **Runtime**: WebAssembly (Mono)
+- **Browser**: Firefox
+- **Build Configuration**: Release
 
 <details>
 <summary><b>View .NET 8 Performance Benchmark</b></summary>
