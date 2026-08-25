@@ -336,7 +336,7 @@ Latency metrics scaling up to 1,000 architectural nodes.
 | 1000 | HRCCNW | 10 | 1032.00 | 1075.00 | 1048.50 | 12.78 |
 ---
 
-## Historical Data / Baseline (.NET 8)
+## Historical Data (.NET 8)
 - **Runtime**: WebAssembly (Mono)
 - **Browser**: Firefox
 - **Build Configuration**: Release
@@ -344,7 +344,6 @@ Latency metrics scaling up to 1,000 architectural nodes.
 <details>
 <summary><b>View .NET 8 Performance Benchmark</b></summary>
 
-#### .NET 8 (Baseline)
 | Layout | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) | Total Time (ms) |
 |--------|----------|------------|------------------|------------------|------------------|---------|-----------------|
 | Simple | VRCWEE | 10 | 271.50 | 284.20 | 276.51 | 4.24 | 2765.10 |
@@ -425,7 +424,6 @@ Latency metrics scaling up to 1,000 architectural nodes.
 <details>
 <summary><b>View .NET 8 Repeatability Benchmark</b></summary>
 
-#### .NET 8 (Baseline)
 | Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
 |--------|----------|------------|------------------|--------------|-------------------------|
 | Simple | VRCWEE | 10 | true | 100% | `19EFD7F1` |
@@ -506,7 +504,6 @@ Latency metrics scaling up to 1,000 architectural nodes.
 <details>
 <summary><b>View .NET 8 Scaling Benchmark</b></summary>
 
-#### .NET 8 (Baseline)
 | Scale (Nodes) | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) |
 |---------------|----------|------------|------------------|------------------|------------------|---------|
 | 10 | VRCWEE | 10 | 375.50 | 444.70 | 403.94 | 20.63 |
