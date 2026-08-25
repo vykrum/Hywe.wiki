@@ -161,6 +161,80 @@ Latency and standard deviation metrics for generating canonical topological pres
 Validation of exact reproducibility of topology signatures for canonical inputs across repeated executions.
 
 .NET10
+| Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
+|--------|----------|------------|------------------|--------------|-------------------------|
+| Simple | VRCWEE | 10 | true | 100% | `1054D724` |
+| Simple | VRCCEE | 10 | true | 100% | `3964E10` |
+| Simple | VRCWSE | 10 | true | 100% | `53E2969B` |
+| Simple | VRCCSE | 10 | true | 100% | `7D7035CE` |
+| Simple | VRCWSW | 10 | true | 100% | `7CCCDE03` |
+| Simple | VRCCSW | 10 | true | 100% | `7D7035CE` |
+| Simple | VRCWWW | 10 | true | 100% | `7CCCDE03` |
+| Simple | VRCCWW | 10 | true | 100% | `809E3EC` |
+| Simple | VRCWNW | 10 | true | 100% | `4E6A158F` |
+| Simple | VRCCNW | 10 | true | 100% | `F631E8B` |
+| Simple | VRCWNE | 10 | true | 100% | `6B9833B9` |
+| Simple | VRCCNE | 10 | true | 100% | `8D15E85` |
+| Simple | HRCWNN | 10 | true | 100% | `769EF555` |
+| Simple | HRCCNN | 10 | true | 100% | `228D3B2` |
+| Simple | HRCWNE | 10 | true | 100% | `6959BFA6` |
+| Simple | HRCCNE | 10 | true | 100% | `1CE935A0` |
+| Simple | HRCWSE | 10 | true | 100% | `2E7FEDD` |
+| Simple | HRCCSE | 10 | true | 100% | `7FB912F6` |
+| Simple | HRCWSS | 10 | true | 100% | `55B6FD4D` |
+| Simple | HRCCSS | 10 | true | 100% | `379B0716` |
+| Simple | HRCWSW | 10 | true | 100% | `1890ECD` |
+| Simple | HRCCSW | 10 | true | 100% | `379B0716` |
+| Simple | HRCWNW | 10 | true | 100% | `1890ECD` |
+| Simple | HRCCNW | 10 | true | 100% | `1A05C116` |
+| Branched | VRCWEE | 10 | true | 100% | `754ED18` |
+| Branched | VRCCEE | 10 | true | 100% | `4E214118` |
+| Branched | VRCWSE | 10 | true | 100% | `6E7A4EA5` |
+| Branched | VRCCSE | 10 | true | 100% | `C1FEAD4` |
+| Branched | VRCWSW | 10 | true | 100% | `658F08B` |
+| Branched | VRCCSW | 10 | true | 100% | `16506B2A` |
+| Branched | VRCWWW | 10 | true | 100% | `19CD6135` |
+| Branched | VRCCWW | 10 | true | 100% | `6FA14305` |
+| Branched | VRCWNW | 10 | true | 100% | `231DB6CB` |
+| Branched | VRCCNW | 10 | true | 100% | `7EBBA497` |
+| Branched | VRCWNE | 10 | true | 100% | `1480A079` |
+| Branched | VRCCNE | 10 | true | 100% | `1EC9F9A5` |
+| Branched | HRCWNN | 10 | true | 100% | `63A31B6C` |
+| Branched | HRCCNN | 10 | true | 100% | `37C3E2D` |
+| Branched | HRCWNE | 10 | true | 100% | `1282EDA5` |
+| Branched | HRCCNE | 10 | true | 100% | `55A15B50` |
+| Branched | HRCWSE | 10 | true | 100% | `F9ACDDC` |
+| Branched | HRCCSE | 10 | true | 100% | `12BD9746` |
+| Branched | HRCWSS | 10 | true | 100% | `3C21DC6C` |
+| Branched | HRCCSS | 10 | true | 100% | `5A08DB47` |
+| Branched | HRCWSW | 10 | true | 100% | `3BF1CA10` |
+| Branched | HRCCSW | 10 | true | 100% | `167EB29B` |
+| Branched | HRCWNW | 10 | true | 100% | `5825A475` |
+| Branched | HRCCNW | 10 | true | 100% | `2F71A3DC` |
+| Stacked | VRCWEE | 10 | true | 100% | `29B69D7A` |
+| Stacked | VRCCEE | 10 | true | 100% | `7617FB65` |
+| Stacked | VRCWSE | 10 | true | 100% | `63CE8B5B` |
+| Stacked | VRCCSE | 10 | true | 100% | `7F95DC07` |
+| Stacked | VRCWSW | 10 | true | 100% | `5CD6F002` |
+| Stacked | VRCCSW | 10 | true | 100% | `7F95DC07` |
+| Stacked | VRCWWW | 10 | true | 100% | `5CD6F002` |
+| Stacked | VRCCWW | 10 | true | 100% | `675E28BE` |
+| Stacked | VRCWNW | 10 | true | 100% | `21642E07` |
+| Stacked | VRCCNW | 10 | true | 100% | `704ED404` |
+| Stacked | VRCWNE | 10 | true | 100% | `384DBD23` |
+| Stacked | VRCCNE | 10 | true | 100% | `58D62BFF` |
+| Stacked | HRCWNN | 10 | true | 100% | `36FCCCB` |
+| Stacked | HRCCNN | 10 | true | 100% | `2BE3C683` |
+| Stacked | HRCWNE | 10 | true | 100% | `525087E1` |
+| Stacked | HRCCNE | 10 | true | 100% | `2700D97A` |
+| Stacked | HRCWSE | 10 | true | 100% | `2EDD1E52` |
+| Stacked | HRCCSE | 10 | true | 100% | `4B0E0C05` |
+| Stacked | HRCWSS | 10 | true | 100% | `75F484FC` |
+| Stacked | HRCCSS | 10 | true | 100% | `43D49A11` |
+| Stacked | HRCWSW | 10 | true | 100% | `7794FA58` |
+| Stacked | HRCCSW | 10 | true | 100% | `43D49A11` |
+| Stacked | HRCWNW | 10 | true | 100% | `7794FA58` |
+| Stacked | HRCCNW | 10 | true | 100% | `2920819` |
 
 .NET8
 | Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
