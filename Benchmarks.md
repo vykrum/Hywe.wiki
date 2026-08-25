@@ -3,7 +3,9 @@
 
 ### Performance Benchmark
 Latency and standard deviation metrics for generating canonical topological presets.
+.NET10
 
+.NET8
 | Layout | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) | Total Time (ms) |
 |--------|----------|------------|------------------|------------------|------------------|---------|-----------------|
 | Simple | VRCWEE | 10 | 271.50 | 284.20 | 276.51 | 4.24 | 2765.10 |
@@ -82,7 +84,9 @@ Latency and standard deviation metrics for generating canonical topological pres
 
 ### Repeatability Benchmark
 Validation of exact reproducibility of topology signatures for canonical inputs across repeated executions.
+.NET10
 
+.NET8
 | Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
 |--------|----------|------------|------------------|--------------|-------------------------|
 | Simple | VRCWEE | 10 | true | 100% | `19EFD7F1` |
@@ -160,7 +164,9 @@ Validation of exact reproducibility of topology signatures for canonical inputs 
 
 ### Scaling Benchmark
 Latency metrics scaling up to 1,000 architectural nodes.
+.NET10
 
+.NET8
 | Scale (Nodes) | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) |
 |---------------|----------|------------|------------------|------------------|------------------|---------|
 | 10 | VRCWEE | 10 | 375.50 | 444.70 | 403.94 | 20.63 |
