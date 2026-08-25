@@ -3,6 +3,7 @@
 
 ### Performance Benchmark
 Latency and standard deviation metrics for generating canonical topological presets.
+
 .NET10
 
 .NET8
@@ -84,6 +85,7 @@ Latency and standard deviation metrics for generating canonical topological pres
 
 ### Repeatability Benchmark
 Validation of exact reproducibility of topology signatures for canonical inputs across repeated executions.
+
 .NET10
 
 .NET8
@@ -164,6 +166,7 @@ Validation of exact reproducibility of topology signatures for canonical inputs 
 
 ### Scaling Benchmark
 Latency metrics scaling up to 1,000 architectural nodes.
+
 .NET10
 
 .NET8
