@@ -1,4 +1,5 @@
 - **Runtime**: WebAssembly (Mono)
+- **Browser**: Firefox (.NET 10) / Edge (.NET 8 Baseline)
 - **Build Configuration**: Release
 
 ### Performance Benchmark
