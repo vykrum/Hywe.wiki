@@ -1,4 +1,4 @@
-### Current Data (.NET 10)
+## Current Data (.NET 10)
 - **Runtime**: WebAssembly (Mono)
 - **Browser**: Firefox
 - **Build Configuration**: Release
@@ -336,7 +336,7 @@ Latency metrics scaling up to 1,000 architectural nodes.
 | 1000 | HRCCNW | 10 | 1032.00 | 1075.00 | 1048.50 | 12.78 |
 ---
 
-### Historical Data / Baseline (.NET 8)
+## Historical Data / Baseline (.NET 8)
 - **Runtime**: WebAssembly (Mono)
 - **Browser**: Firefox
 - **Build Configuration**: Release
