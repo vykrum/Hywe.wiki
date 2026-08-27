@@ -9,7 +9,7 @@ Rather than beginning with fixed geometry, HYWE explores how programmatic intent
 
 - [[Research-Questions]]
 - [[System-Status]]
-- [[Intent-Over-Illustration]]
+- [[Design-Paradigm]]
 - [[Design-Principles]]
 - [[Guarantees-and-Non-Guarantees]]
 

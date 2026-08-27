@@ -8,7 +8,8 @@ A core philosophical and technical pillar of the HYWE engine is **Determinism**.
 Given a specific set of inputs, the HYWE compilation engine guarantees that it will mathematically yield the exact same discrete topological state every single time.
 
 The generation function can be formalized as:
-$$Configuration = F(P, Q, L, O, I)$$
+$$C = F(P, Q, L, O, I)$$
+*(In plain English: The final spatial configuration ($C$) is completely and predictably determined by exactly five inputs fed into the engine ($F$).)*
 
 Where:
 * **$P$** = Programmatic Intent (the parsed relational tree from the Lexel)
@@ -28,8 +29,8 @@ If all five inputs remain identical, the resulting Hexel allocation and generate
 ## Implementation Details
 
 To achieve strict determinism, HYWE implements several low-level guarantees:
-- **Integer Constancy:** Core topological operations on the grid execute using integer math, entirely eliminating floating-point precision differences or rounding errors that often plague geometric systems.
-- **Collision Avoidance Rules:** Resolution of conflicting space claims (when two spaces want the same coordinate) is governed by strict, predictable fallback rules defined by the sequence operator, rather than random assignment.
+- **Integer Constancy:** Core topological operations on the grid are extremely simple - the most complex math involved is basic integer addition. This entirely eliminates the floating-point precision differences or rounding errors that plague complex geometric systems.
+- **Collision Avoidance Rules:** A hexel's state strictly dictates its availability. Once a hexel is marked as Reserved (RV) by becoming part of a coxel, it cannot be claimed by another. Only Available (AV) hexels can be allocated to new coxels, eliminating any ambiguity or randomness in space assignment.
 
 For proof of this determinism in action across hundreds of runs, see the exact topological signature hashes in the [[Benchmarks]] benchmark.
 

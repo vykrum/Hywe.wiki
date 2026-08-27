@@ -2,7 +2,7 @@
 - [[Home]]
 - [[Research-Questions]]
 - [[System-Status]]
-- [[Intent-Over-Illustration]]
+- [[Design-Paradigm]]
 - [[Design-Principles]]
 - [[Guarantees-and-Non-Guarantees]]
 

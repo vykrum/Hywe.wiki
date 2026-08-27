@@ -17,9 +17,9 @@ $$F(P, Q, L, O, I) \rightarrow C$$
 
 ### 2. Adjacency Equivalence
 
-Two configurations $A$ and $B$ are adjacency-equivalent ($A \equiv_{adj} B$) if their connectivity matrices (shared edges/nodes) are identical.
+Two configurations $A$ and $B$ are adjacency-equivalent ($A \equiv_{adj} B$) if their adjacency relationships (where regions are adjacent if any of their hexels touch) are identical.
 
-**Invariant**: Sequence operators that result in the same physical clustering arrangement must yield mathematically identical functional Adjacency Matrices (`cxlAdj`), regardless of global coordinate orientation.
+**Invariant**: Sequence operators that result in the same physical clustering arrangement must yield mathematically identical functional Adjacency Matrices (`cxlAdj`), regardless of their absolute position or orientation on the hygrid.
 
 ## Implementation Invariants
 
@@ -29,20 +29,22 @@ These properties describe the behavior of the software implementation and are ac
 
 All core topological operations, boundary generation, and bounding-box mapping must execute using discrete integer arithmetic to avoid floating-point drift. 
 
-**Invariant**: For every Coxel $C_i$, the physical area $A(C_i)$ computed from its geometric polygon must strictly equal the topological area assigned by the `Xyxel` layout reproportioning, scaled by the global coordinate multiplier, without rounding error.
+**Invariant**: For every Coxel $C_i$, its total physical area $A(C_i)$ must strictly equal its constituent hexel count multiplied by exactly 4 square units, without rounding error.
 
 ### 4. Collision Avoidance
 
-The topological state is built on the atomic `Hexel` grid.
+The topological state is built on the Hygrid, which is tessellated by atomic `Hexel` units.
 
 **Invariant**: Let $H(C_i)$ denote the set of Hexels occupied by Coxel $C_i$. For any two distinct Coxels $C_i, C_j$ on the same level $L$:
 $$H(C_i) \cap H(C_j) = \emptyset$$
+*(In plain English: No two distinct Coxels on the same level can overlap or occupy the same Hexel.)*
 
 ### 5. Hierarchical Containment
 
 Nested spaces (handled via `Nexel`) are generated within the physical boundary constraint of their parent.
 
 **Invariant**: If $C_j$ is a child of $C_i$ ($C_j \subset C_i$), then all continuous geometric points bounded by $C_j$'s outer polygon must be contained strictly within or on the outer polygon of $C_i$.
+*(In plain English: A child space can never spill outside the physical boundaries of its parent space.)*
 
 ## System-Level Guarantees
 
