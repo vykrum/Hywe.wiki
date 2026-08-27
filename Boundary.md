@@ -17,11 +17,7 @@ In real-world applications, designs must often conform to specific site constrai
 ## Functionality
 
 * **Defining the Polygon:** Users can trace or define the outer limits of the site. Because HYWE is deterministic, this boundary is mapped directly to the underlying `Hexel` lattice.
-* **Islands and Voids:** You can define internal keep-out zones (such as existing elevator shafts or courtyards) that the generated configuration must route around.
 * **Planimetric Conformance:** Once a boundary is defined, the engine's `Xyxel` layout logic ensures that all generated rooms push outward to fill the boundary completely, without ever spilling outside the designated constraints.
-
-For deeper technical details on how boundaries are computed and enforced, see the [[Interactive-Boundary-Editor]] research page.
-
 
 ## Interactive Boundary Editor
 
