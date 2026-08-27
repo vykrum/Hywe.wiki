@@ -3,6 +3,16 @@ The **Boundary** tab in the lower half of the interface provides an interactive 
 Unlike the interactive tree, which focuses on the relational program, the Boundary interface allows you to sculpt the physical container that your generated layout must conform to. This is crucial for real-world architectural applications where a building must fit within a specific property line or existing structural shell.
 
 <img width="875" alt="HYWE_Boundary" src="https://github.com/user-attachments/assets/831a790c-f01a-4e0e-a08f-5c1a6d9628a5" />
+![HYWE_Boundary](assets/HYWE_Boundary.png)
+
+### What is a Boundary?
+In HYWE, a **Boundary** is the closed polygonal limit within which the 2D floor plan is generated. It serves as the physical container that defines the outer extents of the site or architectural footprint.
+
+### What is an Island?
+An **Island** is a void or "keep-out" zone located *inside* the outer boundary. Islands represent areas where no building mass is allowed to be placed. Common use cases include preserving existing features or designating unbuildable areas.
+
+### Why are they needed?
+In real-world applications, designs must often conform to specific site constraints or existing structural shells. The Boundary provides this definition, ensuring the generated layout has a specific context and physical extent. Islands are required for scenarios where certain areas within that context must remain empty, allowing for amenities, natural features, or circulation paths that pierce through the building mass.
 
 ## Functionality
 
