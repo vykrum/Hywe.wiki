@@ -33,3 +33,6 @@ When child spaces are deployed within a parent boundary:
 <img width="1024" height="724" alt="1787903617855-49e3fda7-f448-48a9-9e86-41eb82db6962_2" src="https://github.com/user-attachments/assets/5d54893f-8893-4908-bb2c-c17e618749b4" />
 <img width="1024" height="724" alt="1787903617855-49e3fda7-f448-48a9-9e86-41eb82db6962_3" src="https://github.com/user-attachments/assets/d867fd95-2f5d-429e-b9b9-7ead9b8be160" />
 <img width="1024" height="724" alt="1787903617855-49e3fda7-f448-48a9-9e86-41eb82db6962_6" src="https://github.com/user-attachments/assets/5ea1e80a-1b62-4c65-9994-3df3e111cb9c" />
+
+[Sample Report.pdf](https://github.com/user-attachments/files/31548827/Sample.Report.pdf)
+
