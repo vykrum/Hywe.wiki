@@ -16,9 +16,13 @@ HYWE explores an alternative starting point.
 
 ### The Genotype
 
-HYWE replaces the line with the relationship.
+HYWE does not introduce new architectural logic. It computationalises architectural logic that already exists. 
 
-Rather than beginning with fixed geometry, the system focuses on purpose, adjacency, hierarchy, and connection. A living relational graph emerges through the establishment of these relationships, creating a computational representation of design intent before form is resolved.
+Connectivity, adjacency, hierarchy, sequence, grouping, containment and circulation are fundamental architectural concerns that have always existed. Traditionally, those relationships are mediated through drawings, diagrams, spatial intuition, geometry, iteration, and eventually documentation. 
+
+HYWE says: **Let's make those relationships the source representation.** 
+
+HYWE provides an alternative computational route through familiar architectural reasoning. It investigates what happens when relational architectural reasoning is treated as a deterministic, executable computational process whose primary state is discrete and topological rather than geometric. 
 
 The result is not a finished solution, but a fluid organizational structure capable of adapting as ideas evolve.
 
@@ -44,12 +48,12 @@ The goal is to remain in the “why” longer, allowing the “how” to emerge 
 
 <img width="400" height="400" alt="4" src="https://github.com/user-attachments/assets/fd49fa8b-ecc4-4f9b-9e9d-acaa8f052ef1" />
 
-### The Invitation
+### Emergent Language
 
-HYWE is a browser-based spatial exploration framework investigating alternative computational approaches to early-stage architectural design.
+HYWE does not attempt to encode a new architectural style. Instead, it establishes a different computational basis from which an alternative design approach might emerge. 
 
-By capturing abstract relational intent before formal resolution, HYWE explores how computational systems may assist designers in navigating complexity, topology, organization, and spatial logic.
+If a recognisable visual language eventually develops, it will not be because it was designed into the system. It will emerge because a particular computational treatment of familiar architectural relationships—through a discrete, deterministic, and permutational process—produces recurring spatial consequences. 
 
-Each evolving graph contributes to a growing exploration of relational spatial thinking.
+The ambition is that characteristics which currently make HYWE distinct (topology before geometry, exhaustive configuration over optimisation) could eventually become the DNA of the resulting architecture. If a distinct style emerges, it will not be an applied aesthetic, but rather the computational logic made visible.
 
 Explore the evolving interface and functionality at HYWE.IN

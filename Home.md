@@ -1,6 +1,8 @@
 HYWE is a **research project and experimental computational environment** for architectural topology exploration. 
 
-Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It provides a computational environment in which architectural intent can be expressed, resolved, and explored as topology before being realized geometrically.
+Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It provides a computational foundation from which an alternative design methodology may emerge. 
+
+The architectural reasoning is old. The computational path is different. HYWE makes relational architectural logic executable, allowing relationships to be the source representation before being realized geometrically.
 
 ---
 

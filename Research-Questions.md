@@ -17,6 +17,20 @@ By explicitly framing HYWE around these questions, the project maintains a persi
 
 ---
 
+## Research Trajectory
+
+HYWE's long-term ambition is not to immediately declare a new architectural design methodology, but to proceed through a rigorous sequence of exploration:
+
+1. **HYWE 1 — Spatial Compiler**: Establish the core computational model.
+2. **HYWE 2 — Configuration Space**: Understand what kinds of spatial possibilities the model produces.
+3. **HYWE 3 — Spatial Behaviour**: Understand sensitivity, convergence, equivalence, hierarchy, density, topology, etc.
+4. **HYWE 4 — Design Practice**: Investigate how architects actually design *with* this computational model.
+5. **HYWE 5 — Emergent Language**: Determine whether repeated application produces recognizable spatial characteristics.
+
+Only after progressing through this trajectory might an alternative design approach, or even an emergent architectural style, become evident.
+
+---
+
 ## Open Problems in Development
 
 ### Inhabitability vs Relational Abstraction
