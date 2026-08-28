@@ -4,7 +4,7 @@
 - **Build Configuration**: Release
 
 ### Performance Benchmark
-Latency and standard deviation metrics for generating canonical topological presets.
+Latency and standard deviation metrics for generating canonical topological presets. The .NET 10 environment demonstrates clean, consistent latency tiers across layout types (e.g., Simple configurations cluster tightly around ~65ms, Stacked around ~127ms, and Branched around ~210ms).
 
 | Layout | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) | Total Time (ms) |
 |--------|----------|------------|------------------|------------------|------------------|---------|-----------------|
@@ -82,7 +82,9 @@ Latency and standard deviation metrics for generating canonical topological pres
 | Stacked | HRCCNW | 10 | 123.00 | 130.00 | 127.30 | 2.19 | 1273.00 |
 
 ### Repeatability Benchmark
-Validation of exact reproducibility of topology signatures for canonical inputs across repeated executions.
+Validation of exact reproducibility of topology signatures for canonical inputs across repeated executions. 
+
+**Note on Scientific Reproducibility:** Every tested canonical configuration achieves 100% state validity and exact signature matching. This deterministic guarantee is arguably more critical to HYWE's core research goals than raw execution speed, as it ensures that identical topological constraints consistently yield identical spatial graph configurations.
 
 #### Current Benchmark Environment: .NET 10
 | Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
@@ -162,6 +164,9 @@ Validation of exact reproducibility of topology signatures for canonical inputs 
 
 ### Scaling Benchmark
 Latency metrics scaling up to 1,000 architectural nodes.
+
+#### Observations: Non-Linear Scaling Phenomenon
+The benchmark data reveals a fascinating scaling characteristic. The scaling curve is not strictly linear: the expensive computational transition appears to happen very early (between 10 and 50 nodes), where latency jumps from ~110ms to ~800ms. After this initial threshold, the runtime growth becomes relatively shallow with respect to node count, only reaching ~1.05 seconds at 1,000 nodes. This suggests that the algorithmic cost is front-loaded, an observation that warrants deeper investigation into the compiler's initialization behaviour rather than simply presenting it as a raw performance metric.
 
 #### Current Benchmark Environment: .NET 10
 | Scale (Nodes) | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) |
