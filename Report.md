@@ -1,6 +1,8 @@
-The **Report** tab derives analytical reporting directly from the deterministic spatial state, without relying on manual drafting measurements or secondary geometry.
+# Analytical Reporting
 
-Rather than generating a spatial configuration and retrospectively measuring it, HYWE generates its reporting from the same discrete computational state that generated the geometry. Because the environment is built on a rigid `Hexel` lattice, spatial reporting is inherently algorithmic and robust.
+**HYWE derives its measurements algorithmically from the deterministic spatial state.**
+
+Rather than generating a spatial configuration and retrospectively measuring it, the **Report** tab generates its data from the same discrete computational state that generated the geometry. Because the environment is built on a rigid `Hexel` lattice, spatial reporting is an inherently algorithmic consequence of the layout, entirely bypassing manual drafting measurements or secondary geometry.
 
 <img width="907" alt="HYWE_Report" src="https://github.com/user-attachments/assets/6876bbd0-85a2-4ef3-bc26-1400cf5e70cb" />
 
