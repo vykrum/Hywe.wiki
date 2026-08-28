@@ -27,7 +27,7 @@ It qualifies as a fundamentally new discrete geometry because:
 - It is **not** a regular hexagonal lattice. The neighbour vectors and modular validation rules produce a sparse hybrid point set.
 - It is **not** a simple square or rectangular grid, yet it retains explicit six-way adjacency tables.
 
-The unique combination of tagged integer triples, orientation-dependent parity constraints (`% 2` / `% 4`), and 24 hard-coded anisotropic neighbour tables (encoding orientation, rotation, and start direction simultaneously) does not match any widely documented discrete lattice used in computational geometry or architectural layout engines. It is an entirely fresh coordinate system invented specifically for HYWE's deterministic topology engine.
+The unique combination of tagged integer triples, orientation-dependent parity constraints (`% 2` / `% 4`), and 24 hard-coded anisotropic neighbour tables (encoding orientation, rotation, and start direction simultaneously) does not match any widely documented discrete lattice used in computational geometry or architectural layout engines. It is a custom coordinate system invented specifically for HYWE's deterministic topology engine.
 
 ---
 
@@ -96,13 +96,13 @@ VRCWEE → [| 0,0;  2,0;  1,-2; -1,-2; -2,0; -1,2;  1,2 |]
 
 These six offsets already incorporate both the hybrid anisotropic spacing and the chosen rotation/start direction. Adding them to a validated host coordinate yields the six mathematically adjacent cells (subject to `Hxl` occupancy checks).
 
-By passing an architectural program through each of these 24 hard-coded operators, the engine comprehensively explores topological possibilities deterministically. The exact same integer state combined with the exact same sequence operator mathematically guarantees the identical set of physical cells.
+By passing an architectural program through each of these 24 hard-coded operators, the engine comprehensively explores topological possibilities deterministically. The exact same integer state combined with the exact same sequence operator yields the identical set of physical cells.
 
 ---
 
 ## Formation of Coxels and Practical Consequences
 
-Hexels do not exist in isolation. During generation, they cluster into **Coxels** (simultaneously evolving spatial containers). Because the Hygrid substrate guarantees 6-way adjacency without complex floating-point kernels, Coxels can organically grow, collide, and negotiate boundaries purely through fast integer offset lookups.
+Hexels do not exist in isolation. During generation, they cluster into **Coxels** (simultaneously evolving spatial containers). Because the Hygrid substrate provides 6-way adjacency without complex floating-point kernels, Coxels can organically grow, collide, and negotiate boundaries purely through fast integer offset lookups.
 
 | Operation | How it is performed |
 |-----------|---------------------|
@@ -120,8 +120,8 @@ To appreciate the Hygrid, it is useful to compare it against conventional approa
 
 | Classical system | Hygrid relationship |
 |------------------|---------------------|
-| **Cube / Axial Coordinates** | Uses a completely different address space, different neighbour vectors, and drops the 3-axis $q+r+s=0$ constraint entirely. |
-| **Offset (odd-r / even-q)** | Shares the abstract idea of row parity, but Hygrid's actual spacing and modulo validation rules are entirely unique. |
+| **Cube / Axial Coordinates** | Uses a different address space, different neighbour vectors, and drops the 3-axis $q+r+s=0$ constraint. |
+| **Offset (odd-r / even-q)** | Shares the abstract idea of row parity, but Hygrid's actual spacing and modulo validation rules are unique. |
 | **Square grid** | Orthogonal steps exist in the Hygrid, but six-way adjacency is formally retained. |
 | **Regular hexagonal tiling** | Explicitly avoided. Because of the integer mapping, the cells are **not regular hexagons**. They are a topological distortion. |
 

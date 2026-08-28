@@ -18,7 +18,7 @@ In traditional drafting tools, the area is calculated from drawn polygons that m
 Because HYWE doesn't just store coordinates but *maintains the relational graph* of how spaces connect, it can automatically generate true topological matrices.
 
 * **Topological Continuity:** When `Coxels` expand or compress against one another, their adjacency is logged computationally.
-* **Reporting Adjacencies:** The reporting dashboard presents matrix-style views of which programmed spaces border one another. This guarantees that adjacency requirements from an initial architectural program can be validated mathematically against the active spatial model.
+* **Reporting Adjacencies:** The reporting dashboard presents matrix-style views of which programmed spaces border one another. This ensures that adjacency requirements from an initial architectural program can be validated mathematically against the active spatial model.
 
 ## 3. Nesting Analytics (Nexel Integration)
 

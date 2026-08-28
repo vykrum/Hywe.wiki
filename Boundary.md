@@ -17,7 +17,7 @@ In real-world applications, designs must often conform to specific site constrai
 ## Functionality
 
 * **Defining the Polygon:** Users can trace or define the outer limits of the site. Because HYWE is deterministic, this boundary is mapped directly to the underlying `Hexel` lattice.
-* **Planimetric Conformance:** Once a boundary is defined, the engine's `Xyxel` layout logic ensures that all generated rooms push outward to fill the boundary completely, without ever spilling outside the designated constraints.
+* **Planimetric Conformance:** Once a boundary is defined, the engine's `Xyxel` layout logic ensures that all generated rooms push outward to fill the boundary, without spilling outside the designated constraints.
 
 ## Interactive Boundary Editor
 
@@ -42,7 +42,7 @@ For conceptual studies, speculative projects, or abstract topological investigat
 * Suitable for early-stage design thinking.
 * Independent of any specific geographic location.
 
-In this mode, users define dimensions, proportions, and footprint limits entirely through geometric input.
+In this mode, users define dimensions, proportions, and footprint limits through geometric input.
 
 ---
 
@@ -101,6 +101,6 @@ The geographic background itself is never used as computational input.
 
 Only the resulting boundary geometry becomes part of the HYWE generation process.
 
-> **Important:** Maps are entirely optional. Whether a boundary is drawn using a real-world map or on a blank canvas, HYWE computes spatial organization from the defined topology and geometric constraints—not from the map imagery itself.
+> **Important:** Maps are optional. Whether a boundary is drawn using a real-world map or on a blank canvas, HYWE computes spatial organization from the defined topology and geometric constraints—not from the map imagery itself.
 
 

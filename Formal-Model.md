@@ -1,7 +1,7 @@
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-This document outlines the strict mathematical and computational model that drives the HYWE engine. It answers the fundamental questions of how programmatic intent is formally evaluated, how topology is computed deterministically, and what guarantees the system provides.
+This document outlines the mathematical and computational model that drives the HYWE engine. It answers the fundamental questions of how programmatic intent is formally evaluated, how topology is computed deterministically, and what guarantees the system provides.
 
 ## 1. What is the Input?
 
@@ -24,7 +24,7 @@ The system does not represent spaces as floating-point polygons. It discretizes 
 - **State**: A structured `LexelBlock` consisting of parsed properties.
 - **Fields**: `Sequence`, `Level`, `Base`, `Scale`, `Entry`, `OuterBoundary`, `Islands`.
 - **Node**: `{ Id, RequestedAreaWeight, Label, Extrusion, Base }`
-- **Invariants**: Represents the raw relational specification tree. Must resolve to a strictly hierarchical tree grouped by Dot-notation ID.
+- **Invariants**: Represents the raw relational specification tree. Must resolve to a hierarchical tree grouped by Dot-notation ID.
 
 ### Hexel (The Atomic Unit)
 - **State**: `AV` (Available), `RV` (Reserved), or `EX` (Exposed).
@@ -34,7 +34,7 @@ The system does not represent spaces as floating-point polygons. It discretizes 
 - **State**: An aggregation of Hexels around a single Base Hexel.
 - **Fields**: `{ Name, Rfid, Size, Seqn, Base, Hxls }`
 - **Canonical Definition**: A set of connected Hexels logically grouped around a root Base Hexel, constructed sequentially by a fixed topological operator ($Q$).
-- **Invariants**: A Coxel cannot occupy Hexels already claimed by another Coxel on the same level (Collision Avoidance). Its topology is strictly guided by the active Sequence ($Q$).
+- **Invariants**: A Coxel cannot occupy Hexels already claimed by another Coxel on the same level (Collision Avoidance). Its topology is guided by the active Sequence ($Q$).
 
 ### Goxel (The Geometric Engine)
 - **State**: Stateless functional utility.

@@ -15,7 +15,7 @@ Properties proven from the algorithm itself:
 Properties verified by the WebAssembly benchmark suite:
 2. **Discrete/integer topological operations:** Core operations like adjacency tracking and polygon generation are handled via integer math, preventing floating-point rounding errors at the topological layer.
 3. **Collision avoidance:** Two Coxels on the same level ($L$) will never claim the same underlying Hexel coordinate.
-4. **Hierarchical interpretation:** A nested child node in the syntax will strictly be routed to exist within the boundary footprint of its parent node.
+4. **Hierarchical interpretation:** A nested child node in the syntax will be routed to exist within the boundary footprint of its parent node.
 
 ### System-level Guarantees
 Properties of the complete pipeline under stated version conditions:

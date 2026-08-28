@@ -5,7 +5,7 @@
 
 Parsing is the first stage of the HYWE compilation pipeline. It is responsible for reading the human-readable (or computationally generated) spatial string and converting it into a structured, machine-evaluable format. 
 
-In the HYWE architecture, this parsing step is handled entirely by the **Lexel** (Lexical Element) module.
+In the HYWE architecture, this parsing step is handled by the **Lexel** (Lexical Element) module.
 
 ## The Role of the Lexel
 

@@ -29,7 +29,7 @@ These properties describe the behavior of the software implementation and are ac
 
 All core topological operations, boundary generation, and bounding-box mapping must execute using discrete integer arithmetic to avoid floating-point drift. 
 
-**Invariant**: For every Coxel $C_i$, its total physical area $A(C_i)$ must strictly equal its constituent hexel count multiplied by exactly 4 square units, without rounding error.
+**Invariant**: For every Coxel $C_i$, its total physical area $A(C_i)$ must equal its constituent hexel count multiplied by 4 square units, without rounding error.
 
 ### 4. Collision Avoidance
 
@@ -43,7 +43,7 @@ $$H(C_i) \cap H(C_j) = \emptyset$$
 
 Nested spaces (handled via `Nexel`) are generated within the physical boundary constraint of their parent.
 
-**Invariant**: If $C_j$ is a child of $C_i$ ($C_j \subset C_i$), then all continuous geometric points bounded by $C_j$'s outer polygon must be contained strictly within or on the outer polygon of $C_i$.
+**Invariant**: If $C_j$ is a child of $C_i$ ($C_j \subset C_i$), then all continuous geometric points bounded by $C_j$'s outer polygon must be contained within or on the outer polygon of $C_i$.
 *(In plain English: A child space can never spill outside the physical boundaries of its parent space.)*
 
 ## System-Level Guarantees
@@ -52,5 +52,5 @@ These properties apply to the entire integrated pipeline.
 
 ### 6. Reproducibility
 
-**Invariant**: Given identical inputs and an identical engine version, the platform guarantees generation of the exact same discrete topological state.
+**Invariant**: Given identical inputs and an identical engine version, the platform generates the same discrete topological state.
 

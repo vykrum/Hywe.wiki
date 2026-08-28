@@ -15,7 +15,7 @@ A core set of canonical experiments that connect HYWE's theoretical research que
 - **Status:** *Future*
 
 ### Experiment 04 — Deterministic repeatability
-- **Question:** Can the compiler guarantee identical output for identical input across distinct environments?
+- **Question:** Can the compiler produce identical output for identical input across distinct environments?
 - **Status:** *Future*
 
 ### Experiment 05 — Configuration-space growth

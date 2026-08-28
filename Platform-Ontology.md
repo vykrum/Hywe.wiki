@@ -78,7 +78,7 @@ The **atomic unit** of the HYWE universe. It is the first and most basic indivis
   - `AV` (Available: `x: int, y: int, z: int`)
   - `RV` (Reserved: `x: int, y: int, z: int`)
   - `EX` (Exposed/External: `x: int, y: int, z: int`)
-- **Invariants**: Hexels resolve entirely to integer coordinate systems (`x,y,z`), with layout logic strictly enforced by 24 predefined `Sqn` (Sequence) operators.
+- **Invariants**: Hexels resolve to integer coordinate systems (`x,y,z`), with layout logic enforced by 24 predefined `Sqn` (Sequence) operators.
 
 #### Coxel
 
@@ -108,7 +108,7 @@ The primitive class responsible for **planar configurations**, mapping two-dimen
 **Data Model:**
 - **Type**: Record (`LayoutContext`, `LayoutTree`)
 - **Fields**: `Seq`, `Elevation`, `Boundary`, `Islands`, `EntryFallback`, `InitialOcc`, `ScaledTree`, `Ratio`, `Parent`
-- **Invariants**: Xyxel executes "reproportioning" (scaling node areas to fit physical boundaries) and guarantees topological collision avoidance by validating Base Coxels against the boundary matrix before resolving the final 2D geometric configuration.
+- **Invariants**: Xyxel executes "reproportioning" (scaling node areas to fit physical boundaries) and enforces topological collision avoidance by validating Base Coxels against the boundary matrix before resolving the final 2D geometric configuration.
 
 #### Zaxel
 
@@ -145,7 +145,7 @@ An ontology must define the immutable constraints of its universe. HYWE enforces
 
 The core value of HYWE’s ontology is its focus on defining relationships rather than static positions, evaluating how spaces partition, aggregate, stack, nest, and evolve:
 
-* **Recursive Self-Similar Hierarchy:** Space planning is endogenous. Higher-order spatial blocks (Coxels) dynamically host and distribute nested child spaces via Nexel routing, establishing a strict, self-similar spatial genealogy built entirely out of atomic Hexel clusters.
+* **Recursive Self-Similar Hierarchy:** Space planning is endogenous. Higher-order spatial blocks (Coxels) dynamically host and distribute nested child spaces via Nexel routing, establishing a strict, self-similar spatial genealogy built from atomic Hexel clusters.
 * **Procedural Topological Adjacency:** Rooms, circulation paths, and structural weight recognize their neighbors procedurally based on Hexel, Xyxel, Zaxel, and Nexel connectivity. The engine resolves layout logic across planar, stacked, and nested boundaries before physical lines are generated.
 
 ---
