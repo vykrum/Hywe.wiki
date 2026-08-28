@@ -37,10 +37,6 @@ ARCHITECTURAL PROGRAM
   cluster formation
         │
         ▼
-      GOXEL
-  geometric boundaries
-        │
-        ▼
       XYXEL
   planar configuration
         │
@@ -51,9 +47,12 @@ ARCHITECTURAL PROGRAM
      nesting        stacking
         │              │
         └──────┬───────┘
-               ▼
-            ANALYSIS
-  metrics & adjacency
+               │
+        ┌──────┴───────┐
+        ▼              ▼
+      GOXEL         ANALYSIS
+    geometric      topological
+   derivation        metrics
 ```
 
 #### Lexel
