@@ -51,9 +51,12 @@ ARCHITECTURAL PROGRAM
      nesting        stacking
         │              │
         └──────┬───────┘
-               ▼
-            ANALYSIS
-  metrics & adjacency
+               │
+        ┌──────┴───────┐
+        ▼              ▼
+     GRAPHICS       ANALYSIS
+  2D SVG / 3D GPU   topological
+    rendering         metrics
 ```
 
 #### Lexel
