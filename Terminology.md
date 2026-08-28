@@ -31,7 +31,7 @@ A formal aggregation of connected Hexels logically grouped around a root Base He
 
 ## Goxel
 
-The geometry and coordinate-processing layer responsible for deterministic geometric evaluation, coordinate transformation, and polygon processing between discrete spatial organization and planar configuration.
+The geometry layer responsible for generating **Hygrid-specific geometry**, deterministic boundary evaluation, island resolution, and polygon processing for planar configuration.
 
 ---
 

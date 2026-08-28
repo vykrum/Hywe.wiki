@@ -102,8 +102,8 @@ A higher-order spatial block or cell that **comes after the Hexel**. A Coxel is 
 - **Invariants**: A Coxel is defined by a Base Hexel and an array of adjacent child Hexels. Spatial collisions must be resolved through topological rules.
 
 #### Goxel
-The **geometry engine** of the spatial grid. It translates aggregate Coxel relationships into strict geometric primitives. It handles line generation, polygon cleaning, graph relationship maintenance, winding normalization, and geometric area calculations.
-* **Areas of Investigation:** Deterministic geometry solving, spatial coordinate extraction, polygon evaluation, and boundary logic.
+The **geometry engine** of the spatial grid. It generates **Hygrid-specific geometry**, evaluating discrete grid boundaries, islands, polygon containment, and coordinate transformations between atomic cluster organization and planar layout configurations.
+* **Key Responsibilities:** Hygrid-tailored polygon generation, boundary capture, island resolution, winding normalization, perimeter calculation, and geometric clipping.
 
 #### Xyxel
 
