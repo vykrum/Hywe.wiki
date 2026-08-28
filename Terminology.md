@@ -43,13 +43,13 @@ The planar spatial configuration layer responsible for 2D organizational interpr
 
 ## Nexel
 
-The nesting layer responsible for resolving internal spatial recursion and sub-configurations.
+The nesting layer responsible for resolving internal spatial recursion and sub-configurations (*a Xyxel within a Xyxel*).
 
 ---
 
 ## Zaxel
 
-The volumetric stacking layer responsible for vertical spatial aggregation and massing.
+The volumetric stacking layer responsible for vertical spatial aggregation and massing (*a Xyxel above a Xyxel*).
 
 ---
 

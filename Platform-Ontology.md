@@ -22,6 +22,7 @@ ARCHITECTURAL PROGRAM
         │
         ▼
      LEXEL
+  program parsing
         │
         ▼
   SEQUENCE Q
@@ -29,27 +30,30 @@ ARCHITECTURAL PROGRAM
         │
         ▼
   HEXEL ALLOCATION
+   integer lattice
         │
         ▼
       COXEL
-  discrete topology
+  cluster formation
+        │
+        ▼
+      GOXEL
+  geometric boundaries
+        │
+        ▼
+      XYXEL
+  planar configuration
         │
         ├──────────────┐
         ▼              ▼
       NEXEL          ZAXEL
-    nesting          stacking
+ (Xyxel within)  (Xyxel above)
+     nesting        stacking
         │              │
         └──────┬───────┘
                ▼
-             GOXEL
-        geometric derivation
-               │
-               ▼
-             XYXEL
-       planar configuration
-               │
-               ▼
             ANALYSIS
+  metrics & adjacency
 ```
 
 #### Lexel
@@ -115,7 +119,7 @@ The primitive class responsible for **planar configurations**, mapping two-dimen
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-The primitive class responsible for **stacked configurations**, resolving verticality, multi-level relationships, step-ups, and volumetric sequencing along the Z-axis. It reads thickness rules and layers 2D Xyxel layouts into vertically stacked 3D coordinates.
+The primitive class responsible for **stacked configurations** (*a Xyxel above a Xyxel*), resolving verticality, multi-level relationships, step-ups, and volumetric sequencing along the Z-axis. It reads thickness rules and layers 2D Xyxel layouts into vertically stacked 3D coordinates.
 
 **Data Model:**
 - **Type**: Record (`BuildState`)
@@ -127,7 +131,7 @@ The primitive class responsible for **stacked configurations**, resolving vertic
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-The primitive class responsible for **nesting configurations**, governing the internal recursive mechanics, self-similar containment, and programmatic structural inclusion within parent spaces. It establishes the "Nesting Context", computing how child spaces (sub-components) are generated and bounded by a parent Coxel's boundary.
+The primitive class responsible for **nesting configurations** (*a Xyxel within a Xyxel*), governing the internal recursive mechanics, self-similar containment, and programmatic structural inclusion within parent spaces. It establishes the "Nesting Context", computing how child spaces (sub-components) are generated and bounded by a parent Coxel's boundary.
 
 **Data Model:**
 - **Type**: Record (`NestData`)
