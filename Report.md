@@ -8,7 +8,7 @@ Rather than generating a spatial configuration and retrospectively measuring it,
 
 ## 1. Geometric Area Calculation
 
-In traditional CAD systems, area is calculated from drawn polygons that may have precision errors or tiny, overlapping boundaries. In HYWE, the geometric measurement is downstream of the discrete spatial representation; the spatial area is a direct, computable consequence of the active layout rather than an independent drawing operation.
+In HYWE, the spatial area is a direct, computable consequence of the active layout rather than an independent drawing operation.
 
 * **Formatted Outputs:** The raw spatial measurements are formatted and pushed to the reporting dashboard, which handles rounding, unit conversion, and visual presentation (e.g., color-coded legends) mapped to the semantic labels defined during the architectural program creation.
 
