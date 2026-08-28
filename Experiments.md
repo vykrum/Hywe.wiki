@@ -26,3 +26,8 @@ A core set of canonical experiments that connect HYWE's theoretical research que
 - **Question:** How successfully can the generated relational configurations be interpreted into recognizable architectural elements?
 - **Status:** *Future (Planned)*
 
+### Experiment 07 — Syntactic perturbation and structural sensitivity
+- **Question:** How much of the configuration space is preserved under a minimal change in spatial intent (e.g., altering a single relational token)? Does the system exhibit *local sensitivity* (small geometric adjustments) or *structural sensitivity* (topological bifurcations leading to largely disjoint configuration spaces)?
+- **Proposed Metric:** $D(C_0, C_1) = 1 - \frac{\|C_0 \cap C_1\|}{\|C_0 \cup C_1\|}$ (where $D=0$ means identical spaces, and $D=1$ means completely disjoint spaces).
+- **Status:** *Future (Planned)*
+
