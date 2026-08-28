@@ -6,6 +6,17 @@
 ### Performance Benchmark
 Latency and standard deviation metrics for generating canonical topological presets. The .NET 10 environment demonstrates clean, consistent latency tiers across layout types (e.g., Simple configurations cluster tightly around ~65ms, Stacked around ~127ms, and Branched around ~210ms).
 
+```mermaid
+xychart-beta
+    title "Performance by Layout Type (.NET 10)"
+    x-axis ["Simple", "Stacked", "Branched"]
+    y-axis "Avg Latency (ms)" 0 --> 250
+    bar [64, 127, 210]
+```
+
+<details>
+<summary><b>View .NET 10 Performance Benchmark Data</b></summary>
+
 | Layout | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) | Total Time (ms) |
 |--------|----------|------------|------------------|------------------|------------------|---------|-----------------|
 | Simple | VRCWEE | 10 | 63.00 | 69.00 | 65.10 | 1.76 | 651.00 |
@@ -81,10 +92,15 @@ Latency and standard deviation metrics for generating canonical topological pres
 | Stacked | HRCWNW | 10 | 124.00 | 130.00 | 127.20 | 1.83 | 1272.00 |
 | Stacked | HRCCNW | 10 | 123.00 | 130.00 | 127.30 | 2.19 | 1273.00 |
 
+</details>
+
 ### Repeatability Benchmark
 Validation of exact reproducibility of topology signatures for canonical inputs across repeated executions. 
 
 **Note on Scientific Reproducibility:** Every tested canonical configuration achieves 100% state validity and exact signature matching. This deterministic guarantee is arguably more critical to HYWE's core research goals than raw execution speed, as it ensures that identical topological constraints consistently yield identical spatial graph configurations.
+
+<details>
+<summary><b>View .NET 10 Repeatability Benchmark Data</b></summary>
 
 #### Current Benchmark Environment: .NET 10
 | Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
@@ -162,11 +178,24 @@ Validation of exact reproducibility of topology signatures for canonical inputs 
 | Stacked | HRCWNW | 10 | true | 100% | `7794FA58` |
 | Stacked | HRCCNW | 10 | true | 100% | `2920819` |
 
+</details>
+
 ### Scaling Benchmark
 Latency metrics scaling up to 1,000 architectural nodes.
 
 #### Observations: Non-Linear Scaling Phenomenon
 The benchmark data reveals a fascinating scaling characteristic. The scaling curve is not strictly linear: the expensive computational transition appears to happen very early (between 10 and 50 nodes), where latency jumps from ~110ms to ~800ms. After this initial threshold, the runtime growth becomes relatively shallow with respect to node count, only reaching ~1.05 seconds at 1,000 nodes. This suggests that the algorithmic cost is front-loaded, an observation that warrants deeper investigation into the compiler's initialization behaviour rather than simply presenting it as a raw performance metric.
+
+```mermaid
+xychart-beta
+    title "Non-Linear Scaling Phenomenon (.NET 10)"
+    x-axis ["10", "50", "100", "250", "500", "750", "1000"]
+    y-axis "Avg Latency (ms)" 0 --> 1100
+    line [111, 794, 946, 955, 960, 970, 1021]
+```
+
+<details>
+<summary><b>View .NET 10 Scaling Benchmark Data</b></summary>
 
 #### Current Benchmark Environment: .NET 10
 | Scale (Nodes) | Operator | Iterations | Min Latency (ms) | Max Latency (ms) | Avg Latency (ms) | SD (ms) |
@@ -339,6 +368,9 @@ The benchmark data reveals a fascinating scaling characteristic. The scaling cur
 | 1000 | HRCCSW | 10 | 1028.00 | 1086.00 | 1044.90 | 17.80 |
 | 1000 | HRCWNW | 10 | 1015.00 | 1065.00 | 1027.10 | 14.29 |
 | 1000 | HRCCNW | 10 | 1032.00 | 1075.00 | 1048.50 | 12.78 |
+
+</details>
+
 ---
 
 ## Historical Data (.NET 8)
