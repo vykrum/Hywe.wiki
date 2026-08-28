@@ -14,6 +14,36 @@ HYWE prioritizes relationships, hierarchy, and spatial purpose before formal geo
 
 Spatial organization is explored through adjacency, sequence, and relational continuity rather than isolated geometric objects.
 
+### The Adjacency Principle
+A fundamental conceptual tenet of HYWE is that **spatial adjacency is an emergent property, not an input parameter**.
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            THE ADJACENCY PRINCIPLE                          │
+├─────────────────┬───────────────────────────────────────────────────────────┤
+│ Concept         │ Definition                                                │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ Connectivity    │ The declared relational requirement that two spaces       │
+│                 │ belong to the same functional branch, circulation path, or│
+│                 │ programmatic container.                                   │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ Hierarchy       │ The parent-child tree relationship defining programmatic  │
+│                 │ enclosure, nesting depth, and primary circulation flow.   │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ Sequence        │ The directional orientation and growth sweep rule applied  │
+│                 │ to resolve spatial placement order on the lattice.        │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ Topology        │ The abstract relational structure describing connections  │
+│                 │ and neighbor graphs independent of exact metric shape.    │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ Adjacency       │ The emergent geometric consequence describing whether two │
+│                 │ resolved spaces share a physical boundary on the Hygrid.  │
+└─────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+> [!NOTE]
+> Designers specify *Connectivity*, *Hierarchy*, and *Sequence*. The HYWE engine resolves geometry on the integer Hygrid such that *Adjacency* emerges naturally without requiring the user to solve an over-constrained pairwise matrix.
+
 ---
 
 ## Syntax as Source of Truth

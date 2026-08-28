@@ -1,3 +1,23 @@
+## Scientific Benchmark Protocol & Reproducibility
+
+When publishing performance, scaling, or conformance metrics, all evaluations satisfy the following scientific protocol:
+
+### 1. Telemetry & Environment Specification
+Every benchmark run reports:
+- **Runtime Environment**: OS version, browser engine, WASM runtime (Mono / .NET), build configuration (`Release`).
+- **Hardware Profile**: CPU model, core/thread count, available memory.
+
+### 2. Isolated Measurement Boundary
+- Timings strictly measure core computational transformations (`runCompilation`).
+- DOM tree mutations, SVG string serialization, CSS re-layouts, and WebGPU pipeline allocations are decoupled from engine benchmarks unless explicitly stated as an end-to-end UX benchmark.
+
+### 3. Warm-up & Garbage Collection Protocol
+- **Cold vs. Warm Deconstruction**: The first un-warmed invocation is logged separately as `Cold Latency` (capturing JIT/WASM tiering, assembly loading, and static memory allocation).
+- **Steady-State Statistics**: A minimum of 2 warm-up cycles precedes recorded steady-state iterations.
+- **Memory Isolation**: Explicit generation sweeps (`GC.Collect()`) occur between operator batches to prevent garbage collection pauses from skewing individual operator runs.
+
+---
+
 ## Current Data (.NET 10)
 - **Runtime**: WebAssembly (Mono)
 - **Browser**: Firefox

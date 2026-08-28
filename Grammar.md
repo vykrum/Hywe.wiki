@@ -82,6 +82,22 @@ Which reads: *On level 0, using the Vertical-Clockwise-East operator, create a 1
 
 programmatic intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (Sequence Operators and Boundaries).
 
+---
+
+## Architectural Semantics of HYWE Grammar
+
+The HYWE grammar is not merely a syntax for coordinate generation; every syntactic token encodes an architectural proposition:
+
+| Syntactic Token | Grammar Representation | Architectural Meaning | Computational & Geometric Consequence |
+| :--- | :--- | :--- | :--- |
+| **`1`** | Root Node ID | Primary programmatic anchor (e.g., Foyer, Core, Lobby). | Seeds the initial Base Hexel at origin `(0,0,0)`. |
+| **`1.1`**, **`1.1.2`** | Hierarchical Branch ID | Secondary / tertiary programmatic dependency or suite containment. | Enforces parent-to-child growth vector and spatial clustering around the parent anchor. |
+| **`/14/`** | Target Capacity / Size | Relative spatial capacity or target area budget. | Allocates the count of contiguous Hexels to be woven into the node's Coxel cluster. |
+| **`/Bed-1/`** | Program Label | Functional room identification and grouping semantics. | Tags generated polygon metadata and boundary edge attributes. |
+| **`(1.1.1.2.1/8/Bath-1)`** | Enclosed Node Tuple | A dedicated sub-service space (e.g., en-suite bath attached to Bed-1). | Restricts initial growth seeds to the perimeter of parent node `1.1.1.2`. |
+| **`L0`**, **`L1`**, **`N1`** | Container Marker | Vertical level stacking (`L`) or internal nested precinct (`N`). | Defines independent coordinate planes resolved vertically via Zaxel or locally via Nexel. |
+| **`VRCWEE`** | Sequence Operator (6-char) | Directional layout sweep (Vertical/Horizontal, Clockwise/Counter, Cardinal entry/exit). | Dictates deterministic tie-breaking during lattice expansion. |
+
 
 
 

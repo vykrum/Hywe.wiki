@@ -156,3 +156,41 @@ The core value of HYWE’s ontology is its focus on defining relationships rathe
 * **Semantic Translation:** It bridges the gap between human intent and physical geometry. The ontology allows the engine to map a declarative hierarchical syntax directly to discrete spatial coordinates, grounding abstract programs into a rule-bound spatial reality.
 * **Pure Structural Independence:** By decoupling the structural logic from external visual renderers, the engine remains highly performant, portable, and mathematically pure.
 
+---
+
+## Two-Layer Vocabulary Architecture
+
+To prevent implementation terminology from obscuring architectural theory, HYWE maintains a strict two-layer vocabulary mapping architectural domain concepts to internal computational modules:
+
+```mermaid
+graph LR
+    subgraph Layer 1: Architectural Domain Concepts
+        A1[1. Programmatic Intent] --> A2[2. Symbolic Encoding]
+        A2 --> A3[3. Flow Parsing]
+        A3 --> A4[4. Lattice Quantization]
+        A4 --> A5[5. Cluster Formation]
+        A5 --> A6[6. Boundary Geometry]
+        A6 --> A7[7. Planar Distribution]
+        A7 --> A8[8. Volumetric Massing]
+    end
+
+    subgraph Layer 2: Implementation Modules
+        B1[NodeTree / BoundaryEditor] --> B2[HYWE Syntax .hyw]
+        B2 --> B3[Lexel]
+        B3 --> B4[Hexel]
+        B4 --> B5[Coxel]
+        B5 --> B6[Goxel]
+        B6 --> B7[Xyxel / Nexel]
+        B7 --> B8[Zaxel / WebGPU]
+    end
+
+    A1 -.-> B1
+    A2 -.-> B2
+    A3 -.-> B3
+    A4 -.-> B4
+    A5 -.-> B5
+    A6 -.-> B6
+    A7 -.-> B7
+    A8 -.-> B8
+```
+

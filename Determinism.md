@@ -26,6 +26,30 @@ If these inputs remain identical, the resulting Hexel allocation and generated g
 2. **Exhaustive State Space:** Because HYWE relies on 24 deterministic sequence operators (e.g., `VRCWEE`, `HRCCSS`), the system creates a finite, enumerable state space. During a [[Batch]] compute, HYWE evaluates these configurations. This allows a comprehensive exploration of the topological limits without relying on random chance.
 3. **Reproducibility Across Systems:** An identical input string evaluated on any device, browser, or operating system will produce the exact same layout.
 
+---
+
+## Taxonomy of Determinism
+
+In design computation, the term *"determinism"* is often overloaded. HYWE formally defines four distinct layers of determinism:
+
+```mermaid
+graph TD
+    A[1. Functional Determinism] -->|Guarantees AST Graph| B[2. Algorithmic Determinism]
+    B -->|Guarantees Lattice Packing| C[3. Serialization Determinism]
+    C -->|Guarantees Canonical Strings| D[4. Execution Reproducibility]
+```
+
+1. **Functional Determinism**:
+   - Pure functions mapping identical AST inputs to identical relational graphs without side effects or hidden global state.
+2. **Algorithmic Determinism**:
+   - The integer lattice ([[Hygrid]]) eliminates floating-point IEEE-754 precision drift. Given identical coordinate seeds and sequence operators, collision resolution and growth heuristics follow a deterministic priority order.
+3. **Serialization Determinism**:
+   - Canonical representation rules ensure that any given spatial topology serializes to exactly one `.hyw` AST string and one Base34 coordinate payload.
+4. **Execution Reproducibility**:
+   - The empirical observation that running the same canonical input on a specified engine build across supported platforms (WebAssembly/Mono) yields identical topology hash signatures.
+
+---
+
 ## Implementation Details
 
 To achieve determinism, HYWE implements several low-level principles:

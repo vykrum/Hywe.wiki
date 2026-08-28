@@ -3,6 +3,41 @@
 
 As an experimental spatial computing engine, HYWE provides a very specific set of mathematical and computational guarantees. It is equally important to understand what the engine does *not* currently guarantee, in order to clearly separate its deterministic topological solver from broader architectural requirements.
 
+---
+
+## Epistemic Demarcation Framework
+
+To maintain scientific integrity across the HYWE documentation, Wiki, and research publications, all technical statements adhere to a strict four-tier epistemic demarcation:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                       EPISTEMIC DEMARCATION RUBRIC                          │
+├─────────────────┬───────────────────────────────────────────────────────────┤
+│ [IS]            │ Implemented & Verified in Code                            │
+│                 │ Pure computational mechanisms, AST structures, or algorithms│
+│                 │ directly verifiable in the source codebase.              │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ [DEMONSTRATES]  │ Empirically Observed & Verified on Tested Domain          │
+│                 │ Empirical performance, topology hash matches, or         │
+│                 │ benchmark results over canonical test sets. (Must NOT be  │
+│                 │ generalized into unverified universal proofs).          │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ [HYPOTHESIZES]  │ Theoretical Proposition Awaiting Testing                  │
+│                 │ Mathematical, topological, or architectural hypotheses   │
+│                 │ whose general boundaries remain under active study.       │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ [HORIZON]       │ Future Practice & Vision                                  │
+│                 │ Hypothesized workflows, design studio integrations, and   │
+│                 │ long-term architectural practice applications.            │
+└─────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+### Documentation Authoring Guidelines
+- **Avoid Universal Claims on Empirical Evidence**: Never state that a test suite *"ensures universal invariants across all possible inputs"*. State instead: *"provides empirical verification of topological consistency across the tested canonical input suite under engine build X"*.
+- **Distinguish Design Intent from UX Claims**: Distinguish between UX goals (*"HYWE is designed to eliminate the need for manual coordinate drafting"*) and unsupported empirical claims (*"has no learning curve"*).
+
+---
+
 ## What is Guaranteed
 
 The HYWE core engine stratifies its guarantees into three layers of rigor:
