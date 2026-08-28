@@ -1,6 +1,6 @@
-The **Report** tab extracts precise, mathematically reliable spatial analytics from the deterministic grid without relying on manual drafting measurements or floating-point CAD area tools. 
+The **Report** tab derives analytical reporting directly from the deterministic spatial state, without relying on manual drafting measurements or secondary geometry.
 
-Because the environment is built on a rigid `Hexel` lattice and processed through the `Goxel` geometry engine, spatial reporting is inherently algorithmic and robust.
+Rather than generating a spatial configuration and retrospectively measuring it, HYWE generates its reporting from the same discrete computational state that generated the geometry. Because the environment is built on a rigid `Hexel` lattice and processed through the `Goxel` geometry engine, spatial reporting is inherently algorithmic and robust.
 
 <img width="907" alt="HYWE_Report" src="https://github.com/user-attachments/assets/6876bbd0-85a2-4ef3-bc26-1400cf5e70cb" />
 
@@ -8,7 +8,7 @@ Because the environment is built on a rigid `Hexel` lattice and processed throug
 
 ## 1. Geometric Area Calculation
 
-In traditional drafting tools, the area is calculated from drawn polygons that may have precision errors or tiny, overlapping boundaries. In HYWE, the spatial area is a direct, computable consequence of the active layout. 
+In traditional CAD systems, area is calculated from drawn polygons that may have precision errors or tiny, overlapping boundaries. In HYWE, the geometric measurement is downstream of the discrete spatial representation; the spatial area is a direct, computable consequence of the active layout rather than an independent drawing operation.
 
 * **The Goxel Engine:** The reporting module relies on the `Goxel` primitives to evaluate the exact geometric footprint of any given space. When a `Coxel` is flattened into a 2D `Xyxel` layout, `Goxel` cleans the boundary polygon, removes intersections or overlaps, and returns an exact, deterministic area.
 * **Formatted Outputs:** These raw spatial measurements are then formatted and pushed to the reporting dashboard, which handles rounding, unit conversion, and visual presentation (e.g., color-coded legends) mapped to the semantic labels defined during the architectural program creation.

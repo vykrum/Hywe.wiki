@@ -11,10 +11,12 @@ HYWE classifies its progress across two different dimensions: **Epistemic Status
 
 | System | Status |
 |---|---|
-| Spatial Syntax | Active |
-| Relational Hierarchy | Active |
-| Boundary Logic | Active |
-| Configuration Generation | Active |
+| Spatial Syntax | Mature |
+| Relational Hierarchy | Mature |
+| Boundary Logic | Mature |
+| Configuration Generation | Mature |
+| Analysis & Reporting | Active |
+| Deterministic Benchmarking | Active |
 | WebGPU Massing | Experimental |
 | Dataset Pipeline | Active |
 | Structural Logic | Research |
@@ -37,6 +39,8 @@ HYWE is currently an experimental browser-based spatial exploration tool focused
 - Boundary-aware organization
 - Alternate sequence interpretation
 - WebGPU-based massing
+- Reproducibility and benchmarking
+- Analytical reporting
 
 ### Current Focus
 HYWE currently focuses on architectural programming, spatial organization, topology exploration, computational interpretation, and deterministic configuration logic, rather than finalized architectural production workflows.
@@ -51,4 +55,4 @@ HYWE currently focuses on architectural programming, spatial organization, topol
 Many ideas discussed throughout the project remain experimental research directions rather than implemented functionality.
 
 ---
-*Status last reviewed: 15 August 2026*
+*Status last reviewed: 28 August 2026*
