@@ -1,10 +1,10 @@
 ### HYWE Research
 - [[Home]]
-- [[Research-Questions]]
-- [[System-Status]]
-- [[Design-Paradigm]]
+- [[Computational-Spatial-Design]]
 - [[Design-Principles]]
+- [[Research-Questions]]
 - [[Guarantees-and-Non-Guarantees]]
+- [[System-Status]]
 
 ### Use
 - [[Getting-Started]]
@@ -22,7 +22,7 @@
 - [[Platform-Ontology]]
 - [[Hygrid]]
 - [[Determinism]]
-- [[Configuration-Generation]]
+- [[Architectural-Spatial-Configuration]]
 
 ### Implementation
 - [[Formal-Model]]

@@ -1,4 +1,4 @@
-HYWE is a **research project and experimental computational environment** for architectural topology exploration. 
+HYWE is a **research project and experimental computational spatial design environment** for exploring **architectural spatial configurations** through relational topology, hierarchy, sequence, and deterministic computation. 
 
 Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It provides a computational foundation from which an alternative design methodology may emerge. 
 
@@ -9,11 +9,11 @@ The architectural reasoning is old. The computational path is different. HYWE ma
 ## HYWE Research
 *Foundational concepts, positioning, and critical reflections guiding the HYWE project.*
 
-- [[Research-Questions]]
-- [[System-Status]]
-- [[Design-Paradigm]]
+- [[Computational-Spatial-Design]]
 - [[Design-Principles]]
+- [[Research-Questions]]
 - [[Guarantees-and-Non-Guarantees]]
+- [[System-Status]]
 
 ---
 
@@ -39,7 +39,7 @@ The architectural reasoning is old. The computational path is different. HYWE ma
 - [[Platform-Ontology]]
 - [[Hygrid]]
 - [[Determinism]]
-- [[Configuration-Generation]]
+- [[Architectural-Spatial-Configuration]]
 
 ---
 

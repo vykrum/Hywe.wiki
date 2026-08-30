@@ -26,6 +26,16 @@ HYWE provides an alternative computational route through familiar architectural 
 
 The result is not a finished solution, but a fluid organizational structure capable of adapting as ideas evolve.
 
+### Position in Spatial Computation
+
+To situate HYWE within design computation and spatial analysis:
+
+* **Parametric Modeling** (e.g., Grasshopper) → *Geometry is the computational object.* Computation manipulates explicit coordinates, curves, and transformations.
+* **Spatial Analysis** (e.g., DepthmapX, Space Syntax) → *Existing configurations are measured.* Computation evaluates integration, choice, and visibility fields on drawn layouts.
+* **BIM Automation** (e.g., Dynamo) → *Building elements are manipulated.* Computation manages object properties, schedules, and construction parameters.
+* **Topological Representation** (e.g., TopologicPy) → *Cellular topology is modeled.* Computation represents non-manifold cells and dual graphs for evaluation and transfer.
+* **HYWE (Computational Spatial Configuration)** → **Spatial relationships and programmatic flow are the computational objects.** Topological configurations and 3D massing are deterministically compiled from relational rules prior to geometric drafting.
+
 
 ---
 

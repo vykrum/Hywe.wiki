@@ -1,7 +1,7 @@
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-HYWE interprets relational syntax computationally to generate spatial configurations.
+HYWE interprets relational syntax computationally to generate **architectural spatial configurations** through deterministic generative layout.
 
 The examples below demonstrate how increasingly complex relational hierarchies influence organizational outcomes.
 
