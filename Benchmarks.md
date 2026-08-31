@@ -2,10 +2,10 @@
 
 When publishing performance, scaling, or conformance metrics, all evaluations satisfy the following scientific protocol:
 
-### 1. Telemetry & Environment Specification
-Every benchmark run reports:
-- **Runtime Environment**: OS version, browser engine, WASM runtime (Mono / .NET), build configuration (`Release`).
-- **Hardware Profile**: CPU model, core/thread count, available memory.
+### 1. Test Environment Specification
+When publishing performance or conformance metrics, the evaluation environment is explicitly recorded:
+- **Runtime Environment**: WASM runtime (.NET Mono), host browser engine (e.g., Firefox / SpiderMonkey, Chrome / V8), and OS platform.
+- **Reference Host Profile**: Hardware specifications (CPU architecture, model, and memory) documented as reference test-bench context during evaluation sessions.
 
 ### 2. Isolated Measurement Boundary
 - Timings strictly measure core computational transformations (`runCompilation`).
