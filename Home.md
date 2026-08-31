@@ -3,10 +3,10 @@ HYWE is a **research project and experimental computational spatial design envir
 This Wiki is the documentation and research reference for **HYWE**.
 
 HYWE consists of an interactive web application and the computational engine that powers it:
-- **[HYWE Web App](https://hywe.in)** (`hywe.in`) — The interactive spatial design environment.
-- **[HYWE Engine](https://github.com/vykrum/Hywe)** (`repo.hywe.in`) — Open-source implementation of the deterministic computational system.
-- **[HYWE Wiki](https://wiki.hywe.in)** (`wiki.hywe.in`)— Foundational concepts, tutorials, grammar, spatial models, technical specifications, and research record.
-- **[HYWE Dataset](https://data.hywe.in)** (`data.hywe.in`) — Structured spatial training datasets generated from HYWE.
+- **[HYWE Web App](https://hywe.in)** (`hywe.in`) — Interactive spatial design environment.
+- **[HYWE Engine](https://github.com/vykrum/Hywe)** (`repo.hywe.in`) — Deterministic computational core and open-source implementation.
+- **[HYWE Wiki](https://wiki.hywe.in)** (`wiki.hywe.in`) — Documentation, theory, specifications, tutorials, and research reference.
+- **[HYWE Dataset](https://data.hywe.in)** (`data.hywe.in`) — Structured spatial training data generated from the system.
 
 Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It provides a computational foundation from which an alternative design methodology may emerge. 
 
