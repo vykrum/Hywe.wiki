@@ -5,20 +5,20 @@ The core technical proposition of **HYWE** is not merely whether WebAssembly can
 
 > **How does computational cost scale as a function of spatial topology, and how effectively does the compiler absorb geometric and structural complexity while enabling interactive design space exploration?**
 
-In HYWE's architecture, the designer interacts exclusively with an abstract, high-level programmatic intent (a hierarchical node tree and relational rules). The underlying combinatorial complexity of discrete spatial synthesis—integer lattice coordinate quantization, synchronous multi-cluster growth, site boundary confinement, collision avoidance, and adjacency emergence—is absorbed entirely by the compiler within a predictable, sub-second execution budget.
+In HYWE's architecture, the designer interacts exclusively with an abstract, high-level programmatic intent (a hierarchical node tree and relational rules). The underlying combinatorial complexity of discrete spatial synthesis—integer lattice coordinate quantization, synchronous multi-cluster growth, site boundary confinement, collision avoidance, and adjacency emergence—is absorbed entirely by the compiler within an approximately one-second execution budget.
 
 ---
 
 ## Executive Findings & Architectural Propositions
 
-1. **Topology Governs Runtime; Operator Identity is Invariant**:
-   Lattice sequence operator selection produces virtually zero computational variance (<2%), whereas structural depth and hierarchy drive runtime shifts (~3.3× between flat and deeply branched trees). Lattice path routing operates in constant-time dispatch, while relational constraint propagation scales with graph depth.
+1. **Topology Dominates Runtime; Operator Identity Has Low Variance**:
+   Lattice sequence operator selection produces comparatively small runtime variation within each topological preset, while structural topology produces the dominant latency shift (~3.3× between flat and deeply branched trees). The measured data indicates that operator selection contributes comparatively little to total compilation latency, while structural depth and relational propagation are associated with the observed topological runtime differences.
 
 2. **Front-Loaded Domain Initialization & Bounded Large-Scale Latency**:
    Algorithmic cost is substantially front-loaded into spatial domain establishment (bounding box calculation, occupancy bitmaps, and coordinate hashing). Beyond approximately 100 nodes (~974 ms), observed compilation latency remains approximately bounded within the measured range (~953 ms at 500 nodes, ~1,028 ms at 1,000 nodes), increasing only modestly through 1,000 nodes.
 
 3. **Node Cardinality Dissociates from Topological Complexity**:
-   Compilation runtime cannot be explained by node count alone. A 15-node deeply branched and nested tree requires ~210 ms, whereas a 10-node tree requires ~112 ms and a 100-node tree requires ~974 ms, proving that structural graph depth and relational hierarchy govern compilation complexity independently of raw node count.
+   The observed results indicate that compilation runtime cannot be explained by node count alone. Differences between canonical topologies suggest that structural depth and relational hierarchy contribute materially to compilation cost, independent of simple node cardinality.
 
 4. **Zero-Divergence Deterministic Compiler**:
    Across 720 empirical benchmark evaluations (72 canonical configurations × 10 iterations), the platform demonstrated **100.0% state validity** and **zero hash divergence**, establishing HYWE as a deterministic compiler rather than a stochastic or probabilistic generator.
@@ -79,7 +79,7 @@ xychart-beta
 
 | Factor | Observed Effect | Computational Interpretation |
 |:---|:---:|:---|
-| **Operator Variant** (e.g. `VRCWEE` vs `HRCCSS`) | **< 2%** variance (~±1.5 ms) | Discrete lattice sequence routing paths execute with constant-time algorithmic dispatch. |
+| **Operator Variant** (e.g. `VRCWEE` vs `HRCCSS`) | Low within-class variance (e.g. ~63–65 ms for Simple) | Operator selection contributes comparatively little to total compilation latency. |
 | **Topological Shift** (Simple → Branched) | **~3.3×** (~64 ms → ~210 ms) | Dominant computational cost is driven by tree depth, relational propagation, and nesting resolution. |
 | **Within-Class Variance** | **Minimal** (SD 0.6–3.8 ms) | Execution is deterministic and free from heuristic search drift or stochastic convergence jitter. |
 
@@ -291,7 +291,7 @@ A crucial technical finding emerges when comparing the canonical preset benchmar
 | **Scaling 100-Node** | 100 | Synthetic tree ($b=3$) | **973.58 ms** |
 | **Scaling 1,000-Node** | 1,000 | Synthetic tree ($b=3$) | **1,028.23 ms** |
 
-A 15-node deeply nested hierarchy requires ~210 ms—nearly double the latency of a 10-node tree (~112 ms)—demonstrating that tree depth, relational constraint propagation, and multi-level nesting complexity structure the compilation problem differently than raw node volume. In contrast, expanding uniform tree nodes from 100 to 1,000 adds merely ~55 ms in total. Structural topology, not node count alone, governs the computational complexity of spatial synthesis.
+The observed results indicate that compilation runtime cannot be explained by node count alone. Differences between canonical topologies suggest that structural depth and relational hierarchy contribute materially to compilation cost, independent of simple node cardinality. A 15-node deeply nested hierarchy requires ~210 ms—nearly double the latency of a 10-node tree (~112 ms)—whereas expanding uniform tree nodes from 100 to 1,000 adds merely ~55 ms in total. Structural topology, not node count alone, governs the computational complexity of spatial synthesis.
 
 <details>
 <summary><b>View .NET 10 Scaling Benchmark Data</b></summary>
@@ -486,7 +486,7 @@ To assess practical usability and first-interaction latency ("does HYWE feel slo
 | **750** | 970.42 | 971.17 | **0.999×** | Identical steady-state timing |
 | **1000** | 1,027.81 | 1,027.10 | **1.001×** | Near-zero JIT/WASM compilation jitter |
 
-**Observation**: Under .NET 10 WebAssembly, the Cold/Warm ratio is effectively **1.00×**. Ahead-of-time optimization and pre-tiered compilation ensure that initial user interactions incur zero perceptible latency penalty relative to steady-state execution.
+**Observation**: Under the tested .NET 10 WebAssembly configuration, initial invocations exhibited no measurable latency penalty relative to steady-state execution, with Cold/Warm ratios remaining effectively at 1.00× across the evaluated scales.
 
 ---
 
@@ -553,7 +553,7 @@ The benchmark demonstrates that HYWE's compilation cost is not proportional to a
 These results characterize the current implementation rather than establishing an asymptotic complexity bound. Further benchmarks will test topology density, graph depth, branching factor, and end-to-end rendering latency independently.
 
 ### Architectural Perspective: Absorbing Complexity
-Rather than attempting to eliminate spatial complexity, HYWE makes complexity computationally absorbable. Designers interact with high-level programmatic hierarchies; the underlying lattice compiler absorbs the combinatorial burden of spatial resolution, maintaining bounded compilation latency and absolute determinism without leaking algorithmic complexity into the user interaction model.
+Rather than attempting to eliminate spatial complexity, HYWE makes complexity computationally absorbable. Designers interact with high-level programmatic hierarchies; the underlying lattice compiler absorbs the combinatorial burden of spatial resolution, maintaining bounded compilation latency and deterministic spatial resolution without leaking algorithmic complexity into the user interaction model.
 
 ---
 
