@@ -205,7 +205,7 @@ Empirical verification of topology signature consistency for canonical inputs ac
 </details>
 
 ### Scaling Benchmark
-Latency metrics scaling up to 1,000 architectural nodes.
+Algorithmic scaling latency metrics from 10 to 1,000 architectural nodes under branching tree topologies.
 
 #### Observations: Non-Linear Scaling Phenomenon
 The benchmark data reveals a fascinating scaling characteristic. The scaling curve is not strictly linear: the expensive computational transition appears to happen very early (between 10 and 50 nodes), where latency jumps from ~110ms to ~800ms. After this initial threshold, the runtime growth becomes relatively shallow with respect to node count, only reaching ~1.05 seconds at 1,000 nodes. This suggests that the algorithmic cost is front-loaded, an observation that warrants deeper investigation into the compiler's initialization behaviour rather than simply presenting it as a raw performance metric.
