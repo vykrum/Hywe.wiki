@@ -27,8 +27,8 @@ When publishing performance or conformance metrics, the evaluation environment i
 - **Warm-up Policy**: 2 warm-up cycles executed prior to steady-state measurement (eliminating JIT/WASM compilation and static dispatch latency).
 - **Memory Isolation**: Forced generation garbage collection (`GC.Collect()`) executed between operator batches.
 
-### Performance Benchmark
-Latency and standard deviation metrics for generating canonical topological presets. The .NET 10 environment demonstrates clean, consistent latency tiers across layout types (e.g., Simple configurations cluster tightly around ~65ms, Stacked around ~127ms, and Branched around ~210ms).
+### Performance Benchmark — Production / WebAssembly
+Latency and standard deviation metrics for generating canonical topological presets.
 
 ```mermaid
 xychart-beta
