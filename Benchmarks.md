@@ -14,17 +14,17 @@ In HYWE's architecture, the designer interacts exclusively with an abstract, hig
 1. **Topology Governs Runtime; Operator Identity is Invariant**:
    Lattice sequence operator selection produces virtually zero computational variance (<2%), whereas structural depth and hierarchy drive runtime shifts (~3.3× between flat and deeply branched trees). Lattice path routing operates in constant-time dispatch, while relational constraint propagation scales with graph depth.
 
-2. **Front-Loaded Domain Initialization & Near-Flat Marginal Scaling**:
-   Algorithmic cost is substantially front-loaded into spatial domain establishment (bounding box calculation, occupancy bitmaps, and coordinate hashing). Beyond 100 nodes (~974 ms), compilation runtime remains remarkably flat (~953 ms at 500 nodes, ~1,028 ms at 1,000 nodes), demonstrating near $O(1)$ amortized marginal cost per additional node under discrete integer lattice closure.
+2. **Front-Loaded Domain Initialization & Bounded Large-Scale Latency**:
+   Algorithmic cost is substantially front-loaded into spatial domain establishment (bounding box calculation, occupancy bitmaps, and coordinate hashing). Beyond approximately 100 nodes (~974 ms), observed compilation latency remains approximately bounded within the measured range (~953 ms at 500 nodes, ~1,028 ms at 1,000 nodes), increasing only modestly through 1,000 nodes.
 
-3. **Sub-Second Ideation Capacity Across 24-Operator Design Sweeps**:
-   Rather than compiling single one-off layouts, HYWE's primary exploration workflow enumerates the complete 24-operator combinatorial design space for each spatial container. The compiler generates **4.8 to 15.7 valid spatial configurations per second** with a **0.0% constraint rejection rate** and **0.0% collision failure rate**.
+3. **Node Cardinality Dissociates from Topological Complexity**:
+   Compilation runtime cannot be explained by node count alone. A 15-node deeply branched and nested tree requires ~210 ms, whereas a 10-node tree requires ~112 ms and a 100-node tree requires ~974 ms, proving that structural graph depth and relational hierarchy govern compilation complexity independently of raw node count.
 
 4. **Zero-Divergence Deterministic Compiler**:
    Across 720 empirical benchmark evaluations (72 canonical configurations × 10 iterations), the platform demonstrated **100.0% state validity** and **zero hash divergence**, establishing HYWE as a deterministic compiler rather than a stochastic or probabilistic generator.
 
 5. **Instantaneous Cold-Start Stabilization**:
-   Cold invocations track warm steady-state execution at a **1.00× ratio** (cold latency identical to warm latency within ±1%), confirming zero JIT/WASM compilation lag during initial user interaction.
+   Cold invocations track warm steady-state execution at a **1.00× ratio** (cold latency identical to warm latency within ±1%), confirming zero perceptible JIT/WASM compilation lag during initial user interaction.
 
 ---
 
@@ -57,7 +57,8 @@ graph LR
 - **Architecture**: Wasm (64-bit host)
 - **Build Configuration**: Release
 - **Client / Host Engine**: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:155.0) Gecko/20100101 Firefox/155.0 (20 logical threads)
-- **Warm-up Policy**: 2 warm-up cycles executed prior to steady-state measurement.
+- **Timing Scope**: Core layout engine compilation (`runCompilation`), capturing first-invocation initialization effects (including runtime/JIT/WASM startup overhead) and steady-state execution.
+- **Warm-up Policy**: 2 warm-up cycles executed prior to steady-state measurement to reduce the influence of JIT/WASM compilation and static dispatch latency.
 - **Memory Isolation**: Forced generational sweeps (`GC.Collect()`) executed between operator batches to eliminate garbage collection skew.
 
 ---
@@ -85,6 +86,9 @@ xychart-beta
 - **Simple Preset** (5 nodes, single flat level): **~63.9 ms** average (tight band: 61.0–72.0 ms, SD ~1.15 ms)
 - **Stacked Preset** (13 nodes, 3 floor levels): **~127.3 ms** average (tight band: 123.0–135.0 ms, SD ~1.74 ms)
 - **Branched Preset** (15 nodes, deeply nested tree): **~209.8 ms** average (tight band: 187.0–253.0 ms, SD ~3.23 ms)
+
+> [!NOTE]
+> **Statistical Protocol & Outlier Retention**: Each operator is evaluated over 10 steady-state iterations. No observations were removed or trimmed from the reported dataset; anomalous variance (such as the higher dispersion observed in `Branched / HRCWSW`, SD = 20.74 ms with range 191.00–253.00 ms, compared to SD ~1–5 ms across other Branched operators) is explicitly retained to expose real runtime behavior rather than being treated as measurement noise.
 
 <details>
 <summary><b>View .NET 10 Performance Benchmark Data</b></summary>
@@ -277,7 +281,22 @@ The scaling curve reveals a decisive, non-linear architectural characteristic sp
 2. **Asymptotically Shallow Plateau (100 → 1,000 nodes)**:
    - Between 100 nodes and 750 nodes, runtime remains remarkably flat: **~954 ms** (250 nodes), **~953 ms** (500 nodes), and **~971 ms** (750 nodes).
    - Even at 1,000 architectural nodes, compilation only rises marginally to **~1.03 seconds** (1,028 ms).
-   - **Theoretical Implication**: Once the spatial domain is established, the marginal computational cost per incremental node is near-constant ($O(1)$ amortized). Because the discrete Hygrid resolves collisions through constant-time integer coordinate lookups rather than pairwise $O(N^2)$ continuous polygon intersection tests, HYWE avoids the exponential performance cliffs typical of continuous CAD/BIM geometric solvers.
+   - **Empirical Implication**: After an initial cost increase during domain setup, measured compilation latency exhibits a broad near-plateau from 100 to 750 nodes. Beyond approximately 100 nodes, observed compilation latency remains approximately bounded within the measured range, increasing only modestly through 1,000 nodes under discrete integer lattice closure.
+
+### Node Cardinality vs. Topological Complexity
+
+A crucial technical finding emerges when comparing the canonical preset benchmarks against the synthetic scaling suite: **node cardinality alone does not determine compilation runtime**.
+
+| Configuration | Node Count | Graph Structure | Mean Compilation Latency |
+|:---|:---:|:---|:---:|
+| **Scaling 10-Node** | 10 | Synthetic tree ($b=3$) | **112.20 ms** |
+| **Canonical Simple** | 5 | Flat star layout (1 container) | **63.93 ms** |
+| **Canonical Stacked** | 13 | Multi-level vertical (3 floors) | **127.25 ms** |
+| **Canonical Branched** | 15 | Deep programmatic hierarchy (nested rooms) | **209.85 ms** |
+| **Scaling 100-Node** | 100 | Synthetic tree ($b=3$) | **973.58 ms** |
+| **Scaling 1,000-Node** | 1,000 | Synthetic tree ($b=3$) | **1,028.23 ms** |
+
+A 15-node deeply nested hierarchy requires ~210 ms—nearly double the latency of a 10-node tree (~112 ms)—demonstrating that tree depth, relational constraint propagation, and multi-level nesting complexity structure the compilation problem differently than raw node volume. In contrast, expanding uniform tree nodes from 100 to 1,000 adds merely ~55 ms in total. Structural topology, not node count alone, governs the computational complexity of spatial synthesis.
 
 <details>
 <summary><b>View .NET 10 Scaling Benchmark Data</b></summary>
@@ -458,27 +477,7 @@ The scaling curve reveals a decisive, non-linear architectural characteristic sp
 
 ---
 
-## 4. Design Space Exploration & Ideation Capacity
-
-In spatial design computing, the critical technical hurdle is combinatorial exploration: *how many valid, non-overlapping spatial configurations can a designer evaluate within an interactive time budget?*
-
-Traditional geometric solvers and stochastic optimizers (e.g. genetic algorithms, simulated annealing, or generative diffusion) exhibit high constraint rejection rates, frequent boundary self-intersections, and non-deterministic convergence times. In contrast, HYWE's discrete integer lattice structure and syntax-first compilation guarantee that every canonical sequence operator resolves into an admissible spatial configuration without rejection sampling.
-
-### Combinatorial Exploration Throughput (24 Canonical Sweeps)
-
-In HYWE's Batch and Teach workflows, the compiler systematically explores the full 24-operator combinatorial universe for each spatial container:
-
-| Layout Preset | Problem Size (Nodes / Levels) | Full 24-Operator Sweep Time | Ideation Throughput | Constraint Rejection Rate | Collision Failure Rate |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| **Simple** | 5 nodes / 1 level | **1.53 s** | **15.7 configs/sec** | **0.0%** (24/24 valid) | **0.0%** (0 collisions) |
-| **Stacked** | 13 nodes / 3 levels | **3.05 s** | **7.9 configs/sec** | **0.0%** (24/24 valid) | **0.0%** (0 collisions) |
-| **Branched** | 15 nodes / deep tree | **5.04 s** | **4.8 configs/sec** | **0.0%** (24/24 valid) | **0.0%** (0 collisions) |
-
-**Key Ideation Insight**: A designer exploring a 15-node architectural program can evaluate the entire 24-variation topological universe in approximately 5 seconds in the browser—generating nearly 5 fully resolved, collision-free configurations every second.
-
----
-
-## 5. Cold vs. Warm Invocation Profile
+## 4. Cold vs. Warm Invocation Profile
 
 To assess practical usability and first-interaction latency ("does HYWE feel slow upon first interaction?"), the benchmark logs un-warmed first invocations (`Cold Latency`) against subsequent steady-state iterations:
 
@@ -496,7 +495,7 @@ To assess practical usability and first-interaction latency ("does HYWE feel slo
 
 ---
 
-## 6. Runtime Comparison: .NET 10 vs. .NET 8 (Historical)
+## 5. Runtime Comparison: .NET 10 vs. .NET 8 (Historical)
 
 A side-by-side comparative evaluation highlights substantial performance and stability improvements in the WebAssembly compilation engine between the current .NET 10 (10.0.11) release and the historical .NET 8 baseline under identical Firefox / WASM environments.
 
@@ -536,7 +535,7 @@ xychart-beta
 
 ---
 
-## 7. Decoupled Pipeline & Planned Future Benchmarks
+## 6. Decoupled Pipeline & Planned Future Benchmarks
 
 While core engine benchmarks isolate computational compilation (`runCompilation`), end-to-end interactive performance in production depends on the complete pipeline budget:
 
@@ -549,6 +548,17 @@ $$T_{\text{interactive}} = T_{\text{compilation}} + T_{\text{serialization}} + T
    Benchmarking simultaneous multi-container permutations ($N \text{ containers} \times 24 \text{ operators}$ across multi-story buildings).
 3. **Syntactic Perturbation Sensitivity ($D(C_0, C_1)$)**:
    Quantifying structural vs. local sensitivity under minimal single-token AST changes to establish topological divergence characteristics.
+
+---
+
+## 7. Interpretation & Research Scope
+
+The benchmark demonstrates that HYWE's compilation cost is not proportional to architectural node count alone. Canonical topology affects initial computational cost substantially, while larger node counts exhibit comparatively small additional latency beyond approximately 100 nodes within the tested range. Across canonical configurations, repeated executions preserve both state validity and topology signatures, demonstrating deterministic compilation under the tested runtime conditions.
+
+These results characterize the current implementation rather than establishing an asymptotic complexity bound. Further benchmarks will test topology density, graph depth, branching factor, and end-to-end rendering latency independently.
+
+### Architectural Perspective: Absorbing Complexity
+Rather than attempting to eliminate spatial complexity, HYWE makes complexity computationally absorbable. Designers interact with high-level programmatic hierarchies; the underlying lattice compiler absorbs the combinatorial burden of spatial resolution, maintaining bounded compilation latency and absolute determinism without leaking algorithmic complexity into the user interaction model.
 
 ---
 
