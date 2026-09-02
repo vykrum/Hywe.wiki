@@ -172,7 +172,7 @@ xychart-beta
 
 ## 2. Deterministic Conformance & Compiler Reproducibility
 
-HYWE is designed as a **deterministic spatial compiler**, fundamentally distinct from stochastic generative models (e.g., genetic algorithms, random walkers, or probabilistic diffusion). In an architectural context, determinism guarantees that identical topological programs produce mathematically identical spatial graph configurations across independent sessions and distinct host environments.
+HYWE is designed as a **deterministic spatial compiler**, fundamentally distinct from stochastic generative models (e.g., genetic algorithms, random walkers, or probabilistic diffusion). This empirical result demonstrates deterministic behaviour under the tested inputs, runtime, and engine build, confirming that identical topological constraints consistently yield identical spatial graph configurations across independent sessions and distinct host environments without stochastic divergence.
 
 ### Empirical Conformance Findings
 - **State Validity**: **100.0%** (720 / 720 valid states without collision or clipping crashes).
@@ -262,6 +262,8 @@ HYWE is designed as a **deterministic spatial compiler**, fundamentally distinct
 
 To understand the computational behavior of the compiler as programmatic complexity expands, we evaluate branching tree topologies scaling from 10 to 1,000 architectural nodes (branching factor $b=3$).
 
+Each plotted value in the chart represents the arithmetic mean of the warm-run means across the 24 evaluated operators at that node count (112 ms at 10 nodes, 815 ms at 50 nodes, 974 ms at 100 nodes, 954 ms at 250 nodes, 953 ms at 500 nodes, 971 ms at 750 nodes, and 1,028 ms at 1,000 nodes).
+
 ```mermaid
 xychart-beta
     title "Non-Linear Scaling Profile (.NET 10 WebAssembly)"
@@ -270,18 +272,11 @@ xychart-beta
     line [112, 815, 974, 954, 953, 971, 1028]
 ```
 
-### Analysis: The Two Regimes of Spatial Compilation
+### Analysis: Non-Linear Scaling Profile & Plateau
 
-The scaling curve reveals a decisive, non-linear architectural characteristic split into two distinct operational regimes:
+The benchmark data reveals a distinctive non-linear scaling profile. The primary computational transition occurs between 10 and 100 nodes, where average latency increases from **~112 ms** to **~974 ms**. Beyond this transition, observed compilation latency remains approximately bounded within the measured range: **~954 ms** at 250 nodes, **~953 ms** at 500 nodes, **~971 ms** at 750 nodes, and **~1.03 s** (1,028 ms) at 1,000 nodes. 
 
-1. **Domain Establishment Regime (10 → 100 nodes)**:
-   - Average latency shifts from **~112 ms** at 10 nodes to **~815 ms** at 50 nodes, reaching a shallow inflection peak at **~974 ms** (100 nodes).
-   - This represents the front-loaded fixed cost of initial spatial grid context allocation, occupancy coordinate hashing, boundary geometry evaluation, and root cluster scaffolding.
-
-2. **Asymptotically Shallow Plateau (100 → 1,000 nodes)**:
-   - Between 100 nodes and 750 nodes, runtime remains remarkably flat: **~954 ms** (250 nodes), **~953 ms** (500 nodes), and **~971 ms** (750 nodes).
-   - Even at 1,000 architectural nodes, compilation only rises marginally to **~1.03 seconds** (1,028 ms).
-   - **Empirical Implication**: After an initial cost increase during domain setup, measured compilation latency exhibits a broad near-plateau from 100 to 750 nodes. Beyond approximately 100 nodes, observed compilation latency remains approximately bounded within the measured range, increasing only modestly through 1,000 nodes under discrete integer lattice closure.
+This indicates that, for the tested branching topology and runtime configuration, additional node count beyond the initial allocation regime contributes comparatively little additional compilation latency. These observations characterize the measured implementation and should not be interpreted as an asymptotic complexity bound.
 
 ### Node Cardinality vs. Topological Complexity
 
@@ -530,8 +525,8 @@ xychart-beta
 
 ### Key Comparative Insights
 1. **Throughput Acceleration**: .NET 10 delivers between **2.9× and 15.8×** speedup across all evaluated topologies and node scales.
-2. **Elimination of Scaling Degradation**: Under .NET 8, compiling 1,000 nodes required ~15.9 seconds with severe GC pauses. Under .NET 10, 1,000 nodes compiles in **~1.03 seconds** with an almost flat scaling curve above 100 nodes.
-3. **Deterministic Stability**: Standard deviations dropped from thousands of milliseconds under .NET 8 (e.g., SD ~7,364 ms at 100 nodes) to single-digit milliseconds under .NET 10 (SD < 10 ms across all 24 operators at 1,000 nodes).
+2. **Flattening of Scaling Growth**: Under .NET 8, compilation latency increases substantially with node count, reaching ~15.9 s at 1,000 nodes. Under .NET 10, the measured curve rises sharply during the initial 10–100 node transition and then remains approximately flat through 1,000 nodes (~1.03 s).
+3. **Deterministic Stability**: Standard deviations decreased dramatically under .NET 10, with most operators exhibiting single-digit millisecond variability even at 1,000 nodes (contrasting with multi-second variance spikes observed under .NET 8).
 
 ---
 
