@@ -4,10 +4,13 @@ Data collection in HYWE is user-driven through the interactive **Teach** tab. Th
 
 ## 1. Abstract & Spatial Tags
 When designing a layout, the user categorizes their programmatic intent using descriptive tags directly in the interface:
+* **Author\***: The contributor's name.
+* **Exploration Description\***: The designer's idea or spatial exploration intent (minimum 3 words required to prevent generic repetitions).
+* **Typology\***: *Residential, Commercial, Institutional* (Compulsory).
 * **Scale**: *Layout, Building, Masterplan*
-* **Typology**: *Residential, Commercial, Institutional*
 * **Flow**: *Sequential, Radial, Hierarchical*
-* **Character / Ambience**: *Organic, Structured, Intimate* (Allows for custom, ephemeral descriptors like *Dynamic* or *Monumental*).
+* **Ambience**: *Organic, Structured, Intimate* (Allows for custom descriptors).
+* **Stage**: *Ideation, Zoning, Massing*
 
 ## 2. The Narrative Generator
 Instead of manually typing a description of every layout, the Teach interface features an automated **Summary Generator**.
@@ -19,7 +22,7 @@ Instead of manually typing a description of every layout, the Teach interface fe
 Users can also utilize built-in **Voice Transcription** to fluidly dictate additional context or logic into the dataset narrative before committing.
 
 ## 3. Committing to Dataset
-When a user clicks "Commit to Dataset," the engine instantly extracts the 24 pre-computed topological variations directly from the local UI cache and fires the structured data to the serverless endpoint.
+When a user clicks "Commit to Dataset," the engine generates a 2D vector SVG thumbnail, extracts the 24 pre-computed topological variations from the local cache, and fires the structured record to the Hynteract serverless endpoint.
 
-*(For a deep dive into the strict JSONL schema and dataset philosophy, see the [[Data-Collection-and-Training]] core guide).*
+*(For a deep dive into the strict JSONL schema and dataset philosophy, see the [[Data-Collection]] core guide).*
 

@@ -44,48 +44,156 @@ When a user clicks "Commit to Dataset," the engine processes the layout using a 
 
 ---
 
-## 4. Dataset Format & Logic (Output)
+## 4. Dataset Format & Schema Reference
 
-The finalized records pushed to Hugging Face follow a strict JSONL schema designed for machine learning.
+Each record in the dataset is stored in JSON Lines (`.jsonl`) format within the `data/` directory. The schema incorporates explicit top-level columns designed for machine learning research and computational spatial analysis:
 
-Each record contains three top-level fields:
-1. `definition`: The source-of-truth **HYWE Syntax** (string rules, node specifications, and constraints).
-2. `description`: The natural language narrative generated in the Teach panel.
-3. `configuration`: An array of container-scoped strings representing the actual layout coordinates.
+### Top-Level Fields
 
-### Sequence Sweeps
-Every committed record contains **all 24 deterministic sequence variations** (e.g. `VRCCNE`, `HRCWWW`) for every container, regardless of which sequence the user was actively looking at. This ensures the AI can learn how sequence rules physically alter the exact same topological requirements.
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `explorationDescription` | `string` | The designer's idea or spatial exploration description. |
+| `author` | `string` | The author of the exploration. |
+| `definition` | `string` | The single source of truth **HYWE Syntax** representation containing design constraints, block attributes, boundaries, and cell specs. |
+| `description` | `string` | A natural language spatial narrative detailing the designer's intent, scale, flow, and typology. |
+| `configuration` | `string[]` | An array of container-scoped geometry strings, each encoding 24 layout variations in Base34-compressed form. |
+| `svgThumbnail` | `string` | 2D vector SVG floorplan silhouette thumbnail generated at commit time. |
+| `typology` | `string` | Architectural typology (Residential, Commercial, Institutional, etc.). |
+| `scale` | `string` | Scope scale (Layout, Building, Masterplan). |
+| `stage` | `string` | Architectural stage (Ideation, Zoning, Massing). |
+| `flow` | `string` | Spatial circulation flow (Sequential, Radial, Hierarchical). |
+| `ambience` | `string` | Spatial ambience (Organic, Structured, Intimate). |
+| `levelsCount` | `int` | Total count of vertical levels in the design. |
+| `spacesCount` | `int` | Total count of functional spaces / nodes in the design graph. |
+| `createdAt` | `string` | ISO 8601 UTC timestamp of when the record was committed. |
 
-### Container-First Payload Format
-Each string in the `configuration` array follows this delimiter-based, Base34 format:
+---
+
+### 1. The `definition` Field (HYWE Syntax)
+
+The `definition` contains the declarative syntax of the project. It outlines levels, nests, attributes, and cell specs.
+
+#### Format
+`L[LevelNum]([Attributes])([CellSpecs]) ... | N[NestNum]([Attributes])([CellSpecs])`
+
+- **Levels (`L#`)**: Denotes logical levels (elevations). E.g., `L0(...)` for the ground level, `L1(...)` for the second.
+- **Nests (`N#`)**: Denotes nested spaces inside host nodes. E.g., `N1(...)`.
+- **Attributes**: Key-value pairs inside parenthesis:
+  - `Q`: Initial sequence query key (e.g., `VRCCNE`).
+  - `L`: Elevation index (integer), used for physical height reference.
+  - `W` / `H`: Dimensions of the viewport bounds (e.g., `W=30/H=30`).
+  - `X`: Block thickness (typically thickness modifier).
+  - `E` / `B`: Entry cell ID and boundary references.
+  - `O`: Outer boundary polygon coordinates (comma-separated).
+  - `I`: Interior island void coordinates.
+- **Cell Specs**: Formatted as `(ID/HexelCount/Label)` defining functional spaces. E.g., `(1/75/Root)` represents Node `1` with a budget of `75` hexels labeled `Root`.
+
+> [!NOTE]
+> **Permutation Storing**: Although the `definition` field contains a default sequence rule in its `Q` attribute (representing the active configuration at the time of export), the dataset itself is **not restricted** to that single configuration. The accompanying `configuration` field contains the resolved layout coordinates for **all 24 possible sequence permutations**, enabling comprehensive training across all sequence rules.
+
+---
+
+### 2. The `configuration` Field (Container-Scoped Sequence Sweeps)
+
+The `configuration` field is an array of strings — one per architectural container (Level or Nest). Each string encodes the resolved geometry of all nodes inside that container across all 24 sequence permutations, using a **Base34 hyper-compressed, container-first format**.
+
+#### Sequence Mappings (Index 0 to 23)
+
+The 24 variation slots inside each container string correspond to the following sequence rules (in order):
+
+| Index | Sequence Name | Index | Sequence Name | &nbsp; | Index | Sequence Name | Index | Sequence Name |
+| :---: | :--- | :---: | :--- | :--- | :---: | :--- | :---: | :--- |
+| **0** | `VRCWEE` | **6** | `VRCWWW` | | **12** | `HRCWNN` | **18** | `HRCWSS` |
+| **1** | `VRCCEE` | **7** | `VRCCWW` | | **13** | `HRCCNN` | **19** | `HRCCSS` |
+| **2** | `VRCWSE` | **8** | `VRCWNW` | | **14** | `HRCWNE` | **20** | `HRCWSW` |
+| **3** | `VRCCSE` | **9** | `VRCCNW` | | **15** | `HRCCNE` | **21** | `HRCCSW` |
+| **4** | `VRCWSW` | **10** | `VRCWNE` | | **16** | `HRCWSE` | **22** | `HRCWNW` |
+| **5** | `VRCCSW` | **11** | `VRCCNE` | | **17** | `HRCCSE` | **23** | `HRCCNW` |
+
+---
+
+### 3. Configuration String Format
+
+Each string in the `configuration` array follows this structure:
 
 ```
 Marker(ID_1;ID_2;...;ID_N | Variation_0 | Variation_1 | ... | Variation_23)
 ```
-*Example:* `L0(1;1.1 | F,5,H,5 | G,6,I,6 | ...)`
 
-- **Marker**: Identifies the space (`L0` for Base Level, `N1` for Nest, etc.).
-- **IDs**: A semicolon-separated list of local nodes in the container (e.g. `1;1.1;1.2`).
-- **Positional Variations**: Inside each of the 24 variation blocks, the coordinate strings are semicolon-separated and **align** by index with the `IDs` listed in the header.
-- **Base34 Coordinates**: Raw hexel spaces are encoded as a flat list of interleaved X,Y coordinates (e.g. `F,5,H,5`).
+#### Components
 
-### Decoding Base34 to Base10
+| Part | Description |
+| :--- | :--- |
+| **Marker** | The architectural container: `L0`, `L1`, `N1`, `N2`, etc. |
+| **IDs** | Semicolon-separated list of structural node IDs within this container (e.g. `1;1.1;1.2`). IDs are relative to the container (prefix stripped). |
+| **Variations** | 24 variation blocks separated by ` \| `. Each block contains the resolved Base34 geometry for all nodes in the container under that specific sequence sweep. |
 
-Base34 is a positional numeral system using 34 as the radix. It utilizes a 34-character alphanumeric subset of standard numerals and Latin letters.
+#### Variation Block Detail
+
+Each variation block is a semicolon-separated list of node coordinate strings, **positionally aligned with the ID list** in the header:
+
+```
+[Node1_Coords];[Node2_Coords];[Node3_Coords];...
+```
+
+- The **Nth** semicolon-separated group in a variation block **always corresponds** to the **Nth** node ID in the header.
+- If a node could not be resolved for a given variation, its slot contains an empty string (e.g. `;;`).
+
+#### Node Coordinate Format
+
+Each node's coordinates are a flat, comma-separated list of interleaved Base34-encoded X and Y values:
+
+```
+X1,Y1,X2,Y2,X3,Y3,...
+```
+
+#### Base34 Encoding
+
+All coordinate values on the hexagonal grid are encoded in Base34. Negative values use a leading `-`:
+
+| Decimal | Base34 |
+| :---: | :---: |
+| `0` | `0` |
+| `10` | `A` |
+| `35` | `Z` |
+| `36` | `10` |
+| `-10` | `-A` |
+
+#### Decoding Base34 to Base10
+
+Base34 is a positional numeral system using 34 as the radix. It utilizes standard numerals `0-9` for values 0-9, and Latin letters `A-Z` for values 10-33.
 
 **Conversion Logic:**
-1. **Character Mapping:** Identify the base value of each character based on the specific 34-character alphabet implemented, mapped sequentially from 0 to 33.
-2. **Positional Weight:** For multi-character strings, multiply the value of each character by 34 raised to the power of its positional index (counting from right to left, starting at 0).
+1. **Character Mapping:** Identify the base value of each character. `0`-`9` maps to 0-9. `A` maps to 10, continuing sequentially up to `Z` mapping to 33.
+2. **Positional Weight:** For multi-character strings, multiply each digit by 34 raised to the power of its positional index (counting from right to left, starting at 0).
    - E.g., `10` → `(1 × 34^1) + (0 × 34^0)` = `34`.
-   - E.g., `1A` → `(1 × 34^1) + (A_value × 34^0)`.
-3. **Negative Values:** If a coordinate string begins with a `-` (e.g., `-F`), calculate the positive value first, then apply the negative sign.
+   - E.g., `1A` → `(1 × 34^1) + (10 × 34^0)` = `44`.
+3. **Negative Values:** If a coordinate string begins with a `-` (e.g., `-F`), calculate the positive value first (`F` = 15), then apply the negative sign (`-15`).
 
-*(Note: Most modern programming languages provide built-in parsing functions to handle this conversion automatically).*
+---
+
+### 4. Full Example
+
+```text
+L0(1;1.1;1.2 | F,5,H,5;K,B,L,D;8,7,6,7 | F,5,H,5;K,B,N,D;D,D,E,F | ... )
+```
+
+**Reading this:**
+- **Container**: `L0` (Base Level 0)
+- **IDs**: `1`, `1.1`, `1.2` (3 nodes)
+- **Variation 0** (sequence `VRCWEE`):
+  - Node `1` hexel coordinates (Base34): `(F,5)`, `(H,5)` → `(15,5)`, `(17,5)`
+  - Node `1.1` hexel coordinates: `(K,B)`, `(L,D)` → `(20,11)`, `(21,13)`
+  - Node `1.2` hexel coordinates: `(8,7)`, `(6,7)` → `(8,7)`, `(6,7)`
+- **Variation 1** (sequence `VRCCEE`): next block after the `|` separator, same positional order.
+
+> [!IMPORTANT]
+> The semicolon-separated groups within each variation block are **strictly positionally aligned** with the ID list in the header. The 3rd node group always maps to the 3rd node ID, across all 24 variations.
 
 ---
 
 ## Current Goal
 
-The data collection pipeline is currently active, but it is focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich ephemeral descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+The data collection pipeline is currently active, but it is focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
 
 
