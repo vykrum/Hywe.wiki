@@ -55,7 +55,7 @@ Each record in the dataset is stored in JSON Lines (`.jsonl`) format within the 
 | `explorationDescription` | `string` | The designer's idea or spatial exploration description. |
 | `author` | `string` | The author of the exploration. |
 | `definition` | `string` | The single source of truth **HYWE Syntax** representation containing design constraints, block attributes, boundaries, and cell specs. |
-| `description` | `string` | A natural language spatial narrative detailing the designer's intent, scale, flow, and typology. |
+| `description` | `string` | A natural language spatial narrative combining designer notes (`Described:`) and the structural summary breakdown (`Generated:`). |
 | `configuration` | `string[]` | An array of container-scoped geometry strings, each encoding 24 layout variations in Base34-compressed form. |
 | `svgThumbnail` | `string` | 2D vector SVG floorplan silhouette thumbnail generated at commit time. |
 | `typology` | `string` | Architectural typology (Residential, Commercial, Institutional, etc.). |

@@ -12,14 +12,14 @@ When designing a layout, the user categorizes their programmatic intent using de
 * **Ambience**: *Organic, Structured, Intimate* (Allows for custom descriptors).
 * **Stage**: *Ideation, Zoning, Massing*
 
-## 2. The Narrative Generator
-Instead of manually typing a description of every layout, the Teach interface features an automated **Summary Generator**.
-* It traverses the entire `Levels` and `Nests` hierarchy.
-* It calculates vertical circulation dependencies (e.g. `Level 1 (Ascending from Elevator Shaft on Level 0)`).
-* It natively identifies sub-nests (e.g. `Nest 2 (Anchored in Storage on Nest 1)`).
-* It blends these structural observations with the user's tags into a comprehensive "Spatial Intent Narrative".
+## 2. Spatial Description & Automated Summary
+Contributors are encouraged to articulate their unique design nuances, circulation logic, or spatial experience in their own words (either typed or dictated via built-in **Voice Transcription**).
 
-Users can also utilize built-in **Voice Transcription** to fluidly dictate additional context or logic into the dataset narrative before committing.
+On clicking **Commit to Dataset**, HYWE automatically formats the record's `description` with both the designer's personal narrative and the automated structural breakdown:
+* **Described**: Contains the user's custom spatial description (or remains empty if none was entered).
+* **Generated**: Traverses the `Levels` and `Nests` hierarchy, circulation dependencies (e.g. `Level 1 (Ascending from Elevator Shaft on Level 0)`), sub-nests, and tags into an objective structural summary.
+
+This guarantees that every dataset record maintains an informative, schema-compliant `description` while prioritizing authentic designer insights.
 
 ## 3. Committing to Dataset
 When a user clicks "Commit to Dataset," the engine generates a 2D vector SVG thumbnail, extracts the 24 pre-computed topological variations from the local cache, and fires the structured record to the Hynteract serverless endpoint.
