@@ -5,7 +5,7 @@ The core technical proposition of **HYWE** is not merely whether WebAssembly can
 
 > **How does computational cost scale as a function of spatial topology, and how effectively does the compiler absorb geometric and structural complexity while enabling interactive design space exploration?**
 
-In HYWE's architecture, the designer interacts exclusively with an abstract, high-level programmatic intent (a hierarchical node tree and relational rules). The underlying combinatorial complexity of discrete spatial synthesis—integer lattice coordinate quantization, synchronous multi-cluster growth, site boundary confinement, collision avoidance, and adjacency emergence—is absorbed entirely by the compiler within an approximately one-second execution budget.
+In HYWE's architecture, the designer interacts exclusively with an abstract, high-level programmatic intent (a hierarchical node tree and relational rules). The underlying combinatorial complexity of discrete spatial synthesis—integer lattice coordinate quantization, synchronous multi-cluster growth, site boundary confinement, collision avoidance, and adjacency emergence—is absorbed entirely by the compiler within an approximately one-second execution budget (reaching ~1 s at 1,000 synthetic nodes under WebAssembly Mono/.NET 10, strictly decoupled from browser DOM mutation and WebGPU rendering passes).
 
 ---
 

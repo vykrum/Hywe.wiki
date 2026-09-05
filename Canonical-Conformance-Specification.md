@@ -52,5 +52,49 @@ These properties apply to the entire integrated pipeline.
 
 ### 6. Reproducibility
 
-**Invariant**: Given identical inputs and an identical engine version, the platform generates the same discrete topological state.
+**Invariant**: Given identical inputs and an identical engine version, the platform generates the exact same discrete topological state.
+
+---
+
+## 7. Coordinate Discretization & Base34 Specification
+
+All spatial coordinate triples $(x, y, z)$ on the Hygrid lattice serialize to and from a compact, bit-exact Base34 string representation.
+
+### Alphabet Definition
+The canonical HYWE Base34 alphabet contains **34 symbols**:
+```text
+0123456789ABCDEFGHJKLMNPQRSTUVWXYZ
+```
+* **Omission Rationale**: The Latin letters **`I`** and **`O`** are strictly omitted to eliminate visual and OCR ambiguity with numerals **`1`** and **`0`**.
+
+### Symbol Mapping Table
+| Decimal | Base34 Symbol | Description |
+| :---: | :---: | :--- |
+| `0` .. `9` | `0` .. `9` | Values 0 through 9 |
+| `10` .. `17` | `A` .. `H` | Values 10 through 17 |
+| `18` .. `22` | `J` .. `N` | Values 18 through 22 (`I` is omitted) |
+| `23` .. `33` | `P` .. `Z` | Values 23 through 33 (`O` is omitted) |
+| **`33`** | **`Z`** | Maximum single-character digit ($33 \times 34^0$) |
+| **`34`** | **`10`** | $(1 \times 34^1) + (0 \times 34^0) = 34$ |
+| **`35`** | **`11`** | $(1 \times 34^1) + (1 \times 34^0) = 35$ |
+| **`36`** | **`12`** | $(1 \times 34^1) + (2 \times 34^0) = 36$ |
+| **`-10`** | **`-A`** | Negative coordinates are prefixed with `-` |
+
+### Positional Evaluation
+For any multi-digit Base34 string $S = s_{n-1} \dots s_1 s_0$:
+$$\text{Decimal}(S) = \sum_{i=0}^{n-1} \text{Value}(s_i) \times 34^i$$
+
+**Invariant (Bit-Exact Bijective Encoding)**: For every integer coordinate value $v \in \mathbb{Z}$, $\text{fromBase34}(\text{toBase34}(v)) = v$ without floating-point error or precision loss.
+
+---
+
+## 8. Relational Vocabulary & Topological Semantics
+
+To ensure research and architectural precision, HYWE formally distinguishes five levels of spatial association:
+
+1. **Relationship**: A declared programmatic association between functional spaces in the hierarchical node tree (e.g., *Exhibition is a descendant of Lobby*).
+2. **Connectivity**: A directed or undirected topological relation in the program graph, representing required programmatic flow.
+3. **Adjacency**: A geometric and topological condition in the resolved configuration where the boundary contours of two clusters share contiguous boundary contact on the Hygrid.
+4. **Access**: A navigational relation through which direct physical movement between spaces is possible.
+5. **Circulation (Emergence Hypothesis)**: Navigational movement through the spatial ensemble. In HYWE, circulation is not pre-modelled as a separate static corridor layer; rather, the platform investigates whether navigational paths emerge as a natural property of spatial relationships, directional sequence rules, and lattice packing.
 

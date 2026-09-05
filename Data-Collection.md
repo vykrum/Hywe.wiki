@@ -149,25 +149,35 @@ X1,Y1,X2,Y2,X3,Y3,...
 
 #### Base34 Encoding
 
-All coordinate values on the hexagonal grid are encoded in Base34. Negative values use a leading `-`:
+All coordinate values on the hexagonal grid are encoded in Base34 as defined in the [Canonical Conformance Specification](Canonical-Conformance-Specification). HYWE utilizes a 34-symbol alphabet that deliberately omits the letters **`I`** and **`O`** to prevent visual confusion with numerals `1` and `0`:
 
-| Decimal | Base34 |
-| :---: | :---: |
-| `0` | `0` |
-| `10` | `A` |
-| `35` | `Z` |
-| `36` | `10` |
-| `-10` | `-A` |
+```text
+0123456789ABCDEFGHJKLMNPQRSTUVWXYZ
+```
+
+Negative values use a leading `-`:
+
+| Decimal | Base34 | Derivation |
+| :---: | :---: | :--- |
+| `0` | `0` | Index 0 |
+| `10` | `A` | Index 10 |
+| `18` | `J` | Index 18 (`I` omitted) |
+| `23` | `P` | Index 23 (`O` omitted) |
+| `33` | `Z` | Index 33 (maximum single symbol) |
+| `34` | `10` | $(1 \times 34^1) + (0 \times 34^0) = 34$ |
+| `35` | `11` | $(1 \times 34^1) + (1 \times 34^0) = 35$ |
+| `36` | `12` | $(1 \times 34^1) + (2 \times 34^0) = 36$ |
+| `-10` | `-A` | Negative value prefix |
 
 #### Decoding Base34 to Base10
 
-Base34 is a positional numeral system using 34 as the radix. It utilizes standard numerals `0-9` for values 0-9, and Latin letters `A-Z` for values 10-33.
+Base34 is a positional numeral system using 34 as the radix.
 
 **Conversion Logic:**
-1. **Character Mapping:** Identify the base value of each character. `0`-`9` maps to 0-9. `A` maps to 10, continuing sequentially up to `Z` mapping to 33.
+1. **Character Mapping:** Identify the value of each symbol against the alphabet. `0`–`9` maps to 0–9. `A`–`H` maps to 10–17. `J`–`N` maps to 18–22 (`I` is omitted). `P`–`Z` maps to 23–33 (`O` is omitted).
 2. **Positional Weight:** For multi-character strings, multiply each digit by 34 raised to the power of its positional index (counting from right to left, starting at 0).
-   - E.g., `10` → `(1 × 34^1) + (0 × 34^0)` = `34`.
-   - E.g., `1A` → `(1 × 34^1) + (10 × 34^0)` = `44`.
+   - E.g., `10` → $(1 \times 34^1) + (0 \times 34^0)$ = `34`.
+   - E.g., `1A` → $(1 \times 34^1) + (10 \times 34^0)$ = `44`.
 3. **Negative Values:** If a coordinate string begins with a `-` (e.g., `-F`), calculate the positive value first (`F` = 15), then apply the negative sign (`-15`).
 
 ---
@@ -183,7 +193,7 @@ L0(1;1.1;1.2 | F,5,H,5;K,B,L,D;8,7,6,7 | F,5,H,5;K,B,N,D;D,D,E,F | ... )
 - **IDs**: `1`, `1.1`, `1.2` (3 nodes)
 - **Variation 0** (sequence `VRCWEE`):
   - Node `1` hexel coordinates (Base34): `(F,5)`, `(H,5)` → `(15,5)`, `(17,5)`
-  - Node `1.1` hexel coordinates: `(K,B)`, `(L,D)` → `(20,11)`, `(21,13)`
+  - Node `1.1` hexel coordinates: `(K,B)`, `(L,D)` → `(19,11)`, `(20,13)`
   - Node `1.2` hexel coordinates: `(8,7)`, `(6,7)` → `(8,7)`, `(6,7)`
 - **Variation 1** (sequence `VRCCEE`): next block after the `|` separator, same positional order.
 

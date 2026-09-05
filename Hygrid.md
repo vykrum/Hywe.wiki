@@ -18,16 +18,16 @@ The Hygrid resolves this by acting as a **hybrid**. It enforces six-way adjacenc
 
 ---
 
-## Technical Implementation and Originality
+## Technical Architecture and Spatial Characteristics
 
-From everything visible in its structure and implementation, the Hygrid is a mathematically original coordinate system. It is a purpose-designed **integer hybrid orthogonal-hexagonal lattice** whose primary engineering goal is bit-exact arithmetic and deterministic growth, rather than geometric purity.
+Hygrid is a purpose-designed **integer hybrid orthogonal-hexagonal lattice** developed specifically for HYWE's spatial synthesis problem. Its primary engineering objective is bit-exact arithmetic closure and deterministic cluster growth, rather than classical geometric isotropy.
 
-It qualifies as a fundamentally new discrete geometry because:
-- It is **not** cube, axial, offset, or doubled (the four standard hexagonal systems used in games and computer science).
-- It is **not** a regular hexagonal lattice. The neighbour vectors and modular validation rules produce a sparse hybrid point set.
-- It is **not** a simple square or rectangular grid, yet it retains explicit six-way adjacency tables.
+Its distinct spatial and computational characteristics include:
+- It differs from standard cube, axial, offset, or doubled hexagonal coordinate systems used in games and computational geometry.
+- It does not assume a regular hexagonal lattice; its directional neighbour vectors and modular parity validation rules produce a structured, sparse hybrid point set.
+- It maps explicit six-way topological adjacency tables onto an underlying integer grid compatible with orthogonal architectural boundaries.
 
-The unique combination of tagged integer triples, orientation-dependent parity constraints (`% 2` / `% 4`), and 24 hard-coded anisotropic neighbour tables (encoding orientation, rotation, and start direction simultaneously) does not match any widely documented discrete lattice used in computational geometry or architectural layout engines. It is a custom coordinate system invented specifically for HYWE's deterministic topology engine.
+The combination of tagged integer triples, orientation-dependent parity constraints (`% 2` / `% 4`), and 24 anisotropic neighbour tables (encoding orientation, rotation, and start direction simultaneously) provides a custom coordinate substrate tailored specifically for HYWE's deterministic topology engine.
 
 ---
 
