@@ -56,5 +56,15 @@ The Waggle exchange serves as the communication and import/export mechanism.
  
 <img width="342" height="487" alt="waggleExchange" src="https://github.com/user-attachments/assets/852a6510-1447-4c3d-9035-2a71d7edd180" />
 
-It allows you to load predefined **Presets** to quickly scaffold new layouts, **Reset** your current workspace, explore layout examples and illustrations in the **Gallery**, package your configurations, or share your deterministic strings across sessions.
+It allows you to load predefined **Presets** to quickly scaffold new layouts, **Reset** your current workspace, explore shared designs in the **Community Gallery**, package your configurations (`.hyw`), or share your deterministic strings across sessions.
+
+### Community Gallery
+Accessible via the **Gallery** link inside the Waggle Exchange drawer, the Community Gallery provides a live showcase of spatial layouts and explorations submitted by designers and researchers via the [[Teach]] panel:
+
+* **Live Search & Filtering:** Filter submissions in real-time by architectural intent (*Exploration Description*), author name, typology (*Residential*, *Commercial*, *Institutional*), circulation flow (*Sequential*, *Radial*, *Hierarchical*), scale, or stage.
+* **Vector SVG Thumbnails:** Inspect 2D vector preview thumbnails of each layout's resolved planar geometry directly within the gallery cards.
+* **Exploration Metadata:** View contributor attribution, relative submission time, level and node counts, spatial summary snippets, and design classification badges.
+* **1-Click Load:** Click the **Load** button on any gallery card to load the configuration into your active Interactive Tree and canvas (guarded by a confirmation prompt to prevent losing unsaved workspace edits).
+* **Pagination:** Browse through multiple pages of community configurations fetched dynamically from the dataset repository.
+
 
