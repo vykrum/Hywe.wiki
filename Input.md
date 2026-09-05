@@ -61,6 +61,8 @@ It allows you to load predefined **Presets** to quickly scaffold new layouts, **
 ### Community Gallery
 Accessible via the **Gallery** link inside the Waggle Exchange drawer, the Community Gallery provides a live showcase of spatial layouts and explorations submitted by designers and researchers via the [[Teach]] panel:
 
+<img width="587" height="842" alt="communityGallery-1" src="https://github.com/user-attachments/assets/cfecf95e-33c8-484a-bea4-320690ada779" />
+
 * **Live Search & Filtering:** Filter submissions in real-time by architectural intent (*Exploration Description*), author name, typology (*Residential*, *Commercial*, *Institutional*), circulation flow (*Sequential*, *Radial*, *Hierarchical*), scale, or stage.
 * **Vector SVG Thumbnails:** Inspect 2D vector preview thumbnails of each layout's resolved planar geometry directly within the gallery cards.
 * **Exploration Metadata:** View contributor attribution, relative submission time, level and node counts, spatial summary snippets, and design classification badges.
