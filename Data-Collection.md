@@ -89,7 +89,7 @@ The `definition` contains the declarative syntax of the project. It outlines lev
 - **Cell Specs**: Formatted as `(ID/HexelCount/Label)` defining functional spaces. E.g., `(1/75/Root)` represents Node `1` with a budget of `75` hexels labeled `Root`.
 
 > [!NOTE]
-> **Permutation Storing**: Although the `definition` field contains a default sequence rule in its `Q` attribute (representing the active configuration at the time of export), the dataset itself is **not restricted** to that single configuration. The accompanying `configuration` field contains the resolved layout coordinates for **all 24 possible sequence permutations**, enabling comprehensive training across all sequence rules.
+> **Preference Signal & Permutation Storing**: `definition.Q` identifies the sequence variation actively selected by the contributor at the time of export — it is the **preferred configuration** within that submission. The `configuration` field retains the resolved layout coordinates for **all 24 possible sequence permutations**, providing the complete candidate set from which that selection was made. Together, these two fields encode the preference experiment: a researcher can read `definition.Q` as the chosen alternative and `configuration` as the full evaluated space.
 
 ---
 
