@@ -1,4 +1,4 @@
-Data collection in HYWE is user-driven through the interactive **Teach** tab. The goal of this interface is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space, contributing to the HYWE architectural training dataset.
+Data collection in HYWE is user-driven through the interactive **Teach** tab. The goal of this interface is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space, contributing to the open [HYWE Spatial Configuration Dataset](Data-Collection).
 
 <img width="930" alt="HYWE_Teach" src="https://github.com/user-attachments/assets/fefc53ec-8bd1-47dc-ba73-9b4ce3b60ba1" />
 

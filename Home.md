@@ -1,76 +1,63 @@
-HYWE is a **research project and experimental computational spatial design environment** for exploring **architectural spatial configurations** through relational topology, hierarchy, sequence, and deterministic computation. 
+HYWE is an open-source **computational spatial design environment and experimental research project** where **structured programmatic intent** resolves into **spatial configurations** through **deterministic design computation**.
 
-This Wiki is the documentation and research reference for **HYWE**.
+Rather than beginning with fixed geometry or stochastic image generation, HYWE represents architectural intent as hierarchical and relational information, resolves that information onto a discrete integer lattice, generates comparable deterministic configurations, and provides analytical tools to evaluate spatial properties.
 
-HYWE consists of an interactive web application and the computational engine that powers it:
+---
+
+### Ecosystem Surfaces
+
 - **[HYWE Web App](https://hywe.in)** (`hywe.in`) — Interactive spatial design environment.
 - **[HYWE Engine](https://github.com/vykrum/Hywe)** (`repo.hywe.in`) — Computational engine and open-source implementation.
 - **[HYWE Wiki](https://wiki.hywe.in)** (`wiki.hywe.in`) — Technical documentation and research reference.
-- **[HYWE Data](https://data.hywe.in)** (`data.hywe.in`) — Structured spatial training data.
-
-Rather than beginning with fixed geometry, HYWE explores how programmatic intent may emerge through hierarchy, adjacency, sequence, and relational structure. It provides a computational foundation from which an alternative design methodology may emerge. 
-
-The architectural reasoning is old. The computational path is different. HYWE makes relational architectural logic executable, allowing relationships to be the source representation before being realized geometrically.
+- **[HYWE Spatial Dataset](https://data.hywe.in)** (`data.hywe.in`) — Structured spatial configuration dataset.
 
 ---
 
-## HYWE Research
-*Foundational concepts, positioning, and critical reflections guiding the HYWE project.*
+## 01 — Understand
+*Foundational philosophy, conceptual positioning, ontology, and system guarantees.*
 
-- [[Computational-Spatial-Design]]
-- [[Design-Principles]]
-- [[Research-Questions]]
-- [[Guarantees-and-Non-Guarantees]]
-- [[System-Status]]
-
----
-
-## Use (Tutorials & Interface)
-*User-facing tools, inputs, and outputs.*
-
-- [[Getting-Started]]
-- [[Input]]
-- [[Boundary]]
-- [[Layout]]
-- [[Analysis]]
-- [[Batch]]
-- [[Teach]]
-- [[Report]]
+- [[Computational-Spatial-Design]] — The theoretical foundation: relationships preceding geometry.
+- [[Design-Principles]] — Core principles guiding discrete spatial synthesis and UI design.
+- [[Platform-Ontology]] — The two-layer vocabulary: architectural domain concepts vs. computational engine modules.
+- [[Architectural-Spatial-Configuration]] — Case studies comparing topological intent to resolved spatial forms.
+- [[Guarantees-and-Non-Guarantees]] — Formal epistemic rubric distinguishing implemented, verified, observed, and horizon goals.
+- [[Terminology]] — Concise dictionary of system terms and abbreviations.
+- [[System-Status]] — Operational domain, maturity levels, and current technical scope.
 
 ---
 
-## Model (Syntax & Spatial Model)
-*The relational grammar and ontology used to define architectural logic.*
+## 02 — Use
+*User-facing workflows, direct manipulation tools, and analytical outputs.*
 
-- [[Grammar]]
-- [[Terminology]]
-- [[Platform-Ontology]]
-- [[Hygrid]]
-- [[Determinism]]
-- [[Architectural-Spatial-Configuration]]
-
----
-
-## Implementation (Compiler)
-*How the system processes intent into topology and geometry.*
-
-- [[Formal-Model]]
-- [[Canonical-Conformance-Specification]]
-- [[Parsing]]
-- [[Technical-Architecture-Expanded]]
+- [[Getting-Started]] — Quick-start tutorial: declare hierarchy, pick sequences, and compare configurations.
+- [[Input]] — The Interactive Node Tree, Lexel Code View, and Waggle spatial exchange.
+- [[Boundary]] — Site boundary capture, footprint confinement, and internal keep-out islands.
+- [[Layout]] — Planar spatial canvas, 2D packing, SVG export, and 3D volumetric massing.
+- [[Analysis]] — Quantitative compactness metrics, graph adjacency verification, and flow evaluation.
+- [[Batch]] — Parallel computation across the 24 canonical sequence operators.
+- [[Teach]] — Structured intent documentation, pre-flight cache validation, and dataset commit.
+- [[Report]] — Automated multi-page architectural spatial dossiers and PDF export.
 
 ---
 
-## Experiments & Observations
-*Empirical record of canonical experiments and system performance.*
+## 03 — Engine
+*Discrete mathematics, formal models, parser architecture, and authoritative specifications.*
 
-- [[Experiments]]
-- [[Benchmarks]]
+- [[Canonical-Conformance-Specification]] — **Authoritative Specification**: Base34 alphabet, mathematical invariants, determinism proofs, and relational vocabulary.
+- [[Grammar]] — Canonical `.hyw` abstract syntax tree, tokenization rules, and container semantics.
+- [[Hygrid]] — Custom integer hybrid orthogonal-hexagonal lattice, parity rules, and anisotropic neighbour tables.
+- [[Formal-Model]] — Mathematical formulation of spatial transformation functions and cluster expansion.
+- [[Determinism]] — Bit-exact reproducibility invariants and zero-divergence validation across engine versions.
+- [[Parsing]] — Lexel token parsing, structural validation, and tree deserialization.
+- [[Technical-Architecture-Expanded]] — High-performance WebAssembly compilation, WebGPU rendering pipeline, and memory layout.
 
 ---
 
-## Future Research
-*Future directions, speculative investigations, and machine learning integration.*
+## 04 — Research & Data
+*Empirical benchmarks, research hypotheses, and spatial datasets.*
 
-- [[Data-Collection]]
-- [[Distributed-Analysis]]
+- [[Research-Questions]] — Core computational questions, including the emergent circulation hypothesis.
+- [[Benchmarks]] — Empirical WebAssembly performance, scaling experiments up to 1,000 nodes, and determinism benchmarks.
+- [[Experiments]] — Canonical topological comparisons and structural variance studies.
+- [[Data-Collection]] — The HYWE Spatial Configuration Dataset, Base34 coordinate compression, and the Hynteract ingestion gate.
+- [[Distributed-Analysis]] — Future multi-agent architectural analysis and evaluation networks.

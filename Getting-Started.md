@@ -19,7 +19,7 @@ The lower half of the screen contains dedicated tabs for constraining, visualizi
 * **[[Layout]]**: Read the live, computed spatial canvas (Xyxel floorplans and Zaxel massing). Watch how spaces automatically reflow and reorganize to maintain adjacency constraints.
 * **[[Analysis]]**: Evaluate the organizational efficiency and performance of your generated topologies.
 * **[[Batch]]**: Simultaneously compute and evaluate all 24 deterministic topological sequences to find the most successful spatial permutations. (See **[[Hygrid]]**).
-* **[[Teach]]**: Generate spatial intent narratives, apply descriptive tags, and commit your layouts to the architectural training dataset.
+* **[[Teach]]**: Document spatial intent narratives, apply descriptive tags, and commit deterministic layouts to the HYWE Spatial Configuration Dataset.
 * **[[Report]]**: View the exact geometric area calculations and adjacency matrices extracted from the grid.
 
 ---

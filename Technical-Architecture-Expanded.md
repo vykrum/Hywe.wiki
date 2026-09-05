@@ -82,7 +82,7 @@ Investigates spatial metrics and organizational evaluation.
 
 ## Teach / Hynteract
 
-Supports dataset generation and deterministic training data collection.
+Supports deterministic spatial configuration dataset collection, moderation, and provenance tracking.
 
 ---
 

@@ -1,12 +1,14 @@
-### HYWE Research
+### 01 — Understand
 - [[Home]]
 - [[Computational-Spatial-Design]]
 - [[Design-Principles]]
-- [[Research-Questions]]
+- [[Platform-Ontology]]
+- [[Architectural-Spatial-Configuration]]
 - [[Guarantees-and-Non-Guarantees]]
+- [[Terminology]]
 - [[System-Status]]
 
-### Use
+### 02 — Use
 - [[Getting-Started]]
 - [[Input]]
 - [[Boundary]]
@@ -16,24 +18,18 @@
 - [[Teach]]
 - [[Report]]
 
-### Model
-- [[Grammar]]
-- [[Terminology]]
-- [[Platform-Ontology]]
-- [[Hygrid]]
-- [[Determinism]]
-- [[Architectural-Spatial-Configuration]]
-
-### Implementation
-- [[Formal-Model]]
+### 03 — Engine
 - [[Canonical-Conformance-Specification]]
+- [[Grammar]]
+- [[Hygrid]]
+- [[Formal-Model]]
+- [[Determinism]]
 - [[Parsing]]
 - [[Technical-Architecture-Expanded]]
 
-### Experiments & Observations
-- [[Experiments]]
+### 04 — Research & Data
+- [[Research-Questions]]
 - [[Benchmarks]]
-
-### Future Research
+- [[Experiments]]
 - [[Data-Collection]]
 - [[Distributed-Analysis]]
