@@ -98,3 +98,53 @@ To ensure research and architectural precision, HYWE formally distinguishes five
 4. **Access**: A navigational relation through which direct physical movement between spaces is possible.
 5. **Circulation (Emergence Hypothesis)**: Navigational movement through the spatial ensemble. In HYWE, circulation is not pre-modelled as a separate static corridor layer; rather, the platform investigates whether navigational paths emerge as a natural property of spatial relationships, directional sequence rules, and lattice packing.
 
+---
+
+## 9. Canonical Sequence Operators ($\mathcal{Q}_{24}$)
+
+Spatial cluster growth on the Hygrid lattice is driven by 24 deterministic sequence operators $\mathcal{Q}_{24} = \mathcal{Q}_{\text{Vertical}} \cup \mathcal{Q}_{\text{Horizontal}}$. Each operator specifies:
+1. **Lattice Orientation Family**: Vertical (`V`) or Horizontal (`H`).
+2. **Growth Paradigm**: Radial expansion (`R`).
+3. **Rotational Direction**: Clockwise (`CW`) or Counter-Clockwise (`CC`).
+4. **Starting Compass Vector**: The first of 6 adjacent positions evaluated during cluster growth.
+
+### Operator Nomenclature & Relative Step Tables
+
+#### Vertical Family ($\mathcal{Q}_{\text{Vertical}}$ — 12 Operators)
+Primary axis alignment produces columns that are more orthogonal. Offsets evaluate across $(\pm2, 0)$ and $(\pm1, \pm2)$:
+
+| Operator | Rotation | Start | Relative Neighbor Step Order (Offsets relative to host $(x,y)$) |
+| :--- | :---: | :---: | :--- |
+| `VRCWEE` | CW | East (`EE`) | `(0,0)`, `(2,0)`, `(1,-2)`, `(-1,-2)`, `(-2,0)`, `(-1,2)`, `(1,2)` |
+| `VRCCEE` | CCW | East (`EE`) | `(0,0)`, `(2,0)`, `(1,2)`, `(-1,2)`, `(-2,0)`, `(-1,-2)`, `(1,-2)` |
+| `VRCWSE` | CW | South-East (`SE`) | `(0,0)`, `(1,-2)`, `(-1,-2)`, `(-2,0)`, `(-1,2)`, `(1,2)`, `(2,0)` |
+| `VRCCSE` | CCW | South-East (`SE`) | `(0,0)`, `(1,-2)`, `(2,0)`, `(1,2)`, `(-1,2)`, `(-2,0)`, `(-1,-2)` |
+| `VRCWSW` | CW | South-West (`SW`) | `(0,0)`, `(-1,-2)`, `(-2,0)`, `(-1,2)`, `(1,2)`, `(2,0)`, `(1,-2)` |
+| `VRCCSW` | CCW | South-West (`SW`) | `(0,0)`, `(-1,-2)`, `(1,-2)`, `(2,0)`, `(1,2)`, `(-1,2)`, `(-2,0)` |
+| `VRCWWW` | CW | West (`WW`) | `(0,0)`, `(-2,0)`, `(-1,2)`, `(1,2)`, `(2,0)`, `(1,-2)`, `(-1,-2)` |
+| `VRCCWW` | CCW | West (`WW`) | `(0,0)`, `(-2,0)`, `(-1,-2)`, `(1,-2)`, `(2,0)`, `(1,2)`, `(-1,2)` |
+| `VRCWNW` | CW | North-West (`NW`) | `(0,0)`, `(-1,2)`, `(1,2)`, `(2,0)`, `(1,-2)`, `(-1,-2)`, `(-2,0)` |
+| `VRCCNW` | CCW | North-West (`NW`) | `(0,0)`, `(-1,2)`, `(-2,0)`, `(-1,-2)`, `(1,-2)`, `(2,0)`, `(1,2)` |
+| `VRCWNE` | CW | North-East (`NE`) | `(0,0)`, `(1,2)`, `(2,0)`, `(1,-2)`, `(-1,-2)`, `(-2,0)`, `(-1,2)` |
+| `VRCCNE` | CCW | North-East (`NE`) | `(0,0)`, `(1,2)`, `(-1,2)`, `(-2,0)`, `(-1,-2)`, `(1,-2)`, `(2,0)` |
+
+#### Horizontal Family ($\mathcal{Q}_{\text{Horizontal}}$ — 12 Operators)
+Primary axis alignment produces rows that are more orthogonal. Offsets evaluate across $(0, \pm2)$ and $(\pm2, \pm1)$:
+
+| Operator | Rotation | Start | Relative Neighbor Step Order (Offsets relative to host $(x,y)$) |
+| :--- | :---: | :---: | :--- |
+| `HRCWNN` | CW | North (`NN`) | `(0,0)`, `(0,2)`, `(2,1)`, `(2,-1)`, `(0,-2)`, `(-2,-1)`, `(-2,1)` |
+| `HRCCNN` | CCW | North (`NN`) | `(0,0)`, `(0,2)`, `(-2,1)`, `(-2,-1)`, `(0,-2)`, `(2,-1)`, `(2,1)` |
+| `HRCWNE` | CW | North-East (`NE`) | `(0,0)`, `(2,1)`, `(2,-1)`, `(0,-2)`, `(-2,-1)`, `(-2,1)`, `(0,2)` |
+| `HRCCNE` | CCW | North-East (`NE`) | `(0,0)`, `(2,1)`, `(0,2)`, `(-2,1)`, `(-2,-1)`, `(0,-2)`, `(2,-1)` |
+| `HRCWSE` | CW | South-East (`SE`) | `(0,0)`, `(2,-1)`, `(0,-2)`, `(-2,-1)`, `(-2,1)`, `(0,2)`, `(2,1)` |
+| `HRCCSE` | CCW | South-East (`SE`) | `(0,0)`, `(2,-1)`, `(2,1)`, `(0,2)`, `(-2,1)`, `(-2,-1)`, `(0,-2)` |
+| `HRCWSS` | CW | South (`SS`) | `(0,0)`, `(0,-2)`, `(-2,-1)`, `(-2,1)`, `(0,2)`, `(2,1)`, `(2,-1)` |
+| `HRCCSS` | CCW | South (`SS`) | `(0,0)`, `(0,-2)`, `(2,-1)`, `(2,1)`, `(0,2)`, `(-2,1)`, `(-2,-1)` |
+| `HRCWSW` | CW | South-West (`SW`) | `(0,0)`, `(-2,-1)`, `(-2,1)`, `(0,2)`, `(2,1)`, `(2,-1)`, `(0,-2)` |
+| `HRCCSW` | CCW | South-West (`SW`) | `(0,0)`, `(-2,-1)`, `(0,-2)`, `(2,-1)`, `(2,1)`, `(0,2)`, `(-2,1)` |
+| `HRCWNW` | CW | North-West (`NW`) | `(0,0)`, `(-2,1)`, `(0,2)`, `(2,1)`, `(2,-1)`, `(0,-2)`, `(-2,-1)` |
+| `HRCCNW` | CCW | North-West (`NW`) | `(0,0)`, `(-2,1)`, `(-2,-1)`, `(0,-2)`, `(2,-1)`, `(2,1)`, `(0,2)` |
+
+**Invariant (Permutation Space Completeness)**: For any spatial container (Level or Nest), the canonical exploration space $\mathcal{Q}_{24}$ has cardinality $|\mathcal{Q}_{24}| = 24$. Across $L$ independent spatial containers, the theoretical configuration space contains $24^L$ sequence combinations.
+
