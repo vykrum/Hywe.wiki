@@ -1,9 +1,9 @@
 > [!NOTE]
 > **Status:** ACTIVE
 
-**[Access the HYWE Architectural Training Dataset on Hugging Face 🔗](https://huggingface.co/datasets/vykrum/hywe-training-data)**
+**[Access the HYWE Spatial Configuration Dataset on Hugging Face 🔗](https://huggingface.co/datasets/vykrum/hywe-training-data)**
 
-HYWE operates a continuous, deterministic data collection workflow supporting the generation of structural architectural training datasets. This data is sourced from the **Teach Panel**, HYWE's dedicated spatial data collection interface.
+HYWE operates a continuous, deterministic data collection workflow supporting the generation of structural architectural spatial configuration datasets. This data is sourced from the **Teach Panel**, HYWE's dedicated spatial data collection interface.
 
 ---
 
