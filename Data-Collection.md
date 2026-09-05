@@ -192,8 +192,63 @@ L0(1;1.1;1.2 | F,5,H,5;K,B,L,D;8,7,6,7 | F,5,H,5;K,B,N,D;D,D,E,F | ... )
 
 ---
 
+## 5. Ingestion Pipeline, Quality Gates & Moderation
+
+To ensure the integrity, safety, and scientific utility of the dataset, HYWE and Hynteract enforce a hardened two-tier ingestion and moderation architecture.
+
+```mermaid
+flowchart LR
+    A["Teach UI\n(Browser UX Mirror)"] -->|"POST (Enriched Payload)"| B["Hynteract\n(Authoritative Gate)"]
+    B -->|"Safety, Format, Bot Checks"| C{"Valid?"}
+    C -->|"No (4xx + Error Code)"| A
+    C -->|"Yes (Pull Request)"| D["Hugging Face PR\n(vykrum/hywe-training-data)"]
+    D -->|"Admin Merge"| E["Official Train Split\n& Community Gallery"]
+```
+
+### 1. Two-Tier Validation Architecture
+* **Client UX Mirror**: Lightweight, instant client-side checks in the Teach panel (URL detection pattern, 3-word minimum, pre-flight cache readiness). The browser warns the user immediately and disables the commit button if links are present.
+* **Server Authoritative Gate**: The Hynteract serverless endpoint remains the sole authority. It executes deep text normalization, leetspeak decoding, offensive language blocklists, SVG DOM sanitization, grammar validation, and bot defense.
+
+### 2. Dataset Hygiene for "Other" Tags
+* When a designer selects **"Other..."** on an architectural classification (`Flow`, `Scale`, `Ambience`, `Stage`), they are prompted to type a custom tag.
+* If a custom term is provided (e.g., *"Airport"*, *"Braided"*, *"Courtyard"*), it is sanitized against URLs/profanity, title-cased, and preserved in the dataset.
+* If left blank or uncustomized, it safely normalizes to `"N/A"` rather than polluting the dataset with raw `"Other"` placeholder noise.
+* For the mandatory `Typology` field, an explicit classification or custom term is strictly required before submission is enabled.
+
+### 3. Safety, Anti-Spam & Bot Defenses
+* **Zero-Dependency Honeypot Trap**: Invisible form trap (`website`) catches and rejects automated scrapers (`BOT_DETECTED`).
+* **Sliding-Window IP Rate Limiting**: Capped at 3 submissions per 5-minute sliding window per IP, with a mandatory 10-second burst pause between consecutive requests.
+* **SHA-256 Deduplication**: Identical spatial syntax submitted within a 10-minute window is rejected (`DUPLICATE_SUBMISSION`).
+* **SVG Vector Sanitization**: Thumbnails are strictly capped at 64 KB, enclosed in `<svg>...</svg>`, and stripped of `<script>`, `<foreignObject>`, `<iframe>`, `<a>`, `<link>`, and inline event handlers (`onload`, `onclick`).
+
+### 4. Structured Machine-Readable Error Codes
+Failed submissions return structured JSON envelopes displaying exact inline error notifications in the Teach interface:
+
+| Error Code | HTTP Status | Meaning |
+| :--- | :--- | :--- |
+| `URL_DETECTED` | `400` | Prohibited protocol, domain, or invite link detected |
+| `PROFANITY_DETECTED` | `400` | Obscene, abusive, or slur terminology detected |
+| `FIELD_REQUIRED` | `400` | Mandatory field missing or unconfigured (e.g., blank Typology) |
+| `TEXT_TOO_SHORT` | `400` | Minimum character or word threshold not satisfied |
+| `TEXT_TOO_LONG` | `400` | Maximum character limit exceeded |
+| `INVALID_SYNTAX` | `400` | Definition string does not begin with `L0(` or violates grammar |
+| `INVALID_SVG_FORMAT` | `400` | SVG thumbnail not properly enclosed or formatted |
+| `SVG_SIZE_EXCEEDED` | `400` | SVG thumbnail exceeds 64 KB limit |
+| `PROHIBITED_HTML_TAGS` | `400` | SVG contains forbidden tags (`<script>`, `<iframe>`, etc.) |
+| `BOT_DETECTED` | `400` | Hidden honeypot field populated by an automated agent |
+| `BURST_RATE_LIMIT` | `429` | Requests arriving faster than the 10-second minimum burst pause |
+| `RATE_LIMIT_EXCEEDED` | `429` | IP exceeded 3 submissions per 5-minute sliding window |
+| `DUPLICATE_SUBMISSION` | `409` | Identical spatial definition submitted within 10-minute window |
+| `UNAUTHORIZED` | `401` | Invalid or missing API key when required |
+
+### 5. Pre-Gallery Review (Pull Request Mode)
+Submissions from community contributors do not commit directly to the `main` branch. Instead, they automatically open a **Hugging Face Pull Request (Discussion)** under `vykrum/hywe-training-data`. Once merged by an administrator, the record enters the training split and surfaces in the live Community Gallery.
+
+---
+
 ## Current Goal
 
 The data collection pipeline is currently active, but it is focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+
 
 
