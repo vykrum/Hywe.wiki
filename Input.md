@@ -7,7 +7,7 @@ HYWE offers two ways to outline your intent. The control to switch between the t
 * **Node View (Default):** The visual Interactive Tree.
 <img width="837" alt="Node" src="https://github.com/user-attachments/assets/93640a3f-065c-4ecc-bf2f-1e6d300cacd9" />
 
-* **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree.
+* **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree and boundary editor (including site perimeters `O=` and island voids `I=`).
 <img width="837" alt="Code" src="https://github.com/user-attachments/assets/6687df0a-128c-4904-aa70-57a397934e27" />
 
 ### Undo/Redo
@@ -65,8 +65,8 @@ Accessible via the **Gallery** link inside the Waggle Exchange drawer, the Commu
 
 * **Live Search & Filtering:** Filter submissions in real-time by architectural intent (*Exploration Description*), author name, typology (*Residential*, *Commercial*, *Institutional*), circulation flow (*Sequential*, *Radial*, *Hierarchical*), scale, or stage.
 * **Vector SVG Thumbnails:** Inspect 2D vector preview thumbnails of each layout's resolved planar geometry directly within the gallery cards.
-* **Exploration Metadata:** View contributor attribution, relative submission time, level and node counts, spatial summary snippets, and design classification badges.
-* **1-Click Load:** Click the **Load** button on any gallery card to load the configuration into your active Interactive Tree and canvas (guarded by a confirmation prompt to prevent losing unsaved workspace edits).
-* **Pagination:** Browse through multiple pages of community configurations fetched dynamically from the dataset repository.
+* **Exploration Metadata & Featured Cards:** View contributor attribution, relative submission time, level and node counts, spatial summary snippets, design classification badges, and curated **FEATURED** indicators.
+* **1-Click Load:** Click the **LOAD ↵** button on any gallery card to load the configuration into your active Interactive Tree and canvas (guarded by a confirmation prompt to prevent losing unsaved workspace edits).
+* **12-Item Pagination:** Browse through submissions with dynamic 12-item page sets, direct page number jumps, ellipsis compression (`1 ... 4 5 6 ... 20`), and first/last navigation controls.
 
 

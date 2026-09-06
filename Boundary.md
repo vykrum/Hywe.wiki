@@ -103,4 +103,26 @@ Only the resulting boundary geometry becomes part of the HYWE generation process
 
 > **Important:** Maps are optional. Whether a boundary is drawn using a real-world map or on a blank canvas, HYWE computes spatial organization from the defined topology and geometric constraints—not from the map imagery itself.
 
+---
 
+## Boundary Syntax & Code Ingestion
+
+Boundary and island constraints are encoded directly into the container header of the HYWE string:
+
+```
+L0(Q=HRCCNW/L=0/W=30/H=30/X=0/E=0/B=0/O=0,0,30,0,30,30,0,30/I=10,10,20,10,20,20,10,20/T=3)...
+```
+
+### Syntax Format
+- **Outer Boundary (`O=`):** Comma-separated $(x,y)$ vertex coordinates of the perimeter polygon in clockwise or counter-clockwise order:
+  `O=0,0,30,0,30,30,0,30`
+- **Islands / Voids (`I=`):** Comma-separated $(x,y)$ vertex coordinates of keep-out zones. Multiple independent island voids are separated with hyphens (`-`):
+  `I=10,10,20,10,20,20,10,20` (single courtyard)
+  `I=5,5,10,5,10,10,5,10-20,20,25,20,25,25,20,25` (multiple atriums)
+- **Constraint Mode (`X=`):** Setting `X=0` (or providing non-empty `O=` or `I=`) activates boundary enforcement mode, restricting layout growth within the perimeter and outside the void islands.
+
+### Pasting & Synchronizing
+When pasting complete HYWE syntax containing `O=` and `I=` into the **Code View** (Syntax editor):
+1. **Immediate Hydration:** The boundary editor automatically parses the outer perimeter vertices and island polygons.
+2. **Boundary Tab Activation:** Switching to the **Boundary** panel displays the loaded polygon and island voids with their exact metric dimensions and interactive vertex drag-handles.
+3. **Layout Conformance:** Triggering **Hyweave** produces a layout that strictly conforms to the perimeter envelope while completely wrapping around the island voids.

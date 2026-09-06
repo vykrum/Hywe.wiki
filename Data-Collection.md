@@ -65,6 +65,7 @@ Each record in the dataset is stored in JSON Lines (`.jsonl`) format within the 
 | `ambience` | `string` | Spatial ambience (Organic, Structured, Intimate). |
 | `levelsCount` | `int` | Total count of vertical levels in the design. |
 | `spacesCount` | `int` | Total count of functional spaces / nodes in the design graph. |
+| `isFeatured` | `boolean` | Optional curation flag (defaults to `false`) indicating whether the submission is highlighted as a featured exemplar in the Community Gallery. |
 | `createdAt` | `string` | ISO 8601 UTC timestamp of when the record was committed. |
 
 ---
@@ -79,13 +80,14 @@ The `definition` contains the declarative syntax of the project. It outlines lev
 - **Levels (`L#`)**: Denotes logical levels (elevations). E.g., `L0(...)` for the ground level, `L1(...)` for the second.
 - **Nests (`N#`)**: Denotes nested spaces inside host nodes. E.g., `N1(...)`.
 - **Attributes**: Key-value pairs inside parenthesis:
-  - `Q`: Initial sequence query key (e.g., `VRCCNE`).
+  - `Q`: Sequence query key / active orientation (e.g., `HRCCNW`).
   - `L`: Elevation index (integer), used for physical height reference.
   - `W` / `H`: Dimensions of the viewport bounds (e.g., `W=30/H=30`).
-  - `X`: Block thickness (typically thickness modifier).
-  - `E` / `B`: Entry cell ID and boundary references.
-  - `O`: Outer boundary polygon coordinates (comma-separated).
-  - `I`: Interior island void coordinates.
+  - `X`: Boundary constraint mode (`0` = active boundary/islands, `1` = unbounded absolute, `2` = contextual map base).
+  - `E` / `B`: Entry cell coordinates and base level anchor references.
+  - `O`: Outer boundary polygon coordinates (comma-separated $(x,y)$ vertex pairs).
+  - `I`: Interior island void coordinates (comma-separated $(x,y)$ vertex pairs; multiple voids delimited by `-`).
+  - `T`: Extrusion thickness (default `3.0`).
 - **Cell Specs**: Formatted as `(ID/HexelCount/Label)` defining functional spaces. E.g., `(1/75/Root)` represents Node `1` with a budget of `75` hexels labeled `Root`.
 
 > [!NOTE]

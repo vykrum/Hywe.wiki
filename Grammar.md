@@ -58,29 +58,49 @@ Used when specific 3D volume or nested containment rules must be established.
 - **Base (Optional):** Defines the parent ID for nesting logic (used by Nexel).
 
 ### 3. Context / Header Syntax
-Used to declare the sequence operator and floor level parameters that apply to the subsequent nodes.
+Used to declare the sequence operator, boundary constraints, voids, viewport dimensions, and floor level parameters that govern subsequent nodes within that tier or nest container.
 ```
-(Q=SequenceOperator / L=Level)
+(Q=Sequence / L=Level / W=Width / H=Height / X=Mode / E=Entry / B=Base / O=OuterBoundary / I=Islands / T=Thickness)
 ```
-*Example:* `(Q=VRCWEE / L=0)`
-- **Q:** The topological Sequence Operator from the 24-operator set ($S$).
-- **L:** The Z-axis Level index (used by Zaxel).
+*Minimal Header Example:* `(Q=VRCWEE / L=0)`
+*Full Header Example with Site Boundary & Central Courtyard Void:*
+```
+L0(Q=HRCCNW/L=0/W=30/H=30/X=0/E=0/B=0/O=0,0,30,0,30,30,0,30/I=10,10,20,10,20,20,10,20/T=3)
+```
+
+**Header Parameter Reference:**
+- **`Q` (Sequence Operator):** The topological Sequence Operator from the 24-operator set ($S$).
+- **`L` (Level Index):** Integer Z-axis vertical elevation tier (e.g. `0`, `1`).
+- **`W` / `H` (Dimensions):** Logical bounding viewport dimensions in meters / grid units (e.g. `W=30/H=30`).
+- **`X` (Boundary Constraint Mode):** Defines how boundaries are enforced:
+  - `0`: Active custom boundary and islands mode.
+  - `1`: Unbounded absolute placement (standard open-field mode).
+  - `2`: Contextual map underlay mode.
+- **`E` (Entry Point):** Coordinates (`x,y`) or anchor index defining the main entrance threshold.
+- **`B` (Base Reference):** Vertical anchor ID or parent reference.
+- **`O` (Outer Boundary):** Comma-separated coordinate pairs defining the closed site polygon: `x1,y1,x2,y2,x3,y3,...`.
+- **`I` (Interior Islands / Voids):** Comma-separated coordinate pairs defining keep-out zones / voids (courtyards, lightwells). Multiple distinct island polygons are delimited by hyphens (`-`), e.g., `x1,y1,x2,y2,...-x3,y3,x4,y4,...`.
+- **`T` (Extrusion Thickness):** Z-axis vertical volume height (default `3.0`).
 
 ---
 
 ## Example Program
 
-A complete, parsable string combining these syntaxes looks like this:
-
+### Example 1: Basic Nested Program
 `(Q=VRCWEE/L=0) (1/100/Main) (1.1/30/SubRoom/3.0/B=1)`
 
-Which reads: *On level 0, using the Vertical-Clockwise-East operator, create a 100-area Main room, and nest a 30-area SubRoom inside it with a 3-unit extrusion.*
+Reads: *On level 0, using the Vertical-Clockwise-East operator, create a 100-area Main room, and nest a 30-area SubRoom inside it with a 3-unit extrusion.*
+
+### Example 2: Bounded Courtyard Villa Program
+`L0(Q=HRCCNW/L=0/W=30/H=30/X=0/E=0/B=0/O=0,0,30,0,30,30,0,30/I=10,10,20,10,20,20,10,20/T=3)(1/15/EntryFoyer)(1.1/20/WestVerandah)(1.2/18/EastVerandah)(1.1.1/22/LivingHall)(1.1.2/16/DiningLoggia)(1.1.1.1/20/MasterSuite)(1.1.1.2/14/Kitchen)(1.2.1/18/GuestSuite)(1.2.2/12/TeaPavilion)`
+
+Reads: *On level 0, within a 30×30m perimeter boundary having a central 10×10m courtyard void (`I=...`), weave a 9-room villa around the courtyard island using the Horizontal-Clockwise-Northwest operator.*
 
 ---
 
 ## Syntax Philosophy
 
-programmatic intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (Sequence Operators and Boundaries).
+Programmatic intent is encoded in syntax; geometry is derived from that intent together with explicit computational constraints (Sequence Operators and Boundaries).
 
 ---
 
@@ -97,6 +117,9 @@ The HYWE grammar is not merely a syntax for coordinate generation; every syntact
 | **`(1.1.1.2.1/8/Bath-1)`** | Enclosed Node Tuple | A dedicated sub-service space (e.g., en-suite bath attached to Bed-1). | Restricts initial growth seeds to the perimeter of parent node `1.1.1.2`. |
 | **`L0`**, **`L1`**, **`N1`** | Container Marker | Vertical level stacking (`L`) or internal nested precinct (`N`). | Defines independent coordinate planes resolved vertically via Zaxel or locally via Nexel. |
 | **`VRCWEE`** | Sequence Operator (6-char) | Directional layout sweep (Vertical/Horizontal, Clockwise/Counter, Cardinal entry/exit). | Dictates deterministic tie-breaking during lattice expansion. |
+| **`O=0,0,30,0...`** | Outer Boundary Polygon | Rigid site perimeter or envelope constraint. | Clamps room growth inside the polygon envelope. |
+| **`I=10,10,20,10...`** | Island Void Polygon(s) | Internal keep-out zones (courtyards, lightwells, atriums). | Voids cells within the island polygon, forcing rooms to wrap around them. |
+| **`X=0`** | Boundary Enforcement Flag | Rigid boundary mode toggle (`0` = Bounded, `1` = Unbounded). | Activates boundary/island solver logic and polygon editor view. |
 
 
 

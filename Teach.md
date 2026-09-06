@@ -1,6 +1,10 @@
-Data collection in HYWE is user-driven through the interactive **Teach** tab. The goal of this interface is to pair the designer's exact logical setup with a high-quality natural language description of the resulting space, contributing to the open [HYWE Spatial Configuration Dataset](Data-Collection).
+The **Teach HYWE** tab empowers designers to contribute architectural spatial explorations directly to the open [HYWE Spatial Configuration Dataset](Data-Collection). By describing their design intent and rationale, contributors help HYWE learn complex hierarchical spatial arrangements.
+
+> *"Contribute an architectural exploration to the dataset by describing your design intent. The fields below capture spatial characteristics and rationale from your active workspace, helping HYWE learn complex hierarchical arrangements."*
 
 <img width="930" alt="HYWE_Teach" src="https://github.com/user-attachments/assets/fefc53ec-8bd1-47dc-ba73-9b4ce3b60ba1" />
+
+The active configuration indicator (`⚙ 0/24 spatial configurations explored (24 variations × 1 level)` or `⚡ All 24 spatial configurations explored & ready`) provides live transparency into the permutation engine, confirming that all alternate deterministic variations across vertical tiers are generated and ready for ingestion.
 
 ## 1. Abstract & Spatial Tags
 When designing a layout, the user categorizes their programmatic intent using descriptive tags directly in the interface:
