@@ -148,3 +148,48 @@ Primary axis alignment produces rows that are more orthogonal. Offsets evaluate 
 
 **Invariant (Permutation Space Completeness)**: For any spatial container (Level or Nest), the canonical exploration space $\mathcal{Q}_{24}$ has cardinality $|\mathcal{Q}_{24}| = 24$. Across $L$ independent spatial containers, the theoretical configuration space contains $24^L$ sequence combinations.
 
+---
+
+### 9.1 Mathematical Derivation, Lattice Symmetries, and Search Space Completeness
+
+The cardinality of the canonical sequence operator space is strictly bounded at twenty-four ($|\mathcal{Q}_{24}| = 24$). Rather than representing an arbitrary heuristic cutoff or hardcoded search constraint, this fixed cardinality is a structural mathematical consequence of the symmetry group of the underlying hybrid orthogonal-hexagonal lattice.
+
+#### 1. Algebraic Derivation from Lattice Symmetries
+The cardinality $|\mathcal{Q}_{24}| = 24$ is derived directly from the fundamental symmetry group of oriented, self-avoiding radial traversals on the hybrid orthogonal-hexagonal lattice. The derivation is the product of three discrete combinatorial factors:
+
+$$|\mathcal{Q}_{24}| = |\text{Orientations}| \times |\text{Chiralities}| \times |\text{Neighbor Vectors}| = 2 \times 2 \times 6 = 24$$
+
+1. **Lattice Axial Alignments ($|\text{Orientations}| = 2$)**: 
+   The Hygrid projects 6-way hexagonal adjacency onto a Cartesian integer coordinate system through two anisotropic parity-checking alignments:
+   - **Vertical (`V`)**: Aligns primary columns orthogonally with neighbor steps evaluating across $(\pm2, 0)$ and $(\pm1, \pm2)$.
+   - **Horizontal (`H`)**: Aligns primary rows orthogonally with neighbor steps evaluating across $(0, \pm2)$ and $(\pm2, \pm1)$.
+2. **Rotational Chiralities ($|\text{Chiralities}| = 2$)**:
+   Cluster expansion around a root Base Hexel proceeds via an ordered angular sweep:
+   - **Clockwise (`CW`)**: Evaluates adjacent coordinates in descending angular order.
+   - **Counter-Clockwise (`CC`)**: Evaluates adjacent coordinates in ascending angular order.
+3. **Compass Starting Vectors ($|\text{Neighbor Vectors}| = 6$)**:
+   Because every hexel on the lattice has exactly 6 topological neighbors (a degree-6 vertex in the planar adjacency graph), an ordered radial walk can initiate from any of the 6 cardinal directions:
+   - For `V`: East (`EE`), South-East (`SE`), South-West (`SW`), West (`WW`), North-West (`NW`), North-East (`NE`).
+   - For `H`: North (`NN`), North-East (`NE`), South-East (`SE`), South (`SS`), South-West (`SW`), North-West (`NW`).
+
+#### 2. Exhaustion of the Canonical Traversal Basis
+The set $\mathcal{Q}_{24}$ is therefore not an arbitrary heuristic pruning of a larger search space, but an **exhaustive basis** of the primary symmetry-breaking deterministic paths available to a single-pass radial clustering operator on this lattice. Any attempt to define a 25th canonical sequence operator would either violate integer parity closure on the Hygrid or represent a redundant duplicate of one of the 24 basic symmetry modes.
+
+#### 3. Multi-Container Scalability ($24^L$)
+The fixed cardinality of 24 applies strictly to a **single isolated spatial container** (one planar floor level or one nesting boundary). For architectural programs comprising multiple vertical levels ($L_{vertical}$) and recursive spatial nests ($L_{nest}$), the total theoretical configuration space $\mathcal{S}_{total}$ scales exponentially as:
+
+$$|\mathcal{S}_{total}| = 24^{L} \quad \text{where } L = L_{vertical} + L_{nest}$$
+
+For example:
+- A single-story flat layout ($L = 1$): $|\mathcal{S}| = 24^1 = 24$ permutations.
+- A two-story villa with 1 nested courtyard container ($L = 3$): $|\mathcal{S}| = 24^3 = 13,824$ deterministic permutations.
+- A four-story institutional building ($L = 4$): $|\mathcal{S}| = 24^4 = 331,776$ deterministic permutations.
+
+The compiler exposes 24 canonical operators as the foundational basis per container, allowing compound architectural assemblies to explore an exponentially rich, yet fully deterministic, combinatorial space.
+
+#### 4. Topological Degeneracy in Simple Programs
+While $|\mathcal{Q}_{24}| = 24$ operators are always evaluated, the number of *distinct topological graphs* produced is bounded by the relational complexity of the input tree $P$:
+- For trivial programs (e.g., $N \le 2$ nodes), all 24 operators collapse to isomorphic adjacency graphs ($A_i \equiv_{adj} A_j$), because the program lacks sufficient branching to break lattice symmetry.
+- As programmatic depth and node cardinality increase ($N \ge 5$, as in the multi-room residential case study), the 24 operators diverge into distinct morphological topologies, demonstrating that 24 represents the upper bound of fundamental operator modes rather than an artificial inflation of identical layouts.
+
+

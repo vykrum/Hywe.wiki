@@ -76,3 +76,29 @@ HYWE currently makes no claims regarding the following properties:
 6. **Universal feasibility:** The generated layout may be topologically correct while remaining practically unbuildable due to site context or material constraints.
 7. **Semantic architectural correctness:** A "Bathroom" node and a "Living Room" node are treated identically by the topology solver (differentiated only by area and hierarchy), regardless of their real-world semantic requirements (e.g., plumbing walls, natural light).
 
+---
+
+## Pre-Geometric Ideation vs. Metric Habitability
+
+A foundational design principle of HYWE is the deliberate distinction between early **pre-geometric topological exploration** and final **metric habitability**. Resolving spatial adjacencies and packing schemas during schematic design does not equate to enforcing construction-level habitability.
+
+### 1. The Distinction Between Topological Partitioning and Metric Habitability
+In architectural theory, it is essential to distinguish between **topological organization** and **metric habitability**:
+
+- **Topological Spatial Partitioning**: The discrete mathematical relationships of enclosure, hierarchy, shared boundaries, and connectivity ($A \sim B, A \subset B$). Resolving whether a Study is adjacent to a Foyer, or whether a Bedroom nests inside a private wing, is a relational question that can be solved purely on an integer lattice.
+- **Metric Habitability**: The ensemble of physical, material, and regulatory constraints necessary for human occupation—such as minimum corridor clear-widths (e.g., $\ge 1.2\text{ m}$), egress travel distances, plumbing wet-wall vertical alignments, door swing clearances, daylight illumination factors, and structural load-bearing span limits.
+
+HYWE intentionally and strictly isolates the former from the latter.
+
+### 2. The Failure Mode of Continuous Solvers: Premature Metric Commitment
+Traditional geometric solvers (such as genetic algorithms or continuous relaxation engines) fail to support early ideation effectively because they conflate topological organization with metric habitability from the outset. By attempting to solve for exact wall thicknesses, continuous dimensions, and code compliance simultaneously during schematic brainstorming, continuous solvers over-constrain the design space. This frequently leads to:
+- Optimization stagnation in awkward local minima.
+- Unusable "compromise" layouts where rooms have distorted, non-orthogonal shapes.
+- High computational friction that prevents rapid lateral exploration under design uncertainty.
+
+### 3. "Pre-Geometric" Ideation as a Seed for Downstream Curation
+When HYWE describes its schematic output as "provisional and non-habitable," it explicitly emphasizes that the engine produces **pre-geometric topological scaffolds** rather than finished, permit-ready construction documents. 
+
+The generated configurations establish valid programmatic adjacencies, relative area massing, and volumetric envelopes on a clean integer lattice. These outputs are valuable for "downstream architectural curation" precisely because they provide an unconstrained, diverse set of topological options that the human architect can inspect, select, and import into production CAD environments for metric and habitability detailing.
+
+
