@@ -13,7 +13,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 
 ---
 
-## 01 — Understand
+## 01 : Understand
 *Foundational philosophy, conceptual positioning, ontology, and system guarantees.*
 
 - [[Computational-Spatial-Design]] — The theoretical foundation: relationships preceding geometry.
@@ -26,7 +26,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 
 ---
 
-## 02 — Use
+## 02 : Use
 *User-facing workflows, direct manipulation tools, and analytical outputs.*
 
 - [[Getting-Started]] — Quick-start tutorial: declare hierarchy, pick sequences, and compare configurations.
@@ -40,7 +40,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 
 ---
 
-## 03 — Engine
+## 03 : Engine
 *Discrete mathematics, formal models, parser architecture, and authoritative specifications.*
 
 - [[Canonical-Conformance-Specification]] — **Authoritative Specification**: Base34 alphabet, mathematical invariants, determinism proofs, and relational vocabulary.
@@ -53,7 +53,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 
 ---
 
-## 04 — Research & Data
+## 04 : Research & Data
 *Empirical benchmarks, research hypotheses, and spatial datasets.*
 
 - [[Research-Questions]] — Core computational questions, including the emergent circulation hypothesis.
