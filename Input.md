@@ -16,50 +16,73 @@ Located alongside the toggle, these controls allow you to safely step backward o
 ### Install
 Located on the top right, allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities. Will not be visible if app is already installed.
 
+---
+
 ## The Interactive Tree
 
 The Interactive Tree is a visual representation of your spatial hierarchy. It is where you build the programmatic logic of your building before it becomes physical geometry.
 
-* **Add Node:** The tree represents structural containment. Child nodes can be added by clicking the + at the bottom of the node.
+* **Add Node:** The tree represents structural containment. Child nodes can be added by clicking the `+` at the bottom of the node.
 <img width="253" alt="node-add" src="https://github.com/user-attachments/assets/b7115fcc-c2b9-452b-a5f6-1c4e23684198" />
 
-* **Modify Node:** You can define a node's target **Area/Weight** and **Label** inline.
+* **Modify Node:** Define a node's target **Area/Weight** and **Label** inline.
 <img width="253" alt="node-name" src="https://github.com/user-attachments/assets/72e6f339-ccb4-4f50-aa39-4fad99acb521" />
 
-
-* **Move Node:** Nodes positions can be altered by dragging and dropping in the layout. A dragged node and its children will be placed to the left of the node onto which it is dropped.
+* **Move Node:** Reposition nodes by dragging and dropping within the tree layout. A dragged node and its sub-hierarchy will be placed to the left of the target node.
 <img width="303" alt="node-move" src="https://github.com/user-attachments/assets/6b91af7c-e533-4cae-8e94-2d38eb2427bf" />
 
-* **Delete Node:** On selecting _Delete_ from the node menu the node changes color. Click on **DELETE** to reconfirm.
+* **Delete Node:** Selecting *Delete* from the node menu primes the node. Click **DELETE** to confirm removal.
 <img width="253" alt="node-delete" src="https://github.com/user-attachments/assets/4d3aedee-7e69-4f63-a60e-6dfdcb0447f8" />
 
-* **Elevate Node:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, allowing ascending vertical logic to be calculated deterministically on the Z-axis.
+* **Elevate Node:** Organize spaces into distinct vertical tiers (e.g., `Level 0`, `Level 1`). Multi-story layouts are mapped through these tiers, calculating ascending vertical logic deterministically along the Z-axis while preserving base anchors.
 <img width="253" alt="node-elevate" src="https://github.com/user-attachments/assets/4eadb9bc-58f7-4350-b74b-df288336e166" />
 
-* **Nest Node:** Sub divide individual spaces at a level into smaller compartments. Nodes with children cannot be nested.
+* **Nest Node:** Sub-divide individual spaces at a level into smaller compartments. Nodes with children cannot be nested.
 <img width="253" alt="node-nest" src="https://github.com/user-attachments/assets/516855db-979d-4a26-ba1b-4eefb047fc67" />
 
+* **Node Color Attribution:** Tree nodes dynamically reflect assigned palette colors, maintaining visual parity between programmatic tree nodes, canvas room polygons, and the layout legend.
+
 ---
+
+## The Hyweave Button & Session Metadata Bar
+
 ### The Hyweave Button
 The primary execution trigger. Clicking **Hyweave** compiles your current tree state, invokes the deterministic geometry solver, and generates the spatial layout on the canvas below.
 <img width="1856" height="122" alt="hyweave-1" src="https://github.com/user-attachments/assets/33e11681-6293-4f86-aba6-f4c01ad91681" />
-When there are uncommitted changes the button state indicates the same.
+When there are uncommitted changes, the button state visually updates to prompt compilation:
 <img width="1852" height="117" alt="hyweave-2" src="https://github.com/user-attachments/assets/6d234af3-46af-4160-ae6e-2840cd4137ca" />
 
-### Alternate Configurations Slider
+### The Session Metadata Bar
+Positioned directly beneath the **Hyweave** trigger and above the lower tab strip, the **Session Metadata Bar** acts as the unified, single source of truth for workspace metadata across the application:
+
+* **Weave name... (`ExplorationDescription`):** The conceptual title and spatial exploration intent for the design. 
+  * Features a real-time validation chip: `min 3 words (x/3)` that appears during typing and clears when the minimum description length is satisfied.
+* **Woven by... (`Author`):** The designer or contributor attribution.
+* **Global Synchronization:** Values entered in the session bar automatically populate dataset ingestion payloads in [[Teach]], title blocks on exported [[Report]] PDFs, and saved project files.
+* **Author Attribution Lifecycle:** Loading a layout from the Community Gallery or preset library preserves the original creator's attribution. Modifying any node or parameter in the tree immediately reassigns the author to the active local session user.
+* **Missing-Field Alerts:** Clear warnings appear above action buttons if the design is missing required title or author metadata.
+
+---
+
+## Alternate Configurations Slider
 Because HYWE uses deterministic sequence rules, a single Interactive Tree can be evaluated into multiple valid topologies. This slider allows you to instantly sweep through the 24 possible topological sequences (e.g., `VRCCNE`, `HRCWWW`) to explore alternative spatial arrangements for the exact same architectural program.
 <img width="960" alt="alternateConfigurations" src="https://github.com/user-attachments/assets/c9723e79-8257-4ac9-97b7-c7279e37d344" />
 
+---
+
+## Waggle Exchange & Community Gallery
 
 ### Waggle Exchange
-The Waggle exchange serves as the communication and import/export mechanism.
- 
+The Waggle Exchange serves as the primary communication and import/export drawer:
+
 <img width="342" height="487" alt="waggleExchange" src="https://github.com/user-attachments/assets/852a6510-1447-4c3d-9035-2a71d7edd180" />
 
-It allows you to load predefined **Presets** to quickly scaffold new layouts, **Reset** your current workspace, explore shared designs in the **Community Gallery**, package your configurations (`.hyw`), or share your deterministic strings across sessions.
+* **Presets:** Load curated architectural programs to quickly scaffold layouts.
+* **Reset Workspace:** Clears the active canvas and tree to start fresh.
+* **File Operations:** Export or import configuration packages (`.hyw`) and deterministic syntax strings.
 
 ### Community Gallery
-Accessible via the **Gallery** link inside the Waggle Exchange drawer, the Community Gallery provides a live showcase of spatial layouts and explorations submitted by designers and researchers via the [[Teach]] panel:
+Accessible via the prominent **Gallery** link inside the Waggle Exchange drawer, the Community Gallery showcases spatial explorations shared by researchers and designers:
 
 <img width="587" height="842" alt="communityGallery-1" src="https://github.com/user-attachments/assets/cfecf95e-33c8-484a-bea4-320690ada779" />
 
@@ -68,5 +91,3 @@ Accessible via the **Gallery** link inside the Waggle Exchange drawer, the Commu
 * **Exploration Metadata & Featured Cards:** View contributor attribution, relative submission time, level and node counts, spatial summary snippets, design classification badges, and curated **FEATURED** indicators.
 * **1-Click Load:** Click the **LOAD ↵** button on any gallery card to load the configuration into your active Interactive Tree and canvas (guarded by a confirmation prompt to prevent losing unsaved workspace edits).
 * **12-Item Pagination:** Browse through submissions with dynamic 12-item page sets, direct page number jumps, ellipsis compression (`1 ... 4 5 6 ... 20`), and first/last navigation controls.
-
-
