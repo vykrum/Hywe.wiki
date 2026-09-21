@@ -718,25 +718,3 @@ To contextualize HYWE's computational performance against standard geometric sol
 | **Floating-Point Coordinate Drift** | Prone to continuous accumulation of rounding error and boundary jitter | Inherent continuous variance across optimization runs | **Zero drift** (all lattice operations execute strictly via integer arithmetic) |
 | **Determinism & Repeatability** | Weak: dependent on initial random seeds, frame-rate timing, and solver step delta | Weak: stochastic operators produce non-identical solutions on identical inputs | **Absolute**: 100.0% bit-exact reproducible (0.00% hash divergence) |
 | **Failure Modes** | Self-entanglement, spring inversions, local-minima stagnation | Premature convergence, constraint violations, unviable layout phenotypes | None observed: collisions are mathematically precluded by discrete occupancy sets |
-
----
-
-<div align="center">
-
-<table align="center">
-  <tr style="border: none;">
-    <td align="right" valign="middle" style="border: none; padding-right: 18px;">
-      <a href="https://hywe.in">
-        <img src="https://vykrum.github.io/Hywe/images/hyweLogoBanner.png" alt="HYWE" height="42px" />
-      </a>
-    </td>
-    <td align="left" valign="middle" style="border: none; padding-left: 18px;">
-      <a href="https://hywe.in">Web App</a> · <a href="Home">Wiki</a> · <a href="Canonical-Conformance-Specification">Specification</a> · <a href="https://data.hywe.in">Dataset</a> · <a href="https://github.com/vykrum/Hywe">GitHub</a>
-      <br/>
-      <sub>Deterministic computational spatial reasoning for early-stage architecture.</sub>
-    </td>
-  </tr>
-</table>
-
-</div>
-
