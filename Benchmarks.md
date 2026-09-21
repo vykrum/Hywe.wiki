@@ -30,39 +30,42 @@ In HYWE's architecture, the designer interacts exclusively with an abstract, hig
 
 ## Canonical Architectural Archetypes
 
-To benchmark spatial compilation objectively across diverse typologies, the suite evaluates three distinct architectural graph archetypes:
+To benchmark spatial compilation objectively across diverse typologies, the suite evaluates three distinct architectural graph archetypes directly compiled from HYWE's interactive node hierarchy:
 
-```
-           [ Radial-Star (7 Units) ]                   [ Deep-Spine (7 Units) ]
-               Concentric Hub                           Sequential Concourse
-                     (1)                                         (1)
-             ┌───┬───┼───┬───┐                                    │
-           (1.1)(1.2)...(1.6)                                   (1.1)
-                                                                  │
-                                                                (1.1.1)
-                                                                  │
-                                                                 ...
-                                                                  │
-                                                            (1.1.1.1.1.1.1)
+<div align="center">
 
-                          [ CIF-10: Clinical Institutional Floorplate (10 Units) ]
-                                 Emergency & Diagnostic Department Suite
-                                                   (1)
-                                          Primary Intake (60m²)
-                                  ┌─────────────┬───┴───────────┬─────────────┐
-                                 (1.1)         (1.2)           (1.3)         (1.4)
-                              Acute Care    Diagnostic       Clinical       Public
-                                (40m²)       Imaging (45m²)  Support (20m²) Arrival (50m²)
-                              ┌───┴───┐         │                         ┌───┴───┐
-                            (1.1.1) (1.1.2)   (1.2.1)                   (1.4.1) (1.4.2)
-                            Critical Resusc.  Specialized              Consult. Service
-                             Care    (25m²)    Scan (35m²)              Suites   Core
-                            (30m²)                                      (35m²)  (20m²)
-```
+| **Radial-Star (7 Units)** | **Deep-Spine (7 Units)** | **CIF-10: Clinical Suite (10 Units)** |
+| :---: | :---: | :---: |
+| <img src="assets/tree_radial_star.png" alt="Radial-Star Program Tree" width="300px" /> | <img src="assets/tree_deep_spine.png" alt="Deep-Spine Program Tree" width="150px" /> | <img src="assets/tree_cif10.png" alt="CIF-10 Clinical Suite Program Tree" width="360px" /> |
+| **Concentric Hub-and-Spoke**<br/><sub>$D=1, B=6.00, CI=0.681$</sub> | **Linear Progression Spine**<br/><sub>$D=6, B=1.00, CI=0.699$</sub> | **Multi-Tier Healthcare Suite**<br/><sub>$D=2, B=2.25, CI=0.631$</sub> |
 
-1. **Radial-Star (7 programmatic units)**: A flat, single-level star topology representing concentric, hub-and-spoke configurations (e.g. radial nursing clusters or civic pavilions). It minimizes travel distances to a shared central service core.
-2. **Deep-Spine (7 programmatic units)**: A strictly linear, single-branch spine hierarchy ($D=6, B=1.00$) representing linear procession corridors (e.g. airport concourses, museum gallery sequences, or linear clinical wings).
-3. **CIF-10 (Complex Institutional Floorplate - 10 programmatic units)**: A representative healthcare emergency & diagnostic suite featuring multi-level functional clustering, distinct triage flow paths, and competing boundary demands (intake, acute care, critical resuscitation, imaging, and public consultation).
+</div>
+
+### Archetype Profiles & Syntax Specifications
+
+#### 1. CIF-10 (Complex Institutional Floorplate — 10 Units)
+- **Typological Role**: Healthcare Emergency & Diagnostic Suite featuring acute care, critical resuscitation, specialized imaging, clinical support, consultation suites, and public arrival.
+- **Topological Invariants**: Graph Depth $D = 2$, Branching Factor $B = 2.25$, Mean Compactness $CI = 0.631$, Mean Perimeter $P = 171.4$, Adjacency Delta $\Delta J = 0.744$.
+- **HYWE Compact Syntax**:
+  ```text
+  L0(Q=VRCCNE/L=0/X=1/B=0/E=0)(1/60/Primary Intake)(1.1/40/Acute Care)(1.1.1/30/Critical Care)(1.1.2/25/Resuscitation)(1.2/45/Diagnostic Imaging)(1.2.1/35/Specialized Scan)(1.3/20/Clinical Support)(1.4/50/Public Arrival)(1.4.1/35/Consultation Suites)(1.4.2/20/Service Core)
+  ```
+
+#### 2. Radial-Star (7 Units)
+- **Typological Role**: Concentric, hub-and-spoke configuration with a single central core surrounded by six equal radiating sectors (e.g. radial nursing clusters or civic pavilions), minimizing distance to shared services.
+- **Topological Invariants**: Graph Depth $D = 1$, Branching Factor $B = 6.00$, Mean Compactness $CI = 0.681$, Mean Perimeter $P = 150.4$, Adjacency Delta $\Delta J = 0.455$.
+- **HYWE Compact Syntax**:
+  ```text
+  L0(Q=VRCCNE/L=0/X=1/B=0/E=0)(1/60/Central Hub)(1.1/40/Sector A)(1.2/40/Sector B)(1.3/40/Sector C)(1.4/40/Sector D)(1.5/40/Sector E)(1.6/40/Sector F)
+  ```
+
+#### 3. Deep-Spine (7 Units)
+- **Typological Role**: Strictly linear, single-branch spine hierarchy modeling directional procession and corridor sequences (e.g. airport concourses, museum gallery sequences, or linear clinical wings).
+- **Topological Invariants**: Graph Depth $D = 6$, Branching Factor $B = 1.00$, Mean Compactness $CI = 0.699$, Mean Perimeter $P = 159.1$, Adjacency Delta $\Delta J = 0.610$.
+- **HYWE Compact Syntax**:
+  ```text
+  L0(Q=VRCCNE/L=0/X=1/B=0/E=0)(1/50/Spine-1)(1.1/50/Spine-2)(1.1.1/50/Spine-3)(1.1.1.1/50/Spine-4)(1.1.1.1.1/50/Spine-5)(1.1.1.1.1.1/50/Spine-6)(1.1.1.1.1.1.1/50/Spine-7)
+  ```
 
 ---
 
