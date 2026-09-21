@@ -28,11 +28,71 @@ In HYWE's architecture, the designer interacts exclusively with an abstract, hig
 
 ---
 
-## Evaluation Methodology & Measurement Boundaries
+## Canonical Architectural Archetypes
 
-To ensure scientific integrity and empirical reproducibility, evaluations satisfy a strict experimental protocol:
+To benchmark spatial compilation objectively across diverse typologies, the suite evaluates three distinct architectural graph archetypes:
 
-### 1. Isolated Measurement Boundary
+```
+           [ Radial-Star (7 Units) ]                   [ Deep-Spine (7 Units) ]
+               Concentric Hub                           Sequential Concourse
+                     (1)                                         (1)
+             ┌───┬───┼───┬───┐                                    │
+           (1.1)(1.2)...(1.6)                                   (1.1)
+                                                                  │
+                                                                (1.1.1)
+                                                                  │
+                                                                 ...
+                                                                  │
+                                                            (1.1.1.1.1.1.1)
+
+                          [ CIF-10: Clinical Institutional Floorplate (10 Units) ]
+                                 Emergency & Diagnostic Department Suite
+                                                   (1)
+                                          Primary Intake (60m²)
+                                  ┌─────────────┬───┴───────────┬─────────────┐
+                                 (1.1)         (1.2)           (1.3)         (1.4)
+                              Acute Care    Diagnostic       Clinical       Public
+                                (40m²)       Imaging (45m²)  Support (20m²) Arrival (50m²)
+                              ┌───┴───┐         │                         ┌───┴───┐
+                            (1.1.1) (1.1.2)   (1.2.1)                   (1.4.1) (1.4.2)
+                            Critical Resusc.  Specialized              Consult. Service
+                             Care    (25m²)    Scan (35m²)              Suites   Core
+                            (30m²)                                      (35m²)  (20m²)
+```
+
+1. **Radial-Star (7 programmatic units)**: A flat, single-level star topology representing concentric, hub-and-spoke configurations (e.g. radial nursing clusters or civic pavilions). It minimizes travel distances to a shared central service core.
+2. **Deep-Spine (7 programmatic units)**: A strictly linear, single-branch spine hierarchy ($D=6, B=1.00$) representing linear procession corridors (e.g. airport concourses, museum gallery sequences, or linear clinical wings).
+3. **CIF-10 (Complex Institutional Floorplate - 10 programmatic units)**: A representative healthcare emergency & diagnostic suite featuring multi-level functional clustering, distinct triage flow paths, and competing boundary demands (intake, acute care, critical resuscitation, imaging, and public consultation).
+
+---
+
+## Evaluation Methodology & In-Browser Reproducibility
+
+To ensure scientific transparency and empirical reproducibility, anyone can reproduce these exact benchmarks natively inside their own web browser.
+
+### In-Browser Benchmark Runner
+Open Developer Tools (`F12` / `Ctrl+Shift+I` or right-click $\to$ *Inspect*) in any modern browser on [hywe.in](https://hywe.in) and run any of the following commands in the Console:
+
+```javascript
+// Run 6 Quantitative Topological Descriptors (~1-2 min)
+runQualityTest()
+
+// Run Determinism & Signature Conformance Suite (~2 min)
+runConformanceTest()
+
+// Run Compilation Latency & Standard Deviation Benchmarks (~3-4 min)
+runPerformanceTest()
+
+// Run Algorithmic Scaling Benchmarks up to 1,000 Nodes (~3-5 min)
+runScalingTest()
+
+// Run all 4 suites sequentially with automated file downloads
+runAllTests()
+```
+
+Each suite compiles directly inside your browser's WebAssembly sandbox, logs execution progress in the console, and automatically downloads the formatted Markdown report to your machine.
+
+### Isolated Measurement Boundary
 - **Measured Scope**: Core compilation transformations (`runCompilation`), encompassing Lexel AST parsing, Hexel coordinate quantization, Coxel simultaneous cluster expansion, Goxel boundary geometry evaluation, and Xyxel planar resolution.
 - **Decoupled Scope**: DOM tree mutations, SVG string serialization, CSS re-layouts, and WebGPU vertex buffer pipeline allocations are explicitly isolated from core benchmarks.
 
@@ -52,7 +112,7 @@ graph LR
     end
 ```
 
-### 2. Execution Environment Specification
+### Execution Environment Specification
 - **Runtime Environment**: WebAssembly (Mono / .NET 10.0.12)
 - **Architecture**: Wasm (64-bit host)
 - **Build Configuration**: Release
@@ -265,10 +325,10 @@ HYWE is designed as a **deterministic spatial compiler**, fundamentally distinct
 
 ## 3. Quantitative Topological Descriptors (Quality Benchmark)
 
-To objectively compare compiled spatial layouts prior to geometric drafting, six quantitative topological metrics are evaluated across the canonical archetypes:
+To objectively evaluate compiled spatial layouts prior to geometric drafting, six quantitative topological metrics are evaluated across the canonical archetypes:
 
 1. **Graph Depth ($D$)**: Maximum topological distance (hop count) from the root to any leaf container.
-2. **Compactness Index ($CI$)**: Normalized area-to-perimeter ratio: $CI = \frac{4\pi A}{P^2}$, where $A$ is total area and $P$ is external perimeter. $CI = 1.0$ indicates a circle; lower values reflect elongated footprints.
+2. **Compactness Index ($CI$)**: Normalized area-to-perimeter ratio: $CI = \frac{4\pi A}{P^2}$, where $A$ is total realized area ($N_{\text{hexels}} \times 4.0$) and $P$ is external exposed boundary facets. $CI = 1.0$ represents a circular profile; values around ~0.60–0.75 characterize articulated architectural massings.
 3. **Branching Factor ($B$)**: Mean out-degree of non-leaf spatial containers across the placement tree.
 4. **Perimeter Exposure ($P$)**: Total external envelope boundary length (in linear grid units) exposed to exterior daylight.
 5. **Adjacency Delta ($\Delta J$)**: Jaccard distance measuring discrepancy between requested functional edges and emergent spatial contact boundaries: $\Delta J = 1 - \frac{|A_{\text{target}} \cap A_{\text{compiled}}|}{|A_{\text{target}} \cup A_{\text{compiled}}|}$.
@@ -292,10 +352,14 @@ xychart-beta
     line "Deep-Spine" [6, 1.0, 7.0, 6.1]
 ```
 
-### Architectural Insights from Topological Descriptors
-- **Compactness & Perimeter Exposure**: Radial-Star configurations achieve the lowest perimeter exposure ($P=150.4$) and high compactness ($CI=0.681$) due to concentric cluster clustering around the central hub. CIF-10, with its multi-department clinical hierarchy, naturally expands its perimeter ($P=171.4$) to maximize daylight access across consultation and acute care wings.
-- **Adjacency Emergence ($\Delta J$)**: Radial-Star exhibits the lowest Adjacency Delta ($\Delta J = 0.455$), reflecting strong preservation of direct hub-and-spoke functional relationships. In CIF-10 ($\Delta J = 0.744$), dense 2D packing induces emergent spatial contacts between non-adjacent functional departments, modeling realistic hospital corridor adjacencies.
-- **Area Conservation ($\sigma_A$)**: Exactly **0.0%** area deviation across all 72 configurations, verifying that integer grid cell allocation strictly preserves target programmatic areas without boundary approximation losses.
+### Connection to HYWE Interactive Interface Features
+These topological metrics are not abstract formulas—they map directly to features within the HYWE interactive environment:
+- **Perimeter Exposure ($P$) and the Native `Open` Metric**:
+  In the *Analyze Panel* and *PDF Dossier Reports*, HYWE calculates the **`Open`** parameter per room (`Coxel.cxlExp`). If a room has zero open hexels, it is rendered in red as an enclosed, landlocked space without exterior wall access. At the macro scale, $P = \sum \text{availableSet}$ represents the total daylight boundary envelope across the entire floorplate.
+- **Adjacency Delta ($\Delta J$) and the Adjacency Matrix**:
+  In the *Analyze Panel*, HYWE renders an interactive color-coded Adjacency Matrix (`cxlAdj`). $\Delta J$ quantifies the emergence of unrequested but physically necessary corridor and department boundaries that arise from 2D discrete packing.
+- **Area Conservation ($\sigma_A = 0.0\%$)**:
+  Unlike continuous physics solvers (e.g. Kangaroo in Grasshopper) where spring relaxation stretches or shrinks room areas by 5–15%, HYWE's discrete integer lattice guarantees **exact 0.0% capacity conservation** without rounding loss.
 
 <details>
 <summary><b>View Quantitative Topological Descriptors Data</b></summary>
@@ -651,3 +715,25 @@ To contextualize HYWE's computational performance against standard geometric sol
 | **Floating-Point Coordinate Drift** | Prone to continuous accumulation of rounding error and boundary jitter | Inherent continuous variance across optimization runs | **Zero drift** (all lattice operations execute strictly via integer arithmetic) |
 | **Determinism & Repeatability** | Weak: dependent on initial random seeds, frame-rate timing, and solver step delta | Weak: stochastic operators produce non-identical solutions on identical inputs | **Absolute**: 100.0% bit-exact reproducible (0.00% hash divergence) |
 | **Failure Modes** | Self-entanglement, spring inversions, local-minima stagnation | Premature convergence, constraint violations, unviable layout phenotypes | None observed: collisions are mathematically precluded by discrete occupancy sets |
+
+---
+
+<div align="center">
+
+<table align="center">
+  <tr style="border: none;">
+    <td align="right" valign="middle" style="border: none; padding-right: 18px;">
+      <a href="https://hywe.in">
+        <img src="https://vykrum.github.io/Hywe/images/hyweLogoBanner.png" alt="HYWE" height="42px" />
+      </a>
+    </td>
+    <td align="left" valign="middle" style="border: none; padding-left: 18px;">
+      <a href="https://hywe.in">Web App</a> · <a href="Home">Wiki</a> · <a href="Canonical-Conformance-Specification">Specification</a> · <a href="https://data.hywe.in">Dataset</a> · <a href="https://github.com/vykrum/Hywe">GitHub</a>
+      <br/>
+      <sub>Deterministic computational spatial reasoning for early-stage architecture.</sub>
+    </td>
+  </tr>
+</table>
+
+</div>
+
