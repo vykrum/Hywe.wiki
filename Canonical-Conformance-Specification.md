@@ -58,7 +58,13 @@ These properties apply to the entire integrated pipeline.
 
 ## 7. Coordinate Discretization & Base34 Specification
 
-All spatial coordinate triples $(x, y, z)$ on the Hygrid lattice serialize to and from a compact, bit-exact Base34 string representation.
+Inside the core engine runtime, solver pipeline, and `.hyw` syntax representation, all spatial coordinates on the Hygrid lattice are represented directly as native discrete integer triples $(x, y, z) \in \mathbb{Z}^3$.
+
+**Scope of Base34**: Base34 is **not** an internal engine coordinate format. Rather, Base34 coordinate compression is strictly employed as an external, bit-exact serialization encoding for:
+1. **HuggingFace Dataset Commitment**: Compressing resolved multi-variation grid geometries into ultra-compact, bit-exact payloads for the HYWE spatial configuration dataset.
+2. **URL Persistence & Deep Linking**: Serializing configurations into URL hashes and query parameters for lossless, lightweight state sharing.
+
+Everywhere else—including the spatial solver, topological graphs, AST structures, and SVG rendering—coordinates remain native discrete integers.
 
 ### Alphabet Definition
 The canonical HYWE Base34 alphabet contains **34 symbols**:
