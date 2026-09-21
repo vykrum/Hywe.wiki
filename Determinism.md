@@ -44,7 +44,7 @@ graph TD
 2. **Algorithmic Determinism**:
    - The integer lattice ([[Hygrid]]) eliminates floating-point IEEE-754 precision drift. Given identical coordinate seeds and sequence operators, collision resolution and growth heuristics follow a deterministic priority order.
 3. **Serialization Determinism**:
-   - Canonical representation rules ensure that any given spatial topology serializes to exactly one `.hyw` AST string and one Base34 coordinate payload.
+   - Canonical representation rules ensure that any given spatial topology serializes to exactly one canonical `.hyw` AST string, and for dataset export, exactly one bit-exact Base34 coordinate payload.
 4. **Execution Reproducibility**:
    - The empirical observation that running the same canonical input on a specified engine build across supported platforms (WebAssembly/Mono) yields identical topology hash signatures.
 

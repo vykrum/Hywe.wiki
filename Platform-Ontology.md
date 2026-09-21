@@ -64,7 +64,7 @@ ARCHITECTURAL PROGRAM
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-The **parser and lexical interpreter** of the HYWE universe. It is responsible for parsing declarative programmatic intent (such as structural strings or Base34 URLs) and extracting the semantic architectural program into a logical tree node state.
+The **parser and lexical interpreter** of the HYWE universe. It is responsible for parsing declarative programmatic intent (such as `.hyw` syntax strings or serialized URL state) and extracting the semantic architectural program into a logical tree node state.
 
 **Data Model:**
 - **Type**: Record (`LexelAttributes`, `LexelNode`, `LexelBlock`)

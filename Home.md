@@ -43,7 +43,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 ## 03 : Engine
 *Discrete mathematics, formal models, parser architecture, and authoritative specifications.*
 
-- [[Canonical-Conformance-Specification]] — **Authoritative Specification**: Base34 alphabet, mathematical invariants, determinism proofs, and relational vocabulary.
+- [[Canonical-Conformance-Specification]] — **Authoritative Specification**: Mathematical invariants, sequence operator derivations ($\mathcal{Q}_{24}$), topological semantics, and dataset serialization encoding.
 - [[Grammar]] — Canonical `.hyw` abstract syntax tree, tokenization rules, and container semantics.
 - [[Hygrid]] — Custom integer hybrid orthogonal-hexagonal lattice, parity rules, and anisotropic neighbour tables.
 - [[Formal-Model]] — Mathematical formulation of spatial transformation functions and cluster expansion.

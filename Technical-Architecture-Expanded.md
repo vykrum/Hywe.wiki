@@ -86,14 +86,14 @@ Supports deterministic spatial configuration dataset collection, moderation, and
 
 ---
 
-## State Management
+## State Management & Dataset Persistence
 
-Handles the persistence and sharing of deterministic configurations.
+Handles client-side state tracking, dataset export, and shareable URL persistence.
 
 Outputs:
-- Elmish/Bolero state tracking
-- Base34 serialization via Lexel
-- Compressed shareable URL generation
+- Elmish/Bolero reactive state tracking
+- Bit-exact Base34 coordinate compression for HuggingFace dataset commitment (via `Hexel`/`Teach`)
+- Compressed shareable URL hash generation (via LZ-String)
 
 ---
 
