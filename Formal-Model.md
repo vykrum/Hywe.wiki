@@ -204,7 +204,7 @@ Treating early schematic design as a compilation task rather than a numerical op
 | :--- | :--- | :--- |
 | **Foundational Paradigm** | Iterative energy minimization / constraint relaxation | Single-pass semantic lowering from AST to lattice IR |
 | **Coordinate Space** | Floating-point coordinates ($\mathbb{R}^2, \mathbb{R}^3$) | Discrete integer lattice ($\mathbb{Z}^2 \times \mathbb{Z}$) |
-| **Convergence Guarantee** | Heuristic; prone to local minima, oscillation, or timeout | Guaranteed termination in $O(N)$ time per container |
+| **Convergence Guarantee** | Heuristic; prone to local minima, oscillation, or timeout | Deterministic finite-step termination without iterative relaxation loops |
 | **Reproducibility** | Non-deterministic; susceptible to floating-point drift | Bit-exact reproducible (0.00% hash divergence) |
 | **Output Space** | Single "optimized" compromise layout | Exhaustive candidate matrix of canonical topological modes |
 | **Execution Budget** | Often 5–60 seconds for complex graphs ($N > 20$) | Bounded sub-second execution (~64–210 ms for canonical sets) |
