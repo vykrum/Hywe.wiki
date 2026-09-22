@@ -89,7 +89,10 @@ runPerformanceTest()
 // Run Algorithmic Scaling Benchmarks up to 1,000 Nodes (~3-5 min)
 runScalingTest()
 
-// Run all 4 suites sequentially with automated file downloads
+// Run Syntactic Perturbation Sensitivity (D(C_0, C_1)) (~1 min)
+runSensitivityTest()
+
+// Run all benchmark suites sequentially with automated file downloads
 runAllTests()
 ```
 
@@ -668,19 +671,44 @@ To assess practical usability and first-interaction latency ("does HYWE feel slo
 
 ---
 
-## 6. Decoupled Pipeline & Planned Future Benchmarks
+## 6. Syntactic Perturbation Sensitivity & Decoupled Pipeline
+
+### 1. Syntactic Perturbation Sensitivity ($D(C_0, C_1)$)
+
+A foundational property of a discrete spatial compiler is **topological locality under programmatic perturbation**: when an author makes a minimal atomic change to spatial intent ($P_0 \to P_1$), does the compiler preserve existing spatial relationships, or does it trigger non-local topological disruption (the "butterfly effect" common in continuous spring-embedders and evolutionary heuristics)?
+
+To evaluate this empirically, the suite applies an atomic syntactic perturbation (+1 area weight to child node `1.1`) across canonical archetypes and evaluates the dual distance metrics $D(C_0, C_1)$:
+1. **Adjacency Delta ($\Delta \text{Edges}$)**: Graph distance between pre- and post-compilation adjacency matrices $\mathcal{G}_{\text{adj}}(C_0)$ and $\mathcal{G}_{\text{adj}}(C_1)$.
+2. **Symmetric Difference ($\text{Hexels}$)**: Spatial coordinate set difference $|H(C_0) \Delta H(C_1)|$ on the discrete integer lattice.
+
+| Archetype | Operator | Mutated Node | Adjacency Delta (Edges) | Symmetric Diff (Hexels) | Spatial Stability Interpretation |
+|:---|:---:|:---:|:---:|:---:|:---|
+| **CIF-10** | VRCWEE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **CIF-10** | VRCCEE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **CIF-10** | VRCWSE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **CIF-10** | VRCCSE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **CIF-10** | VRCWSW | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Radial-Star** | VRCWEE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Radial-Star** | VRCCEE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Radial-Star** | VRCWSE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Radial-Star** | VRCCSE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Radial-Star** | VRCWSW | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Deep-Spine** | VRCWEE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Deep-Spine** | VRCCEE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Deep-Spine** | VRCWSE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Deep-Spine** | VRCCSE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+| **Deep-Spine** | VRCWSW | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
+
+**Empirical Finding**: Across all tested archetypes and sequence operators, an incremental area perturbation yields **$\Delta \text{Edges} = 0$** and a coordinate difference of exactly **$1 \text{ Hexel}$**. Spatial growth expands predictably along the active boundary front without causing topological churning or cascading reconfiguration across the floorplate.
+
+### 2. Decoupled Pipeline & Planned Benchmark Expansions
 
 While core engine benchmarks isolate computational compilation (`runCompilation`), end-to-end interactive performance in production depends on the complete pipeline budget:
 
 $$T_{\text{interactive}} = T_{\text{compilation}} + T_{\text{serialization}} + T_{\text{dom}} + T_{\text{gpu}}$$
 
-### Planned Benchmark Expansions
-1. **End-to-End Latency Profiling**:
-   Measuring wall-clock time from user node edit through SVG generation, DOM mutation, and WebGPU vertex buffer upload to quantify the relative budget of computational layout vs. browser rendering.
-2. **Combinatorial Multi-Container Growth**:
-   Benchmarking simultaneous multi-container permutations ($N \text{ containers} \times 24 \text{ operators}$ across multi-story buildings).
-3. **Syntactic Perturbation Sensitivity ($D(C_0, C_1)$)**:
-   Quantifying structural vs. local sensitivity under minimal single-token AST changes to establish topological divergence characteristics.
+- **End-to-End Latency Profiling**: Measuring wall-clock time from user node edit through SVG generation, DOM mutation, and WebGPU vertex buffer upload to quantify the relative budget of computational layout vs. browser rendering.
+- **Combinatorial Multi-Container Growth**: Benchmarking simultaneous multi-container permutations ($N \text{ containers} \times 24 \text{ operators}$ across multi-story buildings).
 
 ---
 
