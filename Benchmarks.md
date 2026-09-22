@@ -687,6 +687,15 @@ To evaluate this empirically, the suite applies an atomic syntactic perturbation
 1. **Adjacency Delta ($\Delta \text{Edges}$)**: Graph distance between pre- and post-compilation adjacency matrices $\mathcal{G}_{\text{adj}}(C_0)$ and $\mathcal{G}_{\text{adj}}(C_1)$.
 2. **Symmetric Difference ($\text{Hexels}$)**: Spatial coordinate set difference $|H(C_0) \Delta H(C_1)|$ on the discrete integer lattice.
 
+#### Benchmark Protocol & Execution Environment
+- **Runtime**: WebAssembly (Mono / .NET 10.0.12)
+- **Architecture**: Wasm
+- **Build Configuration**: Release
+- **Client / Browser Engine**: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0 (20 logical threads)
+- **Timing Scope**: Core layout engine compilation (`runCompilation`), excluding DOM manipulation, SVG formatting, and WebGPU rendering.
+- **Warm-up Policy**: 2 warm-up cycles executed prior to steady-state measurement (reducing the influence of JIT/WASM compilation and static dispatch latency).
+- **Memory Isolation**: Forced generation garbage collection (`GC.Collect()`) executed between operator batches.
+
 | Archetype | Operator | Mutated Node | Adjacency Delta (Edges) | Symmetric Diff (Hexels) | Spatial Stability Interpretation |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **CIF-10** | VRCWEE | 1.1 (+1 Area) | **0** | **1** | Strictly local boundary dilation; 0 edges disrupted |
