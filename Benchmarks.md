@@ -906,6 +906,20 @@ Algorithmic scaling latency metrics from 10 to 1,000 architectural nodes under b
 [Scaling Benchmark Complete]
 
 
+
+### 6. Decoupled Pipeline & Planned Future Benchmarks
+
+While core engine benchmarks isolate computational compilation (`runCompilation`), end-to-end interactive performance in production depends on the complete pipeline budget:
+
+$$T_{interactive} = T_{compilation} + T_{serialization} + T_{dom} + T_{gpu}$$
+
+#### Planned Benchmark Expansions
+
+- **End-to-End Latency Profiling**: Measuring wall-clock time from user node edit through SVG generation, DOM mutation, and WebGPU vertex buffer upload to quantify the relative budget of computational layout vs. browser rendering.
+- **Combinatorial Multi-Container Growth**: Benchmarking simultaneous multi-container permutations ($N_{containers} \times 24_{operators}$ across multi-story buildings).
+- **Syntactic Perturbation Sensitivity ($D(C_0, C_1)$)**: Quantifying structural vs. local sensitivity under minimal single-token AST changes to establish topological divergence characteristics.
+
+
 ---
 
 <div align="center">
