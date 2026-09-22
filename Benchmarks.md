@@ -77,22 +77,28 @@ To ensure scientific transparency and empirical reproducibility, anyone can repr
 Open Developer Tools (`F12` / `Ctrl+Shift+I` or right-click $\to$ *Inspect*) in any modern browser on [hywe.in](https://hywe.in) and run any of the following commands in the Console:
 
 ```javascript
-// Run 6 Quantitative Topological Descriptors (~1-2 min)
+// 1. Run 6 Quantitative Topological Descriptors (D, CI, B, P, ΔJ, σ_A) (~1-2 min)
 runQualityTest()
 
-// Run Determinism & Signature Conformance Suite (~2 min)
+// 2. Run Determinism & Signature Conformance Suite across 10 iterations (~2 min)
 runConformanceTest()
 
-// Run Compilation Latency & Standard Deviation Benchmarks (~3-4 min)
+// 3. Run Compilation Latency & Standard Deviation across 24 operators (~3-4 min)
 runPerformanceTest()
 
-// Run Algorithmic Scaling Benchmarks up to 1,000 Nodes (~3-5 min)
+// 4. Run Algorithmic Scaling Benchmarks up to 1,000 Nodes (~3-5 min)
 runScalingTest()
 
-// Run Syntactic Perturbation Sensitivity (D(C_0, C_1)) (~1 min)
+// 5. Run End-to-End Latency Profiling (AST → SVG → DOM → WebGPU) (~1-2 min)
+runEndToEndTest()
+
+// 6. Run Combinatorial Multi-Container Growth across floorplates (~2-3 min)
+runMultiContainerTest()
+
+// 7. Run Syntactic Perturbation Sensitivity (D(C_0, C_1)) (~1 min)
 runSensitivityTest()
 
-// Run all benchmark suites sequentially with automated file downloads
+// 8. Run all 7 suites sequentially with automated file downloads (~12-15 min)
 runAllTests()
 ```
 
