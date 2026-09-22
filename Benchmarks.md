@@ -14,8 +14,8 @@ In HYWE's architecture, the designer interacts exclusively with an abstract, hig
 1. **Runtime Governed by Topology and Operator Path; Boundary-Search Operators Increase Variance**:
    Compilation latency is co-determined by structural graph topology and sequence operator path. Across standard layouts, regular operator classes exhibit tight within-class repeatability (SD ~0.7–2.7 ms across Deep-Spine and Radial-Star; ~1–4 ms across standard CIF-10 operators). However, sequence operators that traverse extensive diagonal or boundary-search paths introduce substantial variance (up to ~400–590 ms on CIF-10 and ~800 ms at 50 nodes), reflecting the geometric cost of spatial conflict resolution rather than simple random drift.
 
-2. **Dual-Regime Scaling & Boundary-Search Pathologies (10 to 1,000 Nodes)**:
-   Under native host compilation (.NET 10 RyuJIT), core compilation scales bounded below 1 s across all scales up to 1,000 nodes (~34–654 ms). Under in-browser WebAssembly (Firefox 156 / Mono WASM), regular operator compilation remains bounded around ~1 s across scales, while specific boundary-exhaustion operators at 500 nodes reveal an adversarial geometric search regime (~5 s) driven by quadratic perimeter collision resolution. Integer lattice compilation avoids the non-terminating stagnation and local-minima collapse typical of continuous relaxation solvers.
+2. **WebAssembly Scaling & Boundary-Search Pathologies (10 to 1,000 Nodes)**:
+   Under in-browser WebAssembly (Firefox 156 / Mono WASM), regular operator compilation scales predictably within ~1 s across scales (~107 ms at 10 nodes to ~1,009 ms at 1,000 nodes). Specific boundary-exhaustion operators at 500 nodes reveal an adversarial geometric search regime (~5 s) driven by quadratic perimeter collision resolution when inward-facing growth fronts clash with sibling clusters. Integer lattice compilation avoids the non-terminating stagnation and local-minima collapse typical of continuous relaxation solvers.
 
 3. **Zero-Divergence Deterministic Compiler**:
    Across 720 empirical benchmark evaluations (72 canonical configurations × 10 iterations), the platform demonstrated **100.0% state validity** and **zero hash divergence**, establishing HYWE as a deterministic compiler rather than a stochastic or probabilistic generator under the tested runtime environment.
@@ -455,213 +455,21 @@ These topological metrics are not abstract formulas—they map directly to featu
 
 ---
 
-## 4. Algorithmic Scaling (10 to 1,000 Nodes)
+## 4. Algorithmic Scaling in WebAssembly (10 to 1,000 Nodes)
 
-To understand the computational behavior of the compiler as programmatic complexity expands, we evaluate branching tree topologies scaling from 10 to 1,000 architectural nodes (branching factor $b=3$).
+To understand the computational behavior of the compiler as programmatic complexity expands within its target browser client environment, we evaluate branching tree topologies scaling from 10 to 1,000 architectural nodes (branching factor $b=3$).
+
+All benchmarks in this suite were executed natively via `runScalingTest()` inside **Mozilla Firefox 156.0 on Windows (20 logical threads) under Mono / .NET 10.0.12 WebAssembly**, reflecting the true in-browser deployment target.
 
 ```mermaid
 xychart-beta
-    title "Algorithmic Scaling Profile (10 to 1,000 Nodes)"
-    x-axis ["10", "50", "100", "250", "500", "750", "1000"]
-    y-axis "Avg Latency (ms)" 0 --> 900
-    line [34, 586, 281, 284, 437, 806, 654]
+    title "In-Browser WebAssembly Scaling Profile (10 to 1,000 Nodes)"
+    x-axis ["10", "50", "100", "250", "500 (Reg)", "500 (Adv)", "750", "1000"]
+    y-axis "Avg Latency (ms)" 0 --> 5500
+    bar [107, 772, 977, 983, 1007, 5160, 961, 1009]
 ```
 
-### Dataset A: Host .NET 10 Runtime (x64 RyuJIT)
-
-Algorithmic scaling latency evaluated under native 64-bit host compilation (.NET 10 RyuJIT), isolating engine algorithmic throughput without browser sandbox overhead:
-
-| Scale (Nodes) | Cold Latency (ms) | Warm Avg Latency (ms) | Cold / Warm Ratio | Measured Compilation Timing |
-|:---:|:---:|:---:|:---:|:---|
-| **10** | 26.57 | 33.99 | **0.782×** | Bounded core execution (<35 ms) |
-| **50** | 545.62 | 585.57 | **0.932×** | Sub-second steady-state execution (~586 ms) |
-| **100** | 276.34 | 281.19 | **0.983×** | Sub-300 ms steady-state compilation (~281 ms) |
-| **250** | 275.20 | 283.52 | **0.971×** | Sub-300 ms steady-state compilation (~284 ms) |
-| **500** | 436.65 | 437.42 | **0.998×** | Sub-500 ms compilation under regular operators (~437 ms) |
-| **750** | 768.21 | 806.17 | **0.953×** | Bounded compilation under programmatic expansion (~806 ms) |
-| **1000** | 648.05 | 654.00 | **0.991×** | Bounded compilation latency at scale (~654 ms) |
-
-Under native compilation, compilation latency remains bounded below 1 second (~654 ms) through 1,000 nodes. Integer lattice spatial compilation avoids the exponential latency explosion typical of continuous relaxation solvers.
-
-<details>
-<summary><b>View Dataset A Detailed Operator Breakdown (.NET 10 x64 RyuJIT)</b></summary>
-
-| Scale (Nodes) | Operator | Warm Runs | Cold Latency (ms) | Warm Min (ms) | Warm Max (ms) | Warm Avg (ms) | Warm SD (ms) |
-|---------------|----------|-----------|-------------------|---------------|---------------|---------------|--------------|
-| 10 | VRCWEE | 10 | 25.78 | 26.13 | 49.97 | 33.43 | 7.88 |
-| 10 | VRCCEE | 10 | 27.19 | 24.83 | 44.33 | 30.62 | 6.58 |
-| 10 | VRCWSE | 10 | 27.89 | 24.93 | 51.68 | 33.88 | 9.44 |
-| 10 | VRCCSE | 10 | 26.83 | 25.28 | 50.95 | 33.71 | 7.44 |
-| 10 | VRCWSW | 10 | 26.05 | 25.08 | 50.92 | 33.78 | 9.99 |
-| 10 | VRCCSW | 10 | 26.16 | 25.98 | 46.65 | 32.85 | 6.61 |
-| 10 | VRCWWW | 10 | 26.69 | 25.67 | 48.89 | 34.65 | 8.05 |
-| 10 | VRCCWW | 10 | 26.93 | 26.42 | 42.95 | 33.98 | 6.02 |
-| 10 | VRCWNW | 10 | 27.68 | 26.83 | 48.56 | 34.29 | 7.56 |
-| 10 | VRCCNW | 10 | 26.46 | 24.75 | 42.24 | 32.50 | 5.98 |
-| 10 | VRCWNE | 10 | 26.05 | 25.26 | 51.68 | 37.62 | 8.96 |
-| 10 | VRCCNE | 10 | 26.66 | 25.03 | 47.42 | 34.21 | 7.03 |
-| 10 | HRCWNN | 10 | 25.78 | 26.44 | 54.41 | 33.58 | 8.34 |
-| 10 | HRCCNN | 10 | 26.12 | 24.56 | 54.06 | 34.23 | 8.64 |
-| 10 | HRCWNE | 10 | 26.47 | 24.93 | 48.20 | 33.44 | 7.79 |
-| 10 | HRCCNE | 10 | 25.95 | 25.86 | 46.42 | 33.80 | 7.87 |
-| 10 | HRCWSE | 10 | 26.96 | 25.66 | 43.27 | 32.62 | 6.56 |
-| 10 | HRCCSE | 10 | 27.68 | 25.59 | 46.95 | 35.95 | 7.72 |
-| 10 | HRCWSS | 10 | 25.89 | 26.38 | 50.51 | 37.42 | 10.07 |
-| 10 | HRCCSS | 10 | 28.04 | 26.67 | 46.77 | 33.53 | 6.55 |
-| 10 | HRCWSW | 10 | 26.16 | 26.86 | 46.60 | 33.58 | 7.00 |
-| 10 | HRCCSW | 10 | 25.91 | 25.38 | 53.00 | 34.65 | 8.33 |
-| 10 | HRCWNW | 10 | 25.86 | 25.19 | 42.22 | 33.72 | 5.87 |
-| 10 | HRCCNW | 10 | 26.45 | 25.40 | 50.34 | 33.80 | 8.01 |
-| 50 | VRCWEE | 10 | 254.64 | 232.78 | 272.87 | 255.35 | 11.17 |
-| 50 | VRCCEE | 10 | 225.98 | 228.83 | 267.95 | 241.92 | 12.77 |
-| 50 | VRCWSE | 10 | 271.76 | 218.20 | 282.90 | 232.05 | 20.73 |
-| 50 | VRCCSE | 10 | 241.53 | 215.34 | 256.61 | 238.27 | 13.49 |
-| 50 | VRCWSW | 10 | 224.80 | 227.81 | 257.21 | 238.77 | 9.38 |
-| 50 | VRCCSW | 10 | 223.41 | 219.47 | 274.25 | 247.66 | 16.70 |
-| 50 | VRCWWW | 10 | 242.92 | 239.62 | 822.22 | 596.50 | 245.31 |
-| 50 | VRCCWW | 10 | 717.53 | 705.23 | 923.03 | 796.17 | 67.29 |
-| 50 | VRCWNW | 10 | 755.36 | 787.59 | 971.94 | 837.26 | 64.36 |
-| 50 | VRCCNW | 10 | 698.60 | 734.23 | 869.73 | 796.74 | 43.01 |
-| 50 | VRCWNE | 10 | 647.70 | 670.97 | 842.14 | 769.84 | 57.95 |
-| 50 | VRCCNE | 10 | 809.63 | 686.02 | 880.56 | 765.42 | 60.08 |
-| 50 | HRCWNN | 10 | 745.07 | 697.46 | 996.45 | 794.34 | 85.83 |
-| 50 | HRCCNN | 10 | 704.31 | 709.14 | 853.03 | 763.26 | 45.15 |
-| 50 | HRCWNE | 10 | 737.11 | 671.66 | 874.40 | 782.91 | 64.97 |
-| 50 | HRCCNE | 10 | 750.51 | 673.30 | 817.32 | 749.05 | 47.59 |
-| 50 | HRCWSE | 10 | 700.95 | 704.32 | 869.30 | 774.65 | 44.31 |
-| 50 | HRCCSE | 10 | 685.24 | 725.30 | 826.12 | 769.30 | 31.64 |
-| 50 | HRCWSS | 10 | 889.02 | 701.75 | 1064.54 | 810.91 | 97.34 |
-| 50 | HRCCSS | 10 | 720.33 | 693.76 | 812.32 | 766.80 | 31.07 |
-| 50 | HRCWSW | 10 | 729.30 | 731.57 | 1280.54 | 873.96 | 161.99 |
-| 50 | HRCCSW | 10 | 673.06 | 214.38 | 791.04 | 482.18 | 247.77 |
-| 50 | HRCWNW | 10 | 222.86 | 224.12 | 253.45 | 235.35 | 9.67 |
-| 50 | HRCCNW | 10 | 223.15 | 220.52 | 258.49 | 235.13 | 12.24 |
-| 100 | VRCWEE | 10 | 274.85 | 267.07 | 284.06 | 275.09 | 5.08 |
-| 100 | VRCCEE | 10 | 268.09 | 261.37 | 290.29 | 272.72 | 8.96 |
-| 100 | VRCWSE | 10 | 307.98 | 262.11 | 338.90 | 286.67 | 20.69 |
-| 100 | VRCCSE | 10 | 281.13 | 263.87 | 299.69 | 278.45 | 12.58 |
-| 100 | VRCWSW | 10 | 257.50 | 256.77 | 301.62 | 283.75 | 13.90 |
-| 100 | VRCCSW | 10 | 285.74 | 255.88 | 293.47 | 275.13 | 13.23 |
-| 100 | VRCWWW | 10 | 289.34 | 265.34 | 315.15 | 285.98 | 16.55 |
-| 100 | VRCCWW | 10 | 245.01 | 253.35 | 303.91 | 275.73 | 13.50 |
-| 100 | VRCWNW | 10 | 275.24 | 258.22 | 314.70 | 290.56 | 15.97 |
-| 100 | VRCCNW | 10 | 273.25 | 248.36 | 292.15 | 274.03 | 12.98 |
-| 100 | VRCWNE | 10 | 256.56 | 271.30 | 302.46 | 283.04 | 9.64 |
-| 100 | VRCCNE | 10 | 286.43 | 253.06 | 298.17 | 278.77 | 14.05 |
-| 100 | HRCWNN | 10 | 265.37 | 255.22 | 306.62 | 277.24 | 15.49 |
-| 100 | HRCCNN | 10 | 262.60 | 252.07 | 292.98 | 273.12 | 11.62 |
-| 100 | HRCWNE | 10 | 296.21 | 268.51 | 297.73 | 281.78 | 9.34 |
-| 100 | HRCCNE | 10 | 288.38 | 261.55 | 307.95 | 281.59 | 12.99 |
-| 100 | HRCWSE | 10 | 287.64 | 253.33 | 357.44 | 283.77 | 27.22 |
-| 100 | HRCCSE | 10 | 275.16 | 263.90 | 312.60 | 286.55 | 14.44 |
-| 100 | HRCWSS | 10 | 303.62 | 260.10 | 291.29 | 275.32 | 11.01 |
-| 100 | HRCCSS | 10 | 260.81 | 270.48 | 296.78 | 285.69 | 9.29 |
-| 100 | HRCWSW | 10 | 262.03 | 255.69 | 290.82 | 273.39 | 9.92 |
-| 100 | HRCCSW | 10 | 265.69 | 269.87 | 354.57 | 295.92 | 25.77 |
-| 100 | HRCWNW | 10 | 258.63 | 256.98 | 302.84 | 281.62 | 15.38 |
-| 100 | HRCCNW | 10 | 305.02 | 262.71 | 313.79 | 292.77 | 15.67 |
-| 250 | VRCWEE | 10 | 282.33 | 255.00 | 311.82 | 283.66 | 19.95 |
-| 250 | VRCCEE | 10 | 270.30 | 261.20 | 315.21 | 288.09 | 14.06 |
-| 250 | VRCWSE | 10 | 269.61 | 265.77 | 292.67 | 281.32 | 8.55 |
-| 250 | VRCCSE | 10 | 275.78 | 249.82 | 304.08 | 276.70 | 15.58 |
-| 250 | VRCWSW | 10 | 270.26 | 271.27 | 317.27 | 288.83 | 13.74 |
-| 250 | VRCCSW | 10 | 254.66 | 267.83 | 307.37 | 281.51 | 13.32 |
-| 250 | VRCWWW | 10 | 282.66 | 269.80 | 306.77 | 285.06 | 11.12 |
-| 250 | VRCCWW | 10 | 301.91 | 253.44 | 305.16 | 282.13 | 15.45 |
-| 250 | VRCWNW | 10 | 277.24 | 267.40 | 310.03 | 284.60 | 12.93 |
-| 250 | VRCCNW | 10 | 276.99 | 248.16 | 315.51 | 278.76 | 17.70 |
-| 250 | VRCWNE | 10 | 267.04 | 260.01 | 325.99 | 282.51 | 18.27 |
-| 250 | VRCCNE | 10 | 266.23 | 271.17 | 320.03 | 283.83 | 13.95 |
-| 250 | HRCWNN | 10 | 293.64 | 272.46 | 327.14 | 289.40 | 15.50 |
-| 250 | HRCCNN | 10 | 271.06 | 252.69 | 320.39 | 279.41 | 20.27 |
-| 250 | HRCWNE | 10 | 263.62 | 264.57 | 323.24 | 286.60 | 15.16 |
-| 250 | HRCCNE | 10 | 259.55 | 265.98 | 305.12 | 280.38 | 13.31 |
-| 250 | HRCWSE | 10 | 306.60 | 256.62 | 278.91 | 270.69 | 6.95 |
-| 250 | HRCCSE | 10 | 270.00 | 267.69 | 304.59 | 289.99 | 12.04 |
-| 250 | HRCWSS | 10 | 292.37 | 253.51 | 317.38 | 283.20 | 19.71 |
-| 250 | HRCCSS | 10 | 269.11 | 257.93 | 316.65 | 288.77 | 15.21 |
-| 250 | HRCWSW | 10 | 278.16 | 264.73 | 309.62 | 286.35 | 14.02 |
-| 250 | HRCCSW | 10 | 272.22 | 267.98 | 316.63 | 289.96 | 14.92 |
-| 250 | HRCWNW | 10 | 262.69 | 262.44 | 283.11 | 271.70 | 6.12 |
-| 250 | HRCCNW | 10 | 270.87 | 269.70 | 316.49 | 291.07 | 14.25 |
-| 500 | VRCWEE | 10 | 272.89 | 268.77 | 333.39 | 290.48 | 16.80 |
-| 500 | VRCCEE | 10 | 266.18 | 254.23 | 303.17 | 280.22 | 16.49 |
-| 500 | VRCWSE | 10 | 267.63 | 270.67 | 300.65 | 285.30 | 11.04 |
-| 500 | VRCCSE | 10 | 280.61 | 259.29 | 307.46 | 283.07 | 15.29 |
-| 500 | VRCWSW | 10 | 268.04 | 258.98 | 322.71 | 286.12 | 18.53 |
-| 500 | VRCCSW | 10 | 264.06 | 270.30 | 311.39 | 288.01 | 15.38 |
-| 500 | VRCWWW | 10 | 288.24 | 259.57 | 320.30 | 291.58 | 19.01 |
-| 500 | VRCCWW | 10 | 256.36 | 254.16 | 299.56 | 283.22 | 13.31 |
-| 500 | VRCWNW | 10 | 279.78 | 265.83 | 301.88 | 284.18 | 11.54 |
-| 500 | VRCCNW | 10 | 270.96 | 247.23 | 309.09 | 277.09 | 19.32 |
-| 500 | VRCWNE | 10 | 272.55 | 251.69 | 923.34 | 397.14 | 234.38 |
-| 500 | VRCCNE | 10 | 860.76 | 383.03 | 969.93 | 543.81 | 191.75 |
-| 500 | HRCWNN | 10 | 758.55 | 742.82 | 912.24 | 841.11 | 61.38 |
-| 500 | HRCCNN | 10 | 859.47 | 816.85 | 967.53 | 891.71 | 51.18 |
-| 500 | HRCWNE | 10 | 796.57 | 258.17 | 836.39 | 382.50 | 221.34 |
-| 500 | HRCCNE | 10 | 284.13 | 254.14 | 329.70 | 285.09 | 20.51 |
-| 500 | HRCWSE | 10 | 257.21 | 266.49 | 312.27 | 287.60 | 12.80 |
-| 500 | HRCCSE | 10 | 292.24 | 270.73 | 327.34 | 289.03 | 15.90 |
-| 500 | HRCWSS | 10 | 284.75 | 261.52 | 309.48 | 286.42 | 13.27 |
-| 500 | HRCCSS | 10 | 279.70 | 268.34 | 310.61 | 290.12 | 13.72 |
-| 500 | HRCWSW | 10 | 285.72 | 266.16 | 979.18 | 576.33 | 301.32 |
-| 500 | HRCCSW | 10 | 842.34 | 833.10 | 932.89 | 879.91 | 32.31 |
-| 500 | HRCWNW | 10 | 843.09 | 778.38 | 914.18 | 828.70 | 39.54 |
-| 500 | HRCCNW | 10 | 847.79 | 685.77 | 954.37 | 869.40 | 76.48 |
-| 750 | VRCWEE | 10 | 851.62 | 800.94 | 1096.32 | 922.56 | 92.37 |
-| 750 | VRCCEE | 10 | 861.38 | 766.07 | 1184.92 | 922.23 | 111.75 |
-| 750 | VRCWSE | 10 | 1077.88 | 729.23 | 946.60 | 882.03 | 57.78 |
-| 750 | VRCCSE | 10 | 797.68 | 818.83 | 939.41 | 862.93 | 36.97 |
-| 750 | VRCWSW | 10 | 865.19 | 788.34 | 927.82 | 858.95 | 44.66 |
-| 750 | VRCCSW | 10 | 800.28 | 767.44 | 930.59 | 866.04 | 43.23 |
-| 750 | VRCWWW | 10 | 839.21 | 400.25 | 988.95 | 740.91 | 205.86 |
-| 750 | VRCCWW | 10 | 532.12 | 507.19 | 960.58 | 828.62 | 155.20 |
-| 750 | VRCWNW | 10 | 762.79 | 822.32 | 1091.41 | 920.54 | 74.56 |
-| 750 | VRCCNW | 10 | 866.66 | 888.53 | 1063.88 | 989.64 | 54.49 |
-| 750 | VRCWNE | 10 | 971.93 | 682.10 | 1045.61 | 836.70 | 120.06 |
-| 750 | VRCCNE | 10 | 678.06 | 693.90 | 763.79 | 725.30 | 19.43 |
-| 750 | HRCWNN | 10 | 688.66 | 691.38 | 821.58 | 755.75 | 43.35 |
-| 750 | HRCCNN | 10 | 646.03 | 642.96 | 858.14 | 734.18 | 55.33 |
-| 750 | HRCWNE | 10 | 623.48 | 713.46 | 816.23 | 753.45 | 33.59 |
-| 750 | HRCCNE | 10 | 775.59 | 701.88 | 790.91 | 741.87 | 32.61 |
-| 750 | HRCWSE | 10 | 773.52 | 646.68 | 809.66 | 718.91 | 45.18 |
-| 750 | HRCCSE | 10 | 710.76 | 661.11 | 864.01 | 760.80 | 59.18 |
-| 750 | HRCWSS | 10 | 746.97 | 667.09 | 797.33 | 727.73 | 39.93 |
-| 750 | HRCCSS | 10 | 710.89 | 578.98 | 811.38 | 744.08 | 66.89 |
-| 750 | HRCWSW | 10 | 641.41 | 664.96 | 760.01 | 722.32 | 26.59 |
-| 750 | HRCCSW | 10 | 749.75 | 720.34 | 802.97 | 773.81 | 26.37 |
-| 750 | HRCWNW | 10 | 734.02 | 722.05 | 837.74 | 789.92 | 31.28 |
-| 750 | HRCCNW | 10 | 731.18 | 693.26 | 843.82 | 768.81 | 51.03 |
-| 1000 | VRCWEE | 10 | 684.88 | 639.10 | 782.50 | 709.48 | 43.27 |
-| 1000 | VRCCEE | 10 | 714.37 | 661.34 | 817.04 | 746.61 | 48.63 |
-| 1000 | VRCWSE | 10 | 743.13 | 699.57 | 806.13 | 743.53 | 31.26 |
-| 1000 | VRCCSE | 10 | 697.46 | 597.51 | 844.18 | 714.67 | 75.17 |
-| 1000 | VRCWSW | 10 | 717.00 | 267.65 | 392.29 | 293.70 | 34.31 |
-| 1000 | VRCCSW | 10 | 272.65 | 252.97 | 297.10 | 273.88 | 14.25 |
-| 1000 | VRCWWW | 10 | 265.14 | 267.92 | 325.54 | 292.95 | 20.62 |
-| 1000 | VRCCWW | 10 | 272.11 | 262.02 | 300.38 | 278.72 | 12.05 |
-| 1000 | VRCWNW | 10 | 273.50 | 256.42 | 763.24 | 368.12 | 177.15 |
-| 1000 | VRCCNW | 10 | 742.17 | 673.21 | 792.70 | 747.28 | 35.85 |
-| 1000 | VRCWNE | 10 | 728.28 | 627.36 | 803.94 | 736.58 | 51.45 |
-| 1000 | VRCCNE | 10 | 720.34 | 646.91 | 872.19 | 751.21 | 58.98 |
-| 1000 | HRCWNN | 10 | 650.00 | 628.90 | 794.84 | 734.58 | 45.64 |
-| 1000 | HRCCNN | 10 | 730.52 | 624.57 | 760.49 | 695.29 | 33.36 |
-| 1000 | HRCWNE | 10 | 695.02 | 657.59 | 794.54 | 726.68 | 38.77 |
-| 1000 | HRCCNE | 10 | 763.04 | 649.12 | 792.65 | 728.63 | 46.28 |
-| 1000 | HRCWSE | 10 | 730.08 | 635.36 | 834.70 | 742.09 | 55.91 |
-| 1000 | HRCCSE | 10 | 711.17 | 749.19 | 855.50 | 788.37 | 35.40 |
-| 1000 | HRCWSS | 10 | 739.45 | 677.30 | 974.30 | 788.06 | 78.75 |
-| 1000 | HRCCSS | 10 | 712.94 | 694.83 | 823.22 | 759.96 | 42.37 |
-| 1000 | HRCWSW | 10 | 779.34 | 700.46 | 811.44 | 759.28 | 38.49 |
-| 1000 | HRCCSW | 10 | 766.07 | 748.33 | 842.36 | 781.57 | 28.22 |
-| 1000 | HRCWNW | 10 | 678.49 | 701.62 | 827.46 | 763.17 | 44.64 |
-| 1000 | HRCCNW | 10 | 766.11 | 744.26 | 815.50 | 771.47 | 26.50 |
-
-</details>
-
-### Dataset B: In-Browser Client WebAssembly Sandbox (Firefox 156 / Mono WASM)
-
-To evaluate compilation directly inside the browser client environment, the identical synthetic branching tree ($b=3$) was compiled natively via `runScalingTest()` inside Mozilla Firefox 156 on Windows (20 logical threads) under Mono / .NET 10.0.12 WebAssembly:
+### In-Browser Client WebAssembly Scaling (Firefox 156 / Mono WASM)
 
 | Scale (Nodes) | Cold Latency (ms) | Regular Operator Avg (ms) | Adversarial Search Max (ms) | In-Browser Execution Profile |
 |:---:|:---:|:---:|:---:|:---|
@@ -674,7 +482,7 @@ To evaluate compilation directly inside the browser client environment, the iden
 | **1000** | 977.00 | ~1,008.60 | 1,035.90 (`HRCCNW`) | Bounded ~1 s execution across all operators |
 
 <details>
-<summary><b>View Dataset B Detailed Operator Breakdown (Firefox 156 WebAssembly)</b></summary>
+<summary><b>View Detailed Operator Breakdown (Firefox 156 WebAssembly)</b></summary>
 
 | Scale (Nodes) | Operator | Warm Runs | Cold Latency (ms) | Warm Min (ms) | Warm Max (ms) | Warm Avg (ms) | Warm SD (ms) |
 |---------------|----------|-----------|-------------------|---------------|---------------|---------------|--------------|
@@ -851,40 +659,39 @@ To evaluate compilation directly inside the browser client environment, the iden
 
 ### Factor Analysis: Computational Regimes & The 500-Node Boundary Pathology
 
-The coexistence of Dataset A (Host RyuJIT: ~34–654 ms) and Dataset B (Browser WebAssembly: ~105–1,035 ms with 500-node spikes) demonstrates that **spatial compilation cost is co-determined by three factors**: (1) structural program topology, (2) sequence operator traversal geometry, and (3) runtime execution target.
+The empirical scaling profile in client-side WebAssembly demonstrates that **spatial compilation cost is co-determined by two primary factors**: (1) structural program topology and (2) sequence operator traversal geometry (specifically the boundary search space required to resolve spatial collisions).
 
-1. **Host Native Vectorization vs. Browser Stack Sandbox**:
-   - In Dataset A, native RyuJIT hardware SIMD instructions accelerate integer lattice coordinate occupancy checks to sub-millisecond costs, keeping execution bounded between ~34 ms and ~654 ms across all 1,000 nodes.
-   - In Dataset B, executing within the single-threaded Mono WebAssembly sandbox inside Mozilla Firefox introduces a higher baseline dispatch cost (~107 ms at 10 nodes, ~980 ms at 250 nodes).
+1. **Predictable Scaling Across Regular Expansion**:
+   Across regular operator classes, compilation latency scales predictably from **~107 ms at 10 nodes** up to **~1,009 ms at 1,000 nodes**, remaining bounded around ~1 second across 50, 100, 250, 750, and 1,000 nodes. This demonstrates the algorithmic throughput of single-pass integer coordinate quantization without iterative continuous solver relaxation.
 
 2. **The 500-Node Adversarial Boundary-Search Phenomenon**:
    - At 10, 50, 100, 250, 750, and 1,000 nodes, both regular and directional operators remain bounded around ~1 second in WebAssembly.
    - However, at 500 nodes under branching topology ($b=3$), 15 specific sequence operators (`VRCWNW`, `VRCWNE`, `HRCWNN`, `HRCWSW`, etc.) encounter an **adversarial geometric confinement**: their directional growth front points inwards toward pre-allocated sibling clusters.
-   - In native .NET (Dataset A), this conflict resolution loop completes in ~850 ms. Under Mono WebAssembly (Dataset B), evaluating the exhaustive perimeter collision scans in the unoptimized stack machine takes ~5,100–5,260 ms.
-   - Once the synthetic program expands to 750 and 1,000 nodes, the expansion front opens up into surrounding lattice territory, returning all 24 operators to the ~950–1,035 ms range.
+   - Evaluating exhaustive perimeter collision scans within the client WebAssembly stack machine under this inward confinement incurs a sharp jump to **~5,100–5,260 ms**.
+   - Once the synthetic program expands to 750 and 1,000 nodes, the expansion front opens up into surrounding lattice territory, returning all 24 operators to the ~950–1,035 ms baseline.
 
 3. **Implications for Computational Spatial Design**:
    Rather than treating the 5-second 500-node measurements as an anomaly, this reveals that spatial compilers have identifiable **computational regimes**:
-   $$\text{Compilation Latency} = f(\text{Graph Topology}, \text{Operator Traversal Path}, \text{Target Runtime})$$
+   $$\text{Compilation Latency} = f(\text{Graph Topology}, \text{Operator Traversal Path}, \text{Boundary Collision Space})$$
    Compilation latency is governed by the geometric boundary search space needed to resolve spatial conflicts, rather than an abstract asymptotic node counter $N$.
 
 ---
 
 ## 5. Cold vs. Warm Invocation Profile
 
-To assess practical usability and first-interaction latency ("does HYWE feel slow upon first interaction?"), the benchmark logs un-warmed first invocations (`Cold Latency`) against subsequent steady-state iterations:
+To assess practical usability and first-interaction latency ("does HYWE feel slow upon first interaction?"), the benchmark logs un-warmed first invocations (`Cold Latency`) against subsequent steady-state iterations directly within the Firefox WebAssembly sandbox:
 
 | Archetype / Scale | Cold Latency (ms) | Warm Avg Latency (ms) | Cold / Warm Ratio | Startup Overhead Profile |
 |:---|:---:|:---:|:---:|:---|
 | **Deep-Spine** (7 nodes) | 78.21 | 78.38 | **0.998×** | Negligible cold overhead (~0.998×) |
 | **Radial-Star** (7 nodes) | 79.21 | 79.06 | **1.002×** | Stabilized startup (~1.002×) |
 | **CIF-10** (10 nodes) | 169.54 | 180.26 | **0.941×** | Fast initialization ratio (~0.941×) |
-| **Scaling 10-Node** | 26.57 | 33.99 | **0.782×** | Negligible cold overhead (~0.782×) |
-| **Scaling 100-Node** | 276.34 | 281.19 | **0.983×** | Near-identical warm ratio (~0.983×) |
-| **Scaling 500-Node** | 436.65 | 437.42 | **0.998×** | Identical steady-state timing (~0.998×) |
-| **Scaling 1,000-Node** | 648.05 | 654.00 | **0.991×** | Bounded cold startup (~0.991×) |
+| **Scaling 10-Node** | 105.00 | 107.40 | **0.978×** | Negligible cold overhead (~0.978×) |
+| **Scaling 100-Node** | 948.00 | 977.20 | **0.970×** | Near-identical warm ratio (~0.970×) |
+| **Scaling 500-Node (Reg)** | 977.00 | 1,006.50 | **0.971×** | Identical steady-state timing (~0.971×) |
+| **Scaling 1,000-Node** | 977.00 | 1,008.60 | **0.969×** | Bounded cold startup (~0.969×) |
 
-**Observation**: Under .NET 10 WebAssembly, initial invocations exhibit virtually identical performance to warm steady-state execution (Cold/Warm ratio ~0.94–1.00× across tested archetypes and scales). No substantial cold-start overhead was observed in the measured compilation pipeline under the specified WebAssembly runtime.
+**Observation**: Under Firefox WebAssembly (Mono / .NET 10), initial invocations exhibit virtually identical performance to warm steady-state execution (Cold/Warm ratio ~0.94–1.00× across tested archetypes and scales). No substantial cold-start overhead was observed in the measured compilation pipeline under the specified WebAssembly runtime.
 
 ---
 
@@ -940,7 +747,7 @@ $$T_{\text{interactive}} = T_{\text{compilation}} + T_{\text{serialization}} + T
 
 ## 7. Interpretation & Research Scope
 
-The benchmark demonstrates that HYWE's compilation cost is not proportional to architectural node count alone. Canonical topology affects initial computational cost substantially, while larger node counts exhibit bounded latency within approximately 650 ms up to 1,000 nodes. Across canonical configurations, repeated executions preserve both state validity and topology signatures, demonstrating deterministic compilation under the tested runtime conditions.
+The benchmark demonstrates that HYWE's compilation cost is not proportional to architectural node count alone. Canonical topology affects initial computational cost substantially, while larger node counts exhibit bounded latency within approximately 1,000 ms up to 1,000 nodes under regular operators. Across canonical configurations, repeated executions preserve both state validity and topology signatures, demonstrating deterministic compilation under the tested runtime conditions.
 
 ### Architectural Perspective: Absorbing Complexity
 Rather than attempting to eliminate spatial complexity, HYWE makes complexity computationally absorbable. Designers interact with high-level programmatic hierarchies; the underlying lattice compiler absorbs the combinatorial burden of spatial resolution, maintaining bounded compilation latency and deterministic spatial resolution without leaking algorithmic complexity into the user interaction model.
@@ -957,7 +764,7 @@ To maintain empirical rigor, HYWE anchors its performance claims—such as *"top
 | :--- | :--- | :--- | :--- |
 | **Topological Stability** | Invariant graph integrity across rapid programmatic edits. Formally: (1) Zero cell collisions ($\forall i \neq j, C_i \cap C_j = \emptyset$), (2) valid planar polygon winding without self-intersection ($W = \text{CCW}$), and (3) invariant adjacency matrix isomorphism ($\mathcal{G}_{\text{adj}}^{(t_1)} \cong \mathcal{G}_{\text{adj}}^{(t_2)}$). | Percentage of malformed polygons, overlapping room cells, or broken nesting parent-child relations across test suite. | **100.0% Valid** (0 cell collisions, 0 polygon self-intersections observed across 720 benchmark runs). |
 | **Complete Repeatability** | Identical bit-level outputs across repeated compilations of identical inputs under the tested runtime environment: $\text{Hash}(F(P, Q)) = \text{const}$. | State Hash Divergence Rate: $D = \frac{N_{\text{divergent}}}{N_{\text{total}}} \times 100\%$. | **0.00% Divergence** (720/720 evaluations produced identical signature hashes across repeated runs). |
-| **Reliable Computational Throughput** | Bounded sub-second compilation latency executing within the human perception threshold of interactivity (<250 ms for typical schematic models), strictly decoupled from UI rendering. | Wall-clock execution time of core compilation pipeline (`runCompilation`) across varying node counts and tree depths. | **78.4 ms** (Deep-Spine, 7 nodes)<br>**79.1 ms** (Radial-Star, 7 nodes)<br>**180.3 ms** (CIF-10, 10 nodes)<br>**~654 ms** (Synthetic stress, 1,000 nodes). |
+| **Reliable Computational Throughput** | Bounded sub-second compilation latency executing within the human perception threshold of interactivity (<250 ms for typical schematic models), strictly decoupled from UI rendering. | Wall-clock execution time of core compilation pipeline (`runCompilation`) across varying node counts and tree depths. | **78.4 ms** (Deep-Spine, 7 nodes)<br>**79.1 ms** (Radial-Star, 7 nodes)<br>**180.3 ms** (CIF-10, 10 nodes)<br>**~1,009 ms** (Synthetic stress, 1,000 nodes). |
 
 ### 2. Comparative Paradigm Analysis: Discrete Integer Compiler vs. Continuous Solvers
 
