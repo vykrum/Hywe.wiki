@@ -717,9 +717,6 @@ To contextualize HYWE's computational performance against standard geometric sol
 | **Runtime Scaling Behavior** | Superlinear / quadratic: $O(K \cdot N^2)$ where $K$ is damping iterations | Exponential / heuristic: $O(G \cdot P \cdot N)$ where $G$ is generations, $P$ is population | Bounded sub-second: $O(N \log N)$ with front-loaded domain establishment |
 | **Floating-Point Coordinate Drift** | Prone to continuous accumulation of rounding error and boundary jitter | Inherent continuous variance across optimization runs | **Zero drift** (all lattice operations execute strictly via integer arithmetic) |
 | **Determinism & Repeatability** | Weak: dependent on initial random seeds, frame-rate timing, and solver step delta | Weak: stochastic operators produce non-identical solutions on identical inputs | **Absolute**: 100.0% bit-exact reproducible (0.00% hash divergence) |
-<<<<<<< Updated upstream
-| **Failure Modes** | Self-entanglement, spring inversions, local-minima stagnation | Premature convergence, constraint violations, unviable layout phenotypes | None observed: collisions are mathematically precluded by discrete occupancy sets |
-=======
 | **Failure Modes** | Self-entanglement, spring inversions, local-minima stagnation | Premature convergence, constraint violations, unviable layout phenotypes | None observed: collisions are mathematically precluded by discrete occupancy sets |
 
 
@@ -929,4 +926,3 @@ Algorithmic scaling latency metrics from 10 to 1,000 architectural nodes under b
 </table>
 
 </div>
->>>>>>> Stashed changes
