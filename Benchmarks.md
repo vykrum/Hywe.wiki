@@ -735,11 +735,19 @@ To evaluate this empirically, the suite applies an atomic syntactic perturbation
 **Empirical Finding**: Across all tested archetypes and sequence operators, an incremental area perturbation yields **$\Delta \text{Edges} = 0$** and a coordinate difference of exactly **$1 \text{ Hexel}$**. Spatial growth expands predictably along the active boundary front without causing topological churning or cascading reconfiguration across the floorplate.
 
 ### 2. Combinatorial Multi-Container Growth
+Benchmarking simultaneous multi-container permutations ($N_{\text{containers}} \times 24 \text{ operators}$).
 
-To evaluate compilation across multi-container architectural programs (e.g. multi-story floorplates, distinct institutional departments, or zoned wings), the engine compiles simultaneous multi-container permutations ($N_{\text{containers}} \times 20 \text{ nodes per container}$):
+#### Benchmark Protocol & Execution Environment
+- **Runtime**: WebAssembly (Mono / .NET 10.0.12)
+- **Architecture**: Wasm
+- **Build Configuration**: Release
+- **Client / Browser Engine**: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0 (20 logical threads)
+- **Timing Scope**: Core layout engine compilation (`runCompilation`), excluding DOM manipulation, SVG formatting, and WebGPU rendering.
+- **Warm-up Policy**: 2 warm-up cycles executed prior to steady-state measurement (reducing the influence of JIT/WASM compilation and static dispatch latency).
+- **Memory Isolation**: Forced generation garbage collection (`GC.Collect()`) executed between operator batches.
 
 | Containers | Total Nodes | Warm Runs | Avg Latency (ms) | Max Latency (ms) | SD (ms) | Scaling Profile |
-|:---:|:---:|:---:|:---:|:---:|:---|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---|
 | **1** | 20 | 10 | 255.00 | 261.00 | 2.79 | Sub-300 ms baseline compilation |
 | **2** | 40 | 10 | 443.10 | 450.00 | 3.99 | Sub-500 ms dual-container floorplate |
 | **5** | 100 | 10 | 993.00 | 1,010.00 | 9.76 | Bounded ~1 s multi-department layout |
