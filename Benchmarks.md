@@ -5,7 +5,7 @@ The core technical proposition of **HYWE** is not merely whether WebAssembly can
 
 > **How does computational cost scale as a function of spatial topology, and how effectively does the compiler absorb geometric and structural complexity while enabling interactive design space exploration?**
 
-In HYWE's architecture, the designer interacts exclusively with an abstract, high-level programmatic intent (a hierarchical node tree and relational rules). The underlying combinatorial complexity of discrete spatial synthesis—integer lattice coordinate quantization, synchronous multi-cluster growth, site boundary confinement, collision avoidance, and adjacency emergence—is absorbed entirely by the compiler within an approximately one-second execution budget (strictly decoupled from browser DOM mutation and WebGPU rendering passes).
+In HYWE's architecture, the designer interacts exclusively with an abstract, high-level programmatic intent (a hierarchical node tree and relational rules). The underlying combinatorial complexity of discrete spatial synthesis—integer lattice coordinate quantization, synchronous multi-cluster growth, site boundary confinement, collision avoidance, and adjacency emergence—is absorbed entirely by the compiler, supporting interactive design-space exploration at the core compilation layer, with regular operators remaining approximately within a 1-second budget through 1,000 synthetic nodes (strictly decoupled from browser DOM mutation and WebGPU rendering passes).
 
 ---
 
@@ -135,9 +135,9 @@ graph LR
 
 ---
 
-## 1. Topological Complexity & Operator Invariance
+## 1. Runtime Influence of Topology and Sequence Operator Traversal
 
-When evaluating the 24 canonical sequence operators across topological presets in Firefox WebAssembly, the empirical data reveals consistent execution profiles:
+Topology and operator traversal both influence runtime; regular operators exhibit low variance, while boundary-search operators can produce substantially higher costs. When evaluating the 24 canonical sequence operators across topological presets in Firefox WebAssembly, the empirical data reveals two distinct execution behaviors:
 
 ```mermaid
 xychart-beta
@@ -251,7 +251,7 @@ HYWE is designed as a **deterministic spatial compiler**, fundamentally distinct
 ### Empirical Conformance Findings
 - **State Validity**: **100.0%** (720 / 720 valid states without collision or clipping crashes).
 - **Signature Invariance**: **100.0%** exact match across repeated runs.
-- **Arithmetic Stability**: Integer lattice closure completely eliminates IEEE-754 floating-point rounding drift across diverse WASM runtimes.
+- **Arithmetic Stability**: Integer lattice operations avoid floating-point rounding drift within the coordinate geometry used by the tested implementation.
 
 <details>
 <summary><b>View .NET 10 Repeatability Benchmark Data</b></summary>
@@ -750,7 +750,7 @@ $$T_{\text{interactive}} = T_{\text{compilation}} + T_{\text{serialization}} + T
 The benchmark demonstrates that HYWE's compilation cost is not proportional to architectural node count alone. Canonical topology affects initial computational cost substantially, while larger node counts exhibit bounded latency within approximately 1,000 ms up to 1,000 nodes under regular operators. Across canonical configurations, repeated executions preserve both state validity and topology signatures, demonstrating deterministic compilation under the tested runtime conditions.
 
 ### Architectural Perspective: Absorbing Complexity
-Rather than attempting to eliminate spatial complexity, HYWE makes complexity computationally absorbable. Designers interact with high-level programmatic hierarchies; the underlying lattice compiler absorbs the combinatorial burden of spatial resolution, maintaining bounded compilation latency and deterministic spatial resolution without leaking algorithmic complexity into the user interaction model.
+Rather than attempting to eliminate spatial complexity, HYWE makes complexity computationally absorbable. Designers interact with high-level programmatic hierarchies; the underlying lattice compiler absorbs the combinatorial burden of spatial resolution, supporting interactive design-space exploration at the core compilation layer, with regular operators remaining approximately within a 1-second budget through 1,000 synthetic nodes (strictly decoupled from browser DOM mutation and WebGPU rendering passes).
 
 ---
 
@@ -779,8 +779,8 @@ To contextualize HYWE's computational performance against standard geometric sol
 | **Solving Paradigm** | Iterative numerical integration (Runge-Kutta / Verlet damping) | Heuristic population search through fitness landscapes | Single-pass semantic lowering from AST to integer lattice |
 | **Runtime for Realistic 10-to-15 Room Program** | **2,000 – 15,000 ms** (indicative literature baseline; requires hundreds of damping iterations to stabilize) | **15,000 – 120,000 ms** (indicative literature baseline; evaluates 30–50 generations of candidate layouts) | **180.3 ms** (measured CIF-10 preset under Firefox WASM: AST parsing, lattice quantization, cluster expansion, Goxel boundary resolution) |
 | **Runtime Scaling Behavior** | Superlinear (damping iterations scale with entity and collision interactions) | Heuristic / generational (evaluates dozens of generations across candidate populations) | Bounded latency over the tested synthetic range (below 1 s up to 1,000 nodes; formal asymptotic complexity requires separate derivation) |
-| **Floating-Point Coordinate Drift** | Prone to continuous accumulation of rounding error and boundary jitter | Inherent continuous variance across optimization runs | **Zero drift** (all lattice operations execute strictly via integer arithmetic) |
-| **Determinism & Repeatability** | Weak: dependent on initial random seeds, frame-rate timing, and solver step delta | Weak: stochastic operators produce non-identical solutions on identical inputs | **Absolute**: 100.0% bit-exact reproducible (0.00% hash divergence under tested environment) |
+| **Floating-Point Coordinate Drift** | Prone to continuous accumulation of rounding error and boundary jitter | Inherent continuous variance across optimization runs | **Zero drift** (avoids floating-point rounding drift within the integer lattice operations used by the tested implementation) |
+| **Determinism & Repeatability** | Weak: dependent on initial random seeds, frame-rate timing, and solver step delta | Weak: stochastic operators produce non-identical solutions on identical inputs | **100.0% bit-exact reproducibility under the tested environment** (0.00% hash divergence across 720 benchmark evaluations) |
 | **Failure Modes** | Self-entanglement, spring inversions, local-minima stagnation | Premature convergence, constraint violations, unviable layout phenotypes | None observed: zero collisions or topology violations observed across 720 benchmark evaluations under the discrete integer occupancy model |
 
 ---
