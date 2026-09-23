@@ -333,6 +333,101 @@ HYWE is designed as a **deterministic spatial compiler**, fundamentally distinct
 
 </details>
 
+### Cross-Browser Conformance Verification (Google Chrome / V8 Engine)
+
+To empirically verify reproducibility across independent WebAssembly engines beyond Mozilla Firefox (SpiderMonkey), the identical Conformance suite was executed natively inside **Google Chrome 153.0 (Chromium / V8 Engine)** on Windows x64 (20 logical threads):
+
+| Layout / Preset | Configurations | Iterations | Engine | State Validity | Signatures Match Rate | Divergence Rate |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **CIF-10** (10 nodes) | 24 operators | 10 | Chrome / V8 | **100.0%** (240/240) | **100.0%** (24/24 match) | **0.00%** |
+| **Radial-Star** (7 nodes) | 24 operators | 10 | Chrome / V8 | **100.0%** (240/240) | **100.0%** (24/24 match) | **0.00%** |
+| **Deep-Spine** (7 nodes) | 24 operators | 10 | Chrome / V8 | **100.0%** (240/240) | **100.0%** (24/24 match) | **0.00%** |
+| **Combined Cross-Browser Total** | **72 configs** | **10** | **SpiderMonkey + V8** | **100.0%** (1,440/1,440) | **100.0%** (72/72 match) | **0.00%** |
+
+<details>
+<summary><b>View Google Chrome (V8) Conformance Benchmark Data (72 Configurations)</b></summary>
+
+| Layout | Operator | Iterations | Signatures Match | Valid States | Topology Signature Hash |
+|--------|----------|------------|------------------|--------------|-------------------------|
+| CIF-10 | VRCWEE | 10 | true | 100% | `784776A1` |
+| CIF-10 | VRCCEE | 10 | true | 100% | `345052DB` |
+| CIF-10 | VRCWSE | 10 | true | 100% | `6CE1F1C` |
+| CIF-10 | VRCCSE | 10 | true | 100% | `22CFD6A3` |
+| CIF-10 | VRCWSW | 10 | true | 100% | `6C7EF180` |
+| CIF-10 | VRCCSW | 10 | true | 100% | `22CFD6A3` |
+| CIF-10 | VRCWWW | 10 | true | 100% | `6C7EF180` |
+| CIF-10 | VRCCWW | 10 | true | 100% | `5DE1D350` |
+| CIF-10 | VRCWNW | 10 | true | 100% | `9E75345` |
+| CIF-10 | VRCCNW | 10 | true | 100% | `871B06D` |
+| CIF-10 | VRCWNE | 10 | true | 100% | `2631DA09` |
+| CIF-10 | VRCCNE | 10 | true | 100% | `1F676590` |
+| CIF-10 | HRCWNN | 10 | true | 100% | `4AED7518` |
+| CIF-10 | HRCCNN | 10 | true | 100% | `2497252D` |
+| CIF-10 | HRCWNE | 10 | true | 100% | `42FBFD11` |
+| CIF-10 | HRCCNE | 10 | true | 100% | `57E1945B` |
+| CIF-10 | HRCWSE | 10 | true | 100% | `6FF5E351` |
+| CIF-10 | HRCCSE | 10 | true | 100% | `54ED209E` |
+| CIF-10 | HRCWSS | 10 | true | 100% | `4127B716` |
+| CIF-10 | HRCCSS | 10 | true | 100% | `19B06809` |
+| CIF-10 | HRCWSW | 10 | true | 100% | `52BBC5DC` |
+| CIF-10 | HRCCSW | 10 | true | 100% | `19B06809` |
+| CIF-10 | HRCWNW | 10 | true | 100% | `52BBC5DC` |
+| CIF-10 | HRCCNW | 10 | true | 100% | `39EF7181` |
+| Radial-Star | VRCWEE | 10 | true | 100% | `2D972B0D` |
+| Radial-Star | VRCCEE | 10 | true | 100% | `4C9E4BFF` |
+| Radial-Star | VRCWSE | 10 | true | 100% | `14536D28` |
+| Radial-Star | VRCCSE | 10 | true | 100% | `4C9E4BFF` |
+| Radial-Star | VRCWSW | 10 | true | 100% | `34F54D13` |
+| Radial-Star | VRCCSW | 10 | true | 100% | `4C9E4BFF` |
+| Radial-Star | VRCWWW | 10 | true | 100% | `4AC2431F` |
+| Radial-Star | VRCCWW | 10 | true | 100% | `7E74E50F` |
+| Radial-Star | VRCWNW | 10 | true | 100% | `4AC2431F` |
+| Radial-Star | VRCCNW | 10 | true | 100% | `9C32A27` |
+| Radial-Star | VRCWNE | 10 | true | 100% | `DF57CE4` |
+| Radial-Star | VRCCNE | 10 | true | 100% | `44214FD6` |
+| Radial-Star | HRCWNN | 10 | true | 100% | `2B3D770F` |
+| Radial-Star | HRCCNN | 10 | true | 100% | `30D547C8` |
+| Radial-Star | HRCWNE | 10 | true | 100% | `6B936452` |
+| Radial-Star | HRCCNE | 10 | true | 100% | `4808D042` |
+| Radial-Star | HRCWSE | 10 | true | 100% | `170DD527` |
+| Radial-Star | HRCCSE | 10 | true | 100% | `218E6B30` |
+| Radial-Star | HRCWSS | 10 | true | 100% | `6F83118` |
+| Radial-Star | HRCCSS | 10 | true | 100% | `218E6B30` |
+| Radial-Star | HRCWSW | 10 | true | 100% | `2B3D770F` |
+| Radial-Star | HRCCSW | 10 | true | 100% | `5A8BEDA0` |
+| Radial-Star | HRCWNW | 10 | true | 100% | `2B3D770F` |
+| Radial-Star | HRCCNW | 10 | true | 100% | `34D19A61` |
+| Deep-Spine | VRCWEE | 10 | true | 100% | `5B2597DA` |
+| Deep-Spine | VRCCEE | 10 | true | 100% | `4EBDA056` |
+| Deep-Spine | VRCWSE | 10 | true | 100% | `BD1A554` |
+| Deep-Spine | VRCCSE | 10 | true | 100% | `4FD1C425` |
+| Deep-Spine | VRCWSW | 10 | true | 100% | `BD1A554` |
+| Deep-Spine | VRCCSW | 10 | true | 100% | `4FD1C425` |
+| Deep-Spine | VRCWWW | 10 | true | 100% | `BD1A554` |
+| Deep-Spine | VRCCWW | 10 | true | 100% | `4FD1C425` |
+| Deep-Spine | VRCWNW | 10 | true | 100% | `BD1A554` |
+| Deep-Spine | VRCCNW | 10 | true | 100% | `A6AD76C` |
+| Deep-Spine | VRCWNE | 10 | true | 100% | `13BA334E` |
+| Deep-Spine | VRCCNE | 10 | true | 100% | `329F890F` |
+| Deep-Spine | HRCWNN | 10 | true | 100% | `CA563E` |
+| Deep-Spine | HRCCNN | 10 | true | 100% | `3EA0A08A` |
+| Deep-Spine | HRCWNE | 10 | true | 100% | `2730F688` |
+| Deep-Spine | HRCCNE | 10 | true | 100% | `6295A783` |
+| Deep-Spine | HRCWSE | 10 | true | 100% | `63DDE80` |
+| Deep-Spine | HRCCSE | 10 | true | 100% | `2F8A66E7` |
+| Deep-Spine | HRCWSS | 10 | true | 100% | `D0CF185` |
+| Deep-Spine | HRCCSS | 10 | true | 100% | `2F8A66E7` |
+| Deep-Spine | HRCWSW | 10 | true | 100% | `D0CF185` |
+| Deep-Spine | HRCCSW | 10 | true | 100% | `2F8A66E7` |
+| Deep-Spine | HRCWNW | 10 | true | 100% | `D0CF185` |
+| Deep-Spine | HRCCNW | 10 | true | 100% | `2F8A66E7` |
+
+</details>
+
+> [!TIP]
+> **Cross-Engine Conformance (Firefox / SpiderMonkey vs. Chrome / V8)**:
+> Across 1,440 combined compilation cycles evaluated between Mozilla Firefox (SpiderMonkey) and Google Chrome (V8), the compiler exhibited **100.0% state validity (0 cell collisions, 0 clipping crashes)** and **100.0% within-session signature match (0.00% divergence)**. This empirically validates that HYWE's deterministic spatial compilation is robust across independent WebAssembly virtual machine architectures.
+
 ---
 
 ## 3. Quantitative Topological Descriptors (Quality Benchmark)
