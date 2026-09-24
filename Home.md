@@ -10,6 +10,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 - **[HYWE Engine](https://github.com/vykrum/Hywe)** (`repo.hywe.in`) — Computational engine and open-source implementation.
 - **[HYWE Wiki](https://wiki.hywe.in)** (`wiki.hywe.in`) — Technical documentation and research reference.
 - **[HYWE Spatial Dataset](https://data.hywe.in)** (`data.hywe.in`) — Structured spatial configuration dataset.
+- **Community Recognition** — Featured in **[F# Weekly](https://sergeytihon.com/?s=hywe)** ([#18](https://sergeytihon.com/2026/05/03/f-weekly-18-2026/) & [#35](https://sergeytihon.com/2026/08/30/f-weekly-35-2026/)).
 
 ---
 
