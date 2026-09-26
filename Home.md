@@ -61,5 +61,5 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 - [[Research-Questions]] — Core computational questions, including the emergent circulation hypothesis.
 - [[Benchmarks]] — Empirical WebAssembly performance, scaling experiments up to 1,000 nodes, and determinism benchmarks.
 - [[Experiments]] — Canonical topological comparisons and structural variance studies.
-- [[Data-Collection]] — The HYWE Spatial Configuration Dataset, Base34 coordinate compression, and the Hynteract ingestion gate.
+- [[Data-Collection]] — The HYWE Spatial Dataset, Base34 coordinate compression, and the Hynteract ingestion gate.
 - [[Distributed-Analysis]] — Future multi-agent architectural analysis and evaluation networks.

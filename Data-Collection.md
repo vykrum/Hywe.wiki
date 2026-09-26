@@ -1,7 +1,7 @@
 > [!NOTE]
 > **Status:** ACTIVE
 
-**[Access the HYWE Spatial Configuration Dataset on Hugging Face 🔗](https://huggingface.co/datasets/vykrum/hywe-training-data)**
+**[Access the HYWE Spatial Dataset on Hugging Face 🔗](https://huggingface.co/datasets/vykrum/hywe-spatial-dataset)**
 
 HYWE operates a continuous, deterministic data collection workflow supporting the generation of structural architectural spatial configuration datasets. This data is sourced from the **Teach Panel**, HYWE's dedicated spatial data collection interface.
 
@@ -213,7 +213,7 @@ flowchart LR
     A["Teach UI\n(Browser UX Mirror)"] -->|"POST (Enriched Payload)"| B["Hynteract\n(Authoritative Gate)"]
     B -->|"Safety, Format, Bot Checks"| C{"Valid?"}
     C -->|"No (4xx + Error Code)"| A
-    C -->|"Yes (Pull Request)"| D["Hugging Face PR\n(vykrum/hywe-training-data)"]
+    C -->|"Yes (Pull Request)"| D["Hugging Face PR\n(vykrum/hywe-spatial-dataset)"]
     D -->|"Admin Merge"| E["Official Train Split\n& Community Gallery"]
 ```
 
@@ -254,13 +254,13 @@ Failed submissions return structured JSON envelopes displaying exact inline erro
 | `UNAUTHORIZED` | `401` | Invalid or missing API key when required |
 
 ### 5. Pre-Gallery Review (Pull Request Mode)
-Submissions from community contributors do not commit directly to the `main` branch. Instead, they automatically open a **Hugging Face Pull Request (Discussion)** under `vykrum/hywe-training-data`. Once merged by an administrator, the record enters the training split and surfaces in the live Community Gallery.
+Submissions from community contributors do not commit directly to the `main` branch. Instead, they automatically open a **Hugging Face Pull Request (Discussion)** under `vykrum/hywe-spatial-dataset`. Once merged by an administrator, the record enters the training split and surfaces in the live Community Gallery.
 
 ---
 
 ## Current Goal
 
-The data collection pipeline is currently active, but it is focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-training-data)**.
+The data collection pipeline is currently active, but it is focused on *collection*. The goal is to build a robust dataset mapping human preference to deterministic topological outputs. By investigating whether relational programmatic intent, combined with rich descriptors and multi-sequence variations, can yield structured human preference data, HYWE provides a scientifically grounded foundation for future spatial analysis. You can track the progress of this data collection ecosystem on our **[Hugging Face Dataset Card](https://huggingface.co/datasets/vykrum/hywe-spatial-dataset)**.
 
 
 

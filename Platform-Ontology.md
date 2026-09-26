@@ -19,7 +19,7 @@ To eliminate conceptual ambiguity across software, research, and data domains, H
 | **HYWE as Computational Model** | *Deterministic Hygrid Engine* | A hybrid orthogonal-hexagonal discrete integer lattice evaluated through 24 deterministic directional sequence sweeps ($Q_0 \dots Q_{23}$) without probabilistic heuristics. |
 | **HYWE as Syntax** | *HYWE Spatial Syntax* | A compact, tokenized alphanumeric grammar encoding design trees, spatial scales, level sequences, and boundaries into URL-safe, stateless hashes. |
 | **HYWE as Software** | *HYWE Web Environment* | An edge-native, zero-install WebAssembly application built in functional F# (Bolero/Elmish) with WebGPU hardware-accelerated 3D spatial extrusion. |
-| **HYWE as Dataset** | *Spatial Configuration Corpus* | A publicly indexed Hugging Face dataset ([`vykrum/hywe-training-data`](https://huggingface.co/datasets/vykrum/hywe-training-data)) providing structured pairings of architectural intent, relational syntax, and resolved geometries. |
+| **HYWE as Dataset** | *Spatial Configuration Corpus* | A publicly indexed Hugging Face dataset ([`vykrum/hywe-spatial-dataset`](https://huggingface.co/datasets/vykrum/hywe-spatial-dataset)) providing structured pairings of architectural intent, relational syntax, and resolved geometries. |
 | **HYWE as Research Program** | *Computable Spatial Reasoning* | An inquiry exploring whether spatial architectural reasoning can be formally represented, evaluated, and learned as structured relational data. |
 
 ---

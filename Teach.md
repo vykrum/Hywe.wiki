@@ -1,4 +1,4 @@
-The **Teach HYWE** tab empowers designers to contribute architectural spatial explorations directly to the open [HYWE Spatial Configuration Dataset](Data-Collection). By describing their design intent and rationale, contributors help HYWE learn complex hierarchical spatial arrangements.
+The **Teach HYWE** tab empowers designers to contribute architectural spatial explorations directly to the open [HYWE Spatial Dataset](Data-Collection). By describing their design intent and rationale, contributors help HYWE learn complex hierarchical spatial arrangements.
 
 > *"Contribute an architectural exploration to the dataset by describing your design intent. The fields below capture spatial characteristics and rationale from your active workspace, helping HYWE learn complex hierarchical arrangements."*
 
