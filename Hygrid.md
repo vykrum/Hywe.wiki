@@ -1,26 +1,53 @@
 > [!NOTE]
 > **Status:** IMPLEMENTED
-> **Role:** Spatial Substrate
+> **Role:** Spatial Computational Substrate
 
-**Hygrid** is HYWE's discrete spatial substrate: an integer hybrid orthogonal-hexagonal lattice used to represent, transform, and resolve spatial topology before any continuous geometric projection occurs. 
+**Hygrid** is HYWE's **discrete spatial computational substrate**: an abstraction defined around an underlying integer lattice with a structured set of spatial relations and operators, through which architectural programmes can be computationally instantiated as pre-geometric configurations independently of continuous geometric modelling.
 
-It is not the primary research proposition of HYWE, but rather the essential foundation that makes deterministic spatial computation possible.
+> *"The underlying coordinate representation is not proposed as a novel coordinate system. Rather, it is incorporated within Hygrid, a higher-level spatial abstraction developed to support relational architectural compilation."*
+
+---
+
+## Conceptual Hierarchy & Intellectual Framing
+
+Hygrid should not be conflated with an "original coordinate system." Standard hexagonal and orthogonal integer coordinates are established mathematical primitives. Hygrid's contribution lies in the **domain-specific spatial abstraction** that organizes these primitives specifically for architectural spatial compilation:
+
+```mermaid
+graph TD
+    A["<b>Spatial Compiler</b><br/><i>(Main Research Contribution)</i><br/>Maps programme trees / APT into valid configurations on Hygrid"]
+    --> B["<b>Hygrid</b><br/><i>(HYWE Spatial Substrate)</i><br/>Discrete spatial abstraction: operators, occupancy semantics, boundary rules, traversal sequences"]
+    --> C["<b>Coordinate Representation & Lattice</b><br/><i>(Established Primitives)</i><br/>Hexagonal/orthogonal integer lattice, coordinate triples, neighbour offset vectors"]
+```
+
+| Layer | Role | Intellectual Status / Novelty Claim | Implementation |
+| :--- | :--- | :--- | :--- |
+| **Coordinate representation** | Locates cells on the discrete lattice | **Established primitives** (integer indexing, vector offsets) | Integer triples `(x, y, z)` |
+| **Hygrid** | Defines the computational spatial substrate, its operators, and relational semantics | **HYWE-specific formulation** (Architectural substrate) | `Hxl` occupancy tags, 24 anisotropic sequence tables, parity rules (`hxlVld`), containment |
+| **Spatial compiler** | Maps an abstract programme tree (APT) into pre-geometric configurations on Hygrid | **Main research contribution** (Relational spatial synthesis) | Deterministic clustering, collision resolution, tree nesting, boundary fitting |
+
+### What Constitutes Hygrid
+Rather than claiming novelty for integer hexagonal indexing, Hygrid denotes the unified computational environment comprising:
+1. **Spatial units with relational/occupancy semantics**: Explicit tracking of available, reserved, and external states (`Hxl: AV | RV | EX`).
+2. **Orientation & traversal operators**: 24 deterministic sequence operators encoding rotation, handedness, and alignment simultaneously.
+3. **Anisotropic parity validation**: Modular arithmetic rules (`% 2` / `% 4`) enforcing arithmetic closure and discrete connectivity.
+4. **Boundary and containment semantics**: Discrete polygon clipping, void/island exclusion, and hierarchical space nesting (`Nexel`).
+5. **Pre-geometric relational mapping**: Translating abstract architectural relationships (connectivity, flow, grouping) into discrete topological states before any continuous floating-point projection occurs.
 
 ---
 
 ## Why a Hybrid Grid? (Orthogonal + Hexagonal)
 
-Standard coordinate systems force a choice:
-- **Square grids** natively support orthogonal architectural massing but struggle with the topological flexibility required for organic spatial relationships.
-- **Regular hexagonal lattices** natively support organic, 6-way topological flow but are computationally heavy and map poorly to orthogonal architectural boundaries.
+Standard coordinate systems force an architectural compromise:
+- **Square grids** natively support orthogonal architectural massing and boundary alignment, but struggle with the topological flexibility required for multi-directional spatial relationships.
+- **Regular hexagonal lattices** natively support organic, isotropic 6-way topological flow, but are computationally non-orthogonal and map poorly to standard rectilinear architectural footprints and structural grids.
 
-The Hygrid resolves this by acting as a **hybrid**. It enforces six-way adjacency tables on an underlying Cartesian coordinate system. By sacrificing geometric isotropy for arithmetic determinism, it allows HYWE to seamlessly bridge abstract, organic topology and strict orthogonal massing.
+The Hygrid resolves this by acting as an **architectural hybrid**. It enforces six-way adjacency tables on an underlying Cartesian coordinate system. By sacrificing geometric isotropy in favor of arithmetic determinism, it allows HYWE to seamlessly bridge abstract, organic program topology and strict orthogonal architectural boundaries.
 
 ---
 
 ## Technical Architecture and Spatial Characteristics
 
-Hygrid is a purpose-designed **integer hybrid orthogonal-hexagonal lattice** developed specifically for HYWE's spatial synthesis problem. Its primary engineering objective is bit-exact arithmetic closure and deterministic cluster growth, rather than classical geometric isotropy.
+Hygrid is a purpose-designed **integer hybrid orthogonal-hexagonal lattice substrate** developed specifically for HYWE's spatial synthesis problem. Its primary engineering objective is bit-exact arithmetic closure and deterministic cluster growth, rather than classical geometric isotropy.
 
 Its distinct spatial and computational characteristics include:
 - It differs from standard cube, axial, offset, or doubled hexagonal coordinate systems used in games and computational geometry.

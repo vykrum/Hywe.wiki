@@ -16,7 +16,7 @@ To eliminate conceptual ambiguity across software, research, and data domains, H
 | Facet | Formal Designation | Core Function |
 | :--- | :--- | :--- |
 | **HYWE as Method** | *Relational Spatial Topology* | Solves architectural space planning by resolving hierarchy, adjacency, containment, and circulation sequence *before* geometric realization. |
-| **HYWE as Computational Model** | *Deterministic Hygrid Engine* | A hybrid orthogonal-hexagonal discrete integer lattice evaluated through 24 deterministic directional sequence sweeps ($Q_0 \dots Q_{23}$) without probabilistic heuristics. |
+| **HYWE as Computational Model** | *Deterministic Hygrid Substrate* | A discrete spatial computational substrate organizing underlying integer lattice primitives through 24 deterministic directional sequence operators ($Q_0 \dots Q_{23}$) and parity constraints without probabilistic heuristics. |
 | **HYWE as Syntax** | *HYWE Spatial Syntax* | A compact, tokenized alphanumeric grammar encoding design trees, spatial scales, level sequences, and boundaries into URL-safe, stateless hashes. |
 | **HYWE as Software** | *HYWE Web Environment* | An edge-native, zero-install WebAssembly application built in functional F# (Bolero/Elmish) with WebGPU hardware-accelerated 3D spatial extrusion. |
 | **HYWE as Dataset** | *Spatial Configuration Corpus* | A publicly indexed Hugging Face dataset ([`vykrum/hywe-spatial-dataset`](https://huggingface.co/datasets/vykrum/hywe-spatial-dataset)) providing structured pairings of architectural intent, relational syntax, and resolved geometries. |
@@ -92,7 +92,7 @@ The **parser and lexical interpreter** of the HYWE universe. It is responsible f
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-The **atomic unit** of the HYWE universe. It is the first and most basic indivisible building block of spatial discretization, anchoring the system to an underlying orthogonal-hexagonal grid. The Hexel functions primarily as a conceptual and computational spatial unit participating in relational organization and topology generation.
+The **atomic unit** of the Hygrid substrate. It is the indivisible computational unit of spatial discretization, anchoring the system to an underlying integer lattice. The Hexel carries explicit occupancy semantics (`AV`, `RV`, `EX`) and participates in relational organization, traversal sequence resolution, and deterministic topology compilation.
 
 **Data Model:**
 - **Type**: Discriminated Union (`Hxl`)
@@ -100,7 +100,7 @@ The **atomic unit** of the HYWE universe. It is the first and most basic indivis
   - `AV` (Available: `x: int, y: int, z: int`)
   - `RV` (Reserved: `x: int, y: int, z: int`)
   - `EX` (Exposed/External: `x: int, y: int, z: int`)
-- **Invariants**: Hexels resolve to integer coordinate systems (`x,y,z`), with layout logic enforced by 24 predefined `Sqn` (Sequence) operators.
+- **Invariants**: Hexels resolve to integer coordinate triples (`x, y, z`) on the validated lattice, with relational propagation enforced by 24 predefined `Sqn` (Sequence) operators.
 
 #### Coxel
 

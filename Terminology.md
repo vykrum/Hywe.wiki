@@ -7,7 +7,7 @@ This page provides brief definitions for evolving terminology within HYWE.
 
 ## Hygrid
 
-Orthogonal Cartesian coordinates plus hexagonal adjacency, used as the spatial framework for organizational interpretation and topology generation. See [Hygrid Coordinate System](file:///c:/Users/vykru/source/repos/Hywe.wiki/Hygrid.md) for a detailed explanation.
+The discrete spatial computational substrate of HYWE: a higher-level spatial abstraction defined around an underlying integer lattice with relational semantics, occupancy states, directional sequence operators, and parity constraints to instantiate pre-geometric architectural configurations. (Distinct from the raw coordinate representation). See [[Hygrid]] for a detailed explanation.
 
 ---
 
