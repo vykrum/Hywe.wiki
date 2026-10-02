@@ -17,7 +17,7 @@ HYWE classifies its progress across two different dimensions: **Epistemic Status
 | Configuration Generation | Mature |
 | Analysis & Reporting | Active |
 | Deterministic Benchmarking | Active |
-| WebGPU Massing | Experimental |
+| WebGPU Massing | Active |
 | Dataset Pipeline | Active |
 | Structural Logic | Research |
 | Distributed Analysis | Speculative |
@@ -28,7 +28,7 @@ HYWE classifies its progress across two different dimensions: **Epistemic Status
 
 ## What HYWE Currently Is
 
-HYWE is currently an experimental browser-based spatial exploration tool focused on early-stage architectural organization. The system investigates how spatial relationships, hierarchy, adjacency, and topology may be encoded computationally before formal geometry is fully resolved.
+HYWE is a browser-based spatial design environment focused on early-stage architectural organization. The system investigates how spatial relationships, hierarchy, adjacency, and topology may be encoded computationally before formal geometry is fully resolved.
 
 ### Current Areas of Exploration
 - Relational spatial syntax

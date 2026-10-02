@@ -1,4 +1,4 @@
-HYWE is an open-source **computational spatial design environment and experimental research project** where **structured programmatic intent** resolves into **spatial configurations** through **deterministic design computation**.
+HYWE is an open-source **computational spatial design environment and open research project** where **structured programmatic intent** resolves into **spatial configurations** through **deterministic design computation**.
 
 Rather than beginning with fixed geometry or stochastic image generation, HYWE represents architectural intent as hierarchical and relational information, resolves that information onto a discrete integer lattice, generates comparable deterministic configurations, and provides analytical tools to evaluate spatial properties.
 

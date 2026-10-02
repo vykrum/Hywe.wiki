@@ -1,7 +1,7 @@
 > [!NOTE]
 > **Status:** IMPLEMENTED
 
-As an experimental spatial computing engine, HYWE provides a very specific set of mathematical and computational guarantees. It is equally important to understand what the engine does *not* currently guarantee, in order to clearly separate its deterministic topological solver from broader architectural requirements.
+As a spatial computing engine, HYWE provides a very specific set of mathematical and computational guarantees. It is equally important to understand what the engine does *not* currently guarantee, in order to clearly separate its deterministic topological solver from broader architectural requirements.
 
 ---
 

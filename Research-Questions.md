@@ -1,4 +1,4 @@
-HYWE operates primarily as an experimental apparatus to investigate computational architectural design. Rather than just being software that executes a specific workflow, it is designed to explore foundational questions.
+HYWE operates as a computational platform for investigating architectural design. Rather than just being software that executes a specific workflow, it is designed to explore foundational questions.
 
 ## Core Research Questions
 
