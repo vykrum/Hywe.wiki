@@ -1,34 +1,46 @@
-HYWE is a **deterministic spatial logic platform**. You do not draw shapes,instead, you declare *relationships* and the engine computes spatial configurations.
+HYWE is a **deterministic spatial logic platform**. You do not draw shapes; instead, you declare *relationships* and the engine computes spatial configurations.
 
 <img width="1763" alt="HYWE_Loading" src="https://github.com/user-attachments/assets/50aae030-61ad-41e2-8b47-d25f00a69f01" />
--
 
-## Interactive Node Tree
+---
 
-The **Interactive Node Tree** is where you build the programmatic logic of your layout by abstractly declaring your architectural hierarchy.
+## Workspace Navigation & Clustered Panels
 
-<img width="308" height="171" alt="NodeTree-1" src="https://github.com/user-attachments/assets/c5aa1c6f-e2cd-41a5-8009-4597db616ec9" />
+The HYWE interface is organized around a unified, edge-to-edge layout navigated by a **clustered tab strip** with vertical dividers:
 
-* **[[Input]]**: Dive deep into how to use the **Interactive Tree**, toggle to the **Lexel Code View**, trigger the **Hyweave** layout generator, sweep through **Alternate Configurations**, and use the **Waggle Exchange**.
+### 1. Header & Session Metadata Bar
+* **Top Toolbar:** Features **Undo** (`Ctrl+Z`), **Redo** (`Ctrl+Y`), and **Tutorial Help** (`?`) on the left, and the PWA **Install** button on the right.
+* **Session Metadata Bar:** Directly above the tab strip, capturing project identity:
+  * **`Weave name...`**: Minimum 3 words describing spatial exploration intent (with live `min 3 words (x/3)` badge).
+  * **`Woven by...`**: Designer or researcher attribution.
 
-## 2. The Output & Tool Sections (Lower Half)
+---
 
-The lower half of the screen contains dedicated tabs for constraining, visualizing, and analyzing your generated spatial layout. 
+### 2. Clustered Workspace Panels
 
-* **[[Boundary]]**: Define the rigid, outer constraints (property lines, keep-out zones) that your layout must conform to.
-* **[[Layout]]**: Read the live, computed spatial canvas (Xyxel floorplans and Zaxel massing). Watch how spaces automatically reflow and reorganize to maintain adjacency constraints.
-* **[[Analysis]]**: Evaluate the organizational efficiency and performance of your generated topologies.
-* **[[Batch]]**: Simultaneously compute and evaluate all 24 deterministic topological sequences to find the most successful spatial permutations. (See **[[Hygrid]]**).
-* **[[Teach]]**: Document spatial intent narratives, apply descriptive tags, and commit deterministic layouts to the HYWE Spatial Dataset.
-* **[[Report]]**: View the exact geometric area calculations and adjacency matrices extracted from the grid.
+The tab bar organizes the application into three functional clusters:
+
+#### Inputs Cluster
+* **[[Input|Program]] (`Program` tab):** The primary space programming canvas. Houses the **Interactive Node Tree** and raw **Lexel Code View** (toggled via the floating mode button in the upper right), and the primary **hyWEAVE** execution trigger.
+* **[[Boundary]] (`Boundary` tab):** Define physical site perimeters, footprint limits, and interior void islands with real-world map underlays or custom dimensions. The tab dynamically indicates enforcement status via **`Boundary (Bound)`** or **`Boundary (Unbound)`**.
+
+#### Visualizations Cluster
+* **[[Layout]] (`Layout` tab):** The live, computed planar spatial canvas (Xyxel 2D floorplans) featuring the top-mounted **Alternate Configurations Slider** to sweep through 24 deterministic topological variations.
+* **[[Analysis]] (`Analyze` tab):** Quantitative compactness metrics, room perimeter exposures, and interactive topological adjacency matrices.
+* **[[3D]] (`3D` tab):** Interactive Three.js volumetric spatial massing with camera cover-lock, SVG/PNG snapshots, and synchronized room legends.
+* **[[Batch]] (`Batch` tab):** Simultaneously compute and evaluate all 24 deterministic topological sequence variations in a parallel grid gallery.
+
+#### Outputs Cluster
+* **[[Teach]] (`Teach` tab):** Record design narratives, assign structured spatial tags, and commit deterministic configurations to the open HYWE Spatial Dataset.
+* **[[Report]] (`Report` tab):** Algorithmically generate multi-page architectural spatial dossiers, schedules, and exported PDFs.
 
 ---
 
 ### Your First Layout
 
-Once you've familiarized yourself with the interface guides above, try building a simple programmatic layout:
+Once you've familiarized yourself with the navigation layout above, try building a simple programmatic layout:
 
-1. **Basic Organizational Input:** Go to the **Input** section and define relational syntax for functional zones. For example:
+1. **Basic Organizational Input:** In the **Program** tab (Node or Code view), define relational syntax for functional zones. For example:
    ```text
    (1/15/Foyer)
    (2/20/Living)
@@ -39,9 +51,9 @@ Once you've familiarized yourself with the interface guides above, try building 
    (3.1/12/Kitchen)
    (3.1.1/6/Utility)
    ```
-3. **Boundary Interpretation:** Switch to the **Boundary** tab to draw your site constraints or footprint limits.
-4. **Spatial Review:** Click the **Hyweave** button and switch to the **Layout** tab to watch your spatial topology evolve. Review the generated topology, adjacency, and organizational flow.
-5. **Sequence Exploration:** Use the **Alternate Configurations Slider** (next to the Hyweave button) to instantly sweep through the 24 different sequence variations of your exact same program!
+3. **Boundary Interpretation:** Switch to the **Boundary** tab to configure your site constraints or footprint limits.
+4. **Spatial Compilation:** Click the **hyWEAVE** button in either the **Program** or **Boundary** panel. HYWE compiles your relational tree and automatically transitions the active panel to the **Layout** tab to reveal the generated geometry.
+5. **Sequence Exploration:** Use the **Alternate Configurations Slider** at the top of the **Layout** panel (or **Analyze** / **3D** tabs) to instantly sweep through the 24 different sequence variations of your exact same program!
 
 
 

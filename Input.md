@@ -1,20 +1,31 @@
-The upper half of the HYWE interface is dedicated to the **Input Section**, where you declare your architectural program, manage your workflow, and trigger the layout generation engine. 
+The **Program** tab (labeled with the bee-palette honeycomb canopy tree icon) is HYWE's primary environment for declaring your architectural program, managing structural containment, and compiling spatial layouts.
 
 ## Switching and Navigating
 
-### Node / Code Toggle
-HYWE offers two ways to outline your intent. The control to switch between the two is located at the top right corner:
-* **Node View (Default):** The visual Interactive Tree.
+### Floating Node / Code Mode Toggle
+HYWE offers two synchronized ways to outline architectural intent. The toggle is located as a **floating action button** in the top-right corner inside the **Program** panel (`#tree-floating-mode-btn`):
+
+* **Node View (Default):** The visual Interactive Node Tree graph for direct structural manipulation.
 <img width="837" alt="Node" src="https://github.com/user-attachments/assets/93640a3f-065c-4ecc-bf2f-1e6d300cacd9" />
 
 * **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree and boundary editor (including site perimeters `O=` and island voids `I=`).
 <img width="837" alt="Code" src="https://github.com/user-attachments/assets/6687df0a-128c-4904-aa70-57a397934e27" />
 
-### Undo/Redo
-Located alongside the toggle, these controls allow you to safely step backward or forward through your recent programmatic changes.
+### Top Toolbar
+Located at the top edge of the window above the Session Metadata Bar:
+* **Undo (`Ctrl+Z`) & Redo (`Ctrl+Y`):** Safely step backward or forward through your programmatic and geometric changes.
+* **Tutorial Help (`?`):** Launches interactive guided onboarding walkthroughs highlighting relevant buttons and actions.
+* **Install:** Located on the top-right edge, allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities. Automatically hides if the app is already installed.
 
-### Install
-Located on the top right, allows users to install HYWE locally as a Progressive Web App (PWA) for native-like performance and offline capabilities. Will not be visible if app is already installed.
+### The Session Metadata Bar
+Positioned directly below the top toolbar and above the clustered tab strip, the **Session Metadata Bar** acts as the unified, single source of truth for workspace metadata across the application:
+
+* **Weave name... (`ExplorationDescription`):** The conceptual title and spatial exploration intent for the design. 
+  * Features a real-time validation chip: `min 3 words (x/3)` that appears during typing and clears when the minimum description length is satisfied.
+* **Woven by... (`Author`):** The designer or contributor attribution.
+* **Global Synchronization:** Values entered in the session bar automatically populate dataset ingestion payloads in [[Teach]], title blocks on exported [[Report]] PDFs, and saved project files.
+* **Author Attribution Lifecycle:** Loading a layout from the Community Gallery or preset library preserves the original creator's attribution. Modifying any node or parameter in the tree immediately reassigns the author to the active local session user.
+* **Missing-Field Alerts:** Clear warnings appear above action buttons if the design is missing required title or author metadata.
 
 ---
 
@@ -44,28 +55,23 @@ The Interactive Tree is a visual representation of your spatial hierarchy. It is
 
 ---
 
-## The Hyweave Button & Session Metadata Bar
+## The Hyweave Button
 
-### The Hyweave Button
-The primary execution trigger. Clicking **Hyweave** compiles your current tree state, invokes the deterministic geometry solver, and generates the spatial layout on the canvas below.
+Positioned at the base of the **Program** panel (beneath the active tree or code view), the **hyWEAVE** button is the primary execution trigger:
+
 <img width="1856" height="122" alt="hyweave-1" src="https://github.com/user-attachments/assets/33e11681-6293-4f86-aba6-f4c01ad91681" />
-When there are uncommitted changes, the button state visually updates to prompt compilation:
+
+* **Automatic Navigation to Layout:** Clicking **hyWEAVE** compiles your tree state, executes the deterministic geometry solver, and **automatically switches the active workspace view to the [[Layout]] tab** to display the generated floorplan.
+* **Change Notification:** When uncommitted edits exist in the tree or code, the button visually updates to prompt compilation:
 <img width="1852" height="117" alt="hyweave-2" src="https://github.com/user-attachments/assets/6d234af3-46af-4160-ae6e-2840cd4137ca" />
-
-### The Session Metadata Bar
-Positioned directly beneath the **Hyweave** trigger and above the lower tab strip, the **Session Metadata Bar** acts as the unified, single source of truth for workspace metadata across the application:
-
-* **Weave name... (`ExplorationDescription`):** The conceptual title and spatial exploration intent for the design. 
-  * Features a real-time validation chip: `min 3 words (x/3)` that appears during typing and clears when the minimum description length is satisfied.
-* **Woven by... (`Author`):** The designer or contributor attribution.
-* **Global Synchronization:** Values entered in the session bar automatically populate dataset ingestion payloads in [[Teach]], title blocks on exported [[Report]] PDFs, and saved project files.
-* **Author Attribution Lifecycle:** Loading a layout from the Community Gallery or preset library preserves the original creator's attribution. Modifying any node or parameter in the tree immediately reassigns the author to the active local session user.
-* **Missing-Field Alerts:** Clear warnings appear above action buttons if the design is missing required title or author metadata.
 
 ---
 
-## Alternate Configurations Slider
-Because HYWE uses deterministic sequence rules, a single Interactive Tree can be evaluated into multiple valid topologies. This slider allows you to instantly sweep through the 24 possible topological sequences (e.g., `VRCCNE`, `HRCWWW`) to explore alternative spatial arrangements for the exact same architectural program.
+## Sequence Variations & The Alternate Configurations Slider
+Because HYWE uses deterministic sequence rules, a single Interactive Tree can be evaluated into 24 distinct valid topologies (e.g., `VRCCNE`, `HRCWWW`). 
+
+Once compiled, this exploration is performed using the **Alternate Configurations Slider** positioned at the top of the **[[Layout]]**, **[[Analysis|Analyze]]**, and **[[3D]]** visualization panels (or evaluated simultaneously in the **[[Batch]]** matrix).
+
 <img width="960" alt="alternateConfigurations" src="https://github.com/user-attachments/assets/c9723e79-8257-4ac9-97b7-c7279e37d344" />
 
 ---

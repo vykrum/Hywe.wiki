@@ -32,10 +32,11 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 *User-facing workflows, direct manipulation tools, and analytical outputs.*
 
 - [[Getting-Started]] — Quick-start tutorial: declare hierarchy, pick sequences, and compare configurations.
-- [[Input]] — The Interactive Node Tree, Lexel Code View, and Waggle spatial exchange.
-- [[Boundary]] — Site boundary capture, footprint confinement, and internal keep-out islands.
-- [[Layout]] — Planar spatial canvas, 2D packing, SVG export, and 3D volumetric massing.
-- [[Analysis]] — Quantitative compactness metrics, graph adjacency verification, and flow evaluation.
+- [[Input|Program]] — The Program panel: Interactive Node Tree, Lexel Code View, and Waggle spatial exchange.
+- [[Boundary]] — Site boundary capture, dynamic bound/unbound states, and internal keep-out islands.
+- [[Layout]] — Planar spatial canvas, embedded sequence scrubber, and 2D packing.
+- [[Analysis]] — Quantitative compactness metrics, daylight exposure (`Open`), and graph adjacency verification.
+- [[3D]] — Volumetric 3D spatial massing, camera cover-lock, and vector/raster snapshots.
 - [[Batch]] — Parallel computation across the 24 canonical sequence operators.
 - [[Teach]] — Structured intent documentation, pre-flight cache validation, and dataset commit.
 - [[Report]] — Automated multi-page architectural spatial dossiers and PDF export.

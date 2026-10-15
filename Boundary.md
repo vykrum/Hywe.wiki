@@ -1,6 +1,14 @@
-The **Boundary** tab in the lower half of the interface provides an interactive environment for defining the rigid, outer constraints of your spatial site before layout generation occurs.
+The **Boundary** tab (located in the **Inputs** cluster of the tab navigation strip alongside the **[[Input|Program]]** tab) provides an interactive environment for defining rigid site boundaries, plot constraints, and interior void islands before layout generation occurs.
 
-Unlike the interactive tree, which focuses on the relational program, the Boundary interface allows you to sculpt the physical container that your generated layout must conform to. This is crucial for real-world architectural applications where a building must fit within a specific property line or existing structural shell.
+Unlike the space program tree, which focuses on relational topology, the Boundary interface allows you to sculpt the physical container that your generated layout must conform to. This is crucial for real-world architectural applications where a building must fit within a specific property line or existing structural shell.
+
+### Dynamic Tab Status & Compilation Trigger
+
+* **Dynamic Bound / Unbound Indicator:** The tab button dynamically communicates boundary enforcement state:
+  * **`Boundary (Bound)`**: Rendered with an emerald green highlight and closed-polygon icon when boundary enforcement is active.
+  * **`Boundary (Unbound)`**: Rendered with a red highlight and open dashed-polygon icon when site constraints are disabled.
+* **Dedicated hyWEAVE Trigger:** At the bottom of the Boundary panel, a dedicated **hyWEAVE** button alerts whenever boundaries or islands have been modified (`boundary altered - hyWEAVE to apply changes`). Clicking it compiles the layout and immediately switches to the **[[Layout]]** tab.
+* **Automatic Re-weave on Navigation:** Switching from the Boundary panel to any other panel with uncommitted boundary edits automatically executes `hyWEAVE` and updates the spatial canvas.
 
 <img width="875" alt="HYWE_Boundary" src="https://github.com/user-attachments/assets/831a790c-f01a-4e0e-a08f-5c1a6d9628a5" />
 ![HYWE_Boundary](assets/HYWE_Boundary.png)

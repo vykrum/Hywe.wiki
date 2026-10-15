@@ -10,7 +10,7 @@ The active configuration indicator (`⚙ 0/24 spatial configurations explored (2
 
 ## 1. Identity & Session Metadata
 
-Contributor identity and primary exploration intent are defined in the **Session Metadata Bar** directly below the `Hyweave` button:
+Contributor identity and primary exploration intent are defined in the persistent **Session Metadata Bar** located at the top of the workspace directly above the clustered tab strip:
 * **Weave name... (`ExplorationDescription`)\*:** A concise title capturing the spatial concept (minimum 3 words required to ensure meaningful design rationale; tracked by a live `min 3 words (x/3)` badge).
 * **Woven by... (`Author`)\*:** The designer or contributor's name.
 
