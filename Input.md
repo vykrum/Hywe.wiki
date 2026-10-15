@@ -70,7 +70,7 @@ Positioned at the base of the **Program** panel (beneath the active tree or code
 ## Sequence Variations & The Alternate Configurations Slider
 Because HYWE uses deterministic sequence rules, a single Interactive Tree can be evaluated into 24 distinct valid topologies (e.g., `VRCCNE`, `HRCWWW`). 
 
-Once compiled, this exploration is performed using the **Alternate Configurations Slider** positioned at the top of the **[[Layout]]**, **[[Analysis|Analyze]]**, and **[[3D]]** visualization panels (or evaluated simultaneously in the **[[Batch]]** matrix).
+Once compiled, this exploration is performed using the **Alternate Configurations Slider** positioned at the top of the **[[Layout]]**, **[[Analysis]]**, and **[[3D]]** visualization panels (or evaluated simultaneously in the **[[Batch]]** matrix).
 
 <img width="960" alt="alternateConfigurations" src="https://github.com/user-attachments/assets/c9723e79-8257-4ac9-97b7-c7279e37d344" />
 

@@ -1,4 +1,4 @@
-The **Boundary** tab (located in the **Inputs** cluster of the tab navigation strip alongside the **[[Input|Program]]** tab) provides an interactive environment for defining rigid site boundaries, plot constraints, and interior void islands before layout generation occurs.
+The **Boundary** tab (located in the **Inputs** cluster of the tab navigation strip alongside the **[[Input]]** tab) provides an interactive environment for defining rigid site boundaries, plot constraints, and interior void islands before layout generation occurs.
 
 Unlike the space program tree, which focuses on relational topology, the Boundary interface allows you to sculpt the physical container that your generated layout must conform to. This is crucial for real-world architectural applications where a building must fit within a specific property line or existing structural shell.
 

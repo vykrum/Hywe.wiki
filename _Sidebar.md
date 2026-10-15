@@ -10,7 +10,7 @@
 
 ### 02 — Use
 - [[Getting-Started]]
-- [[Input|Program]]
+- [[Input]]
 - [[Boundary]]
 - [[Layout]]
 - [[Analysis]]

@@ -38,4 +38,4 @@ Directly below the spatial canvas sits the **Layout Legend**, providing immediat
 
 The Spatial Canvas is not a static drawing; it is a live computational output. 
 * **Dynamic Reflow:** If you increase the Area weight of a central room in the Program tab and re-weave, surrounding rooms procedurally reorganize and flow around the expanded space to maintain their adjacency constraints.
-* **No Drag-and-Drop:** You cannot click and drag to alter layouts directly on the canvas. To alter the size, location, or adjacency of a space, you must change its semantic relationships in the **[[Input|Program]]** tab (or adjust site envelopes in the **[[Boundary]]** tab).
+* **No Drag-and-Drop:** You cannot click and drag to alter layouts directly on the canvas. To alter the size, location, or adjacency of a space, you must change its semantic relationships in the **[[Input]]** (Program) tab (or adjust site envelopes in the **[[Boundary]]** tab).
