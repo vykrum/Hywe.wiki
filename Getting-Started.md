@@ -27,7 +27,7 @@ The tab bar organizes the application into three functional clusters:
 #### Visualizations Cluster
 * **[[Layout]] (`Layout` tab):** The live, computed planar spatial canvas (Xyxel 2D floorplans) featuring the top-mounted **Alternate Configurations Slider** to sweep through 24 deterministic topological variations.
 * **[[Analysis]] (`Analyze` tab):** Quantitative compactness metrics, room perimeter exposures, and interactive topological adjacency matrices.
-* **[[3D]] (`3D` tab):** Interactive Three.js volumetric spatial massing with camera cover-lock, SVG/PNG snapshots, and synchronized room legends.
+* **[[3D]] (`3D` tab):** Interactive WebGPU volumetric spatial massing with camera cover-lock, SVG/PNG snapshots, and synchronized room legends.
 * **[[Batch]] (`Batch` tab):** Simultaneously compute and evaluate all 24 deterministic topological sequence variations in a parallel grid gallery.
 
 #### Outputs Cluster
