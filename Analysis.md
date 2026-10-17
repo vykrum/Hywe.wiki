@@ -11,11 +11,11 @@ Located at the top of the Analyze panel, the **Alternate Configurations Slider**
 
 ### 2. Metric Schedule & Daylight Exposure (`Open`)
 * **Area & Allocation Ratios:** Compares target programmatic area weights against mathematically achieved discrete `Hexel` allocations.
-* **Daylight Perimeter Exposure (`Open`):** Calculates room boundary contact (`Coxel.cxlExp`). Rooms with zero exterior hexel exposure are flagged in red as enclosed interior spaces without direct perimeter access.
+* **Daylight Perimeter Exposure (`Open`):** Calculates room boundary contact. Rooms with zero exterior hexel exposure are flagged in red as enclosed interior spaces without direct perimeter access.
 
 ---
 
-### 3. Interactive Adjacency Matrix (`cxlAdj`)
+### 3. Interactive Adjacency Matrix
 * **Topological Proximity Verification:** Renders an interactive, color-coded adjacency matrix confirming which spaces share physical boundaries on the discrete Hygrid lattice.
 * **Emergent Circulation Detection:** Identifies unrequested but topologically necessary boundary interfaces that emerge from 2D discrete packing.
 
