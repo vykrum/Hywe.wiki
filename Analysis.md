@@ -6,11 +6,10 @@ The **Analyze** panel (accessible via the `Analysis` tab in the navigation bar) 
 
 ## 1. Top Qualitative Architectural KPIs
 
-The Analysis panel displays a high-level summary dashboard evaluating the synthesized plan across six core architectural descriptors:
+The Analysis panel displays a high-level summary dashboard evaluating the synthesized plan across five core architectural descriptors:
 
 | KPI Card | Metric / Field | Formula / Notation | Description |
 | :--- | :---: | :---: | :--- |
-| **Operator / Equivalence Class** | Sequence Token | $\text{Op} \in \mathcal{Q}_{24}$ | The active discrete hexagonal sequence operator governing directional growth, grid orientation (Vertical/Horizontal), winding order (CW/CCW), and entry offset (e.g., `VRCCWW`, `VRCCNE`). |
 | **Plan Compactness** | Compactness Index | $I_{\text{comp}} = \frac{4\pi A}{P^2}$ | Evaluates envelope efficiency and form factor using the isoperimetric quotient (circularity ratio) of total hexels ($A$) over outer perimeter segments ($P$):<br/>• **`Compact`**: $I_{\text{comp}} \ge 0.67$<br/>• **`Balanced`**: $0.60 \le I_{\text{comp}} < 0.67$<br/>• **`Sprawled`**: $I_{\text{comp}} < 0.60$ |
 | **Exterior Access** | Perimeter Exposure | $E_{\text{ext}} = \frac{N_{\text{exposed}}}{N_{\text{total}}} \times 100\%$ | Proportion of defined programmatic spaces maintaining direct contact with the exterior boundary envelope. |
 | **Circulation Hierarchy** | Spatial Depth | $D = \max(\text{depth}(v))$ | Maximum hierarchical tree depth from the primary arrival root (e.g., Foyer/Dock) to the deepest private leaf space, formatted as tiers (e.g., *3 Tiers*). |
