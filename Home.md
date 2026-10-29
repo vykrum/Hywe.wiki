@@ -36,7 +36,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 - [[Input]] — The Program panel: Interactive Node Tree, Lexel Code View, and Waggle spatial exchange.
 - [[Boundary]] — Site boundary capture, dynamic bound/unbound states, and internal keep-out islands.
 - [[Layout]] — Planar spatial canvas, embedded sequence scrubber, and 2D packing.
-- [[Analysis]] — Quantitative compactness metrics, daylight exposure (`Open`), and graph adjacency verification.
+- [[Analysis]] — Quantitative compactness metrics ($I_{\text{comp}}$), topological graph divergence ($\Delta J$), room proportion, and solar analysis.
 - [[3D]] — Volumetric 3D spatial massing, camera cover-lock, and vector/raster snapshots.
 - [[Batch]] — Parallel computation across the 24 canonical sequence operators.
 - [[Teach]] — Structured intent documentation, pre-flight cache validation, and dataset commit.
