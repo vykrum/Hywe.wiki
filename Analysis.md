@@ -67,10 +67,9 @@ The **Adjacency Matrix** provides mathematical verification of dual graph contac
 
 ## 5. Daylight & Solar Analysis
 
-The **Solar Analysis** table evaluates perimeter contact, orientation, and environmental performance per room across all configurations:
+The **Solar Analysis** table evaluates perimeter contact and environmental performance per room across all configurations:
 
 * **Open (Contact Count):** Number of perimeter hexel edges exposed to the exterior boundary (visible across all layouts, with or without site boundary).
-* **Orientation:** Primary outward-facing compass exposure (`North`, `East / West`, `South`, or `Internal`/`Exterior`).
 * **Solar Insolation Rating:** Estimated daily insolation based on room orientation and geographical site latitude ($\text{Low} < 160$, $\text{Moderate} < 235$, $\text{High} \ge 235$), populated when Map Base / site coordinates are active.
 
 ---
