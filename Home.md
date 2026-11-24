@@ -8,7 +8,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 
 - **[HYWE Web App](https://hywe.in)** (`hywe.in`) — Interactive spatial design environment.
 - **[HYWE Engine](https://github.com/vykrum/Hywe)** (`repo.hywe.in`) — Computational engine and open-source implementation.
-- **[HYWE API Docs](https://api.hywe.in)** (`api.hywe.in`) — Standalone engine API documentation and type reference.
+- **[HYWE API Docs](https://hywe.in/api/)** (`hywe.in/api`) — Standalone engine API documentation and type reference.
 - **[HYWE Wiki](https://wiki.hywe.in)** (`wiki.hywe.in`) — Technical documentation and research reference.
 - **[HYWE Spatial Dataset](https://data.hywe.in)** (`data.hywe.in`) — Structured spatial configuration dataset.
 - **[Software Archive & DOI](https://doi.org/10.5281/zenodo.22967097)** (`10.5281/zenodo.22967097`) — Permanent Zenodo software archive and citation record.

@@ -11,7 +11,7 @@ dotnet add package Hywe.Core
 > [!TIP]
 > **Live API Documentation (`fsdocs`)**  
 > For the complete, interactive type-level API reference (including all module members, XML doc summaries, and function signatures generated directly from source code), visit:  
-> 🔗 **[api.hywe.in](https://api.hywe.in)**
+> 🔗 **[hywe.in/api](https://hywe.in/api/)**
 
 ---
 
@@ -51,4 +51,4 @@ printfn "Generated %d room(s) anchored at %A" rooms.Length (Hexel.hxlCrd rooms.[
 ## Further Reading
 - **[[Technical-Architecture-Expanded]]** — Deep dive into the compilation pipeline, discrete modules, and downstream CAD/BIM workflows.
 - **[[Hygrid]]** — Theoretical foundations, hybrid orthogonal-hexagonal geometry, and integer lattice parity rules.
-- **[Full Code Reference (api.hywe.in)](https://api.hywe.in)** — Interactive signatures, types, and XML comments.
+- **[Full Code Reference (hywe.in/api)](https://hywe.in/api/)** — Interactive signatures, types, and XML comments.
