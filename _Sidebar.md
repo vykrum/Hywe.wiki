@@ -27,6 +27,7 @@
 - [[Determinism]]
 - [[Parsing]]
 - [[Technical-Architecture-Expanded]]
+- [[Hywe-Core-API]]
 
 ### 04 — Research & Data
 - [[Research-Questions]]

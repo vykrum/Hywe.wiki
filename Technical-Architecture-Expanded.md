@@ -141,6 +141,9 @@ HYWE's backend compiler is strictly decoupled from frontend presentation layers.
 
 ## Direct Engine Consumption (.NET / NuGet Workflow)
 
+> [!NOTE]
+> For complete type definitions, function signatures, and parameter documentation across all engine modules, see the **[[Hywe-Core-API]]** reference.
+
 In addition to the browser-based environment, developers and computational researchers can consume the deterministic spatial computation engine directly in headless or CLI environments via the [`Hywe.Core`](https://www.nuget.org/packages/Hywe.Core) NuGet package in any .NET application (F# or C#) or interactive scripting session.
 
 ### Option A: F# Console Application (Native)

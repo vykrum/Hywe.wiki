@@ -54,6 +54,7 @@ Rather than beginning with fixed geometry or stochastic image generation, HYWE r
 - [[Determinism]] — Bit-exact reproducibility invariants and zero-divergence validation across engine versions.
 - [[Parsing]] — Lexel token parsing, structural validation, and tree deserialization.
 - [[Technical-Architecture-Expanded]] — High-performance WebAssembly compilation, WebGPU rendering pipeline, and memory layout.
+- [[Hywe-Core-API]] — Complete type and function API reference for the standalone Hywe.Core NuGet package.
 
 ---
 
