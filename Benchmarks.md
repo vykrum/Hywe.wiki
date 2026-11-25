@@ -104,6 +104,20 @@ runAllTests()
 
 Each suite compiles directly inside your browser's WebAssembly sandbox, logs execution progress in the console, and automatically downloads the formatted Markdown report to your machine.
 
+### Native .NET BenchmarkDotNet Runner (CLI)
+For tight inner-loop CPU and GC memory allocation profiling of `Hywe.Core` outside the browser, the repository includes a native `BenchmarkDotNet` harness that shares the exact same canonical archetypes (`CIF-10`, `Radial-Star`, `Deep-Spine`, and `runCompilation`) via `benchmarks/Hywe.Core.Benchmarks/BenchmarkCases.fs` (linked into both `Hywe.Web` and `Hywe.Core.Benchmarks`):
+
+```bash
+# Run native CPU & memory allocation benchmarks (Release build required)
+dotnet run -c Release --project benchmarks/Hywe.Core.Benchmarks
+
+# Run automated unit, property-based, and XML-example verification tests
+dotnet test tests/Hywe.Core.Tests
+```
+
+* **Browser WASM Runner** (`Hywe.Web/App/Benchmarks.fs`): Measures user-facing WebAssembly latency, repeatability, and quality tables.
+* **Native CLI Runner** (`benchmarks/Hywe.Core.Benchmarks`): Measures native JIT execution time and heap allocations (`Allocated Bytes`) with `[MemoryDiagnoser]`.
+
 ### Isolated Measurement Boundary
 - **Measured Scope**: Core compilation transformations (`runCompilation`), encompassing Lexel AST parsing, Hexel coordinate quantization, Coxel simultaneous cluster expansion, Goxel boundary geometry evaluation, and Xyxel planar resolution.
 - **Decoupled Scope**: DOM tree mutations, SVG string serialization, CSS re-layouts, and WebGPU vertex buffer pipeline allocations are explicitly isolated from core benchmarks.
