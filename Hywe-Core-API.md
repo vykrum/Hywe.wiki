@@ -10,27 +10,32 @@ dotnet add package Hywe.Core
 
 > [!TIP]
 > **Live API Documentation (`fsdocs`)**  
-> For the complete, interactive type-level API reference (including all module members, XML doc summaries, and function signatures generated directly from source code), visit:  
+> For the complete, interactive type-level API reference (including all module members, XML doc summaries, `<example>` blocks, and function signatures generated directly from `src/Hywe.Core/*.fs`), visit:  
 > 🔗 **[hywe.in/api](https://hywe.in/api/)**
 
 ---
 
 ## Engine Modules Overview
 
-The compilation pipeline transforms abstract relationships into discrete spatial configurations across four core stages:
+The compilation pipeline transforms abstract relationships into discrete spatial configurations across seven decoupled modules:
 
-$$\text{Lexel (AST)} \longrightarrow \text{Hexel (Lattice)} \longrightarrow \text{Coxel (Clustering)} \longrightarrow \text{Goxel (Geometry)}$$
+$$\text{Lexel (AST)} \longrightarrow \text{Hexel (Lattice)} \longrightarrow \text{Coxel (Clustering)} \longrightarrow \text{Goxel (Geometry)} \longrightarrow \text{Xyxel / Nexel / Zaxel}$$
 
 | Module | Architectural Role | Key Concepts |
 | :--- | :--- | :--- |
-| **`Hexel`** | Base lattice substrate & coordinate arithmetic | 24 sequence operators ($\mathcal{Q}_{24}$), parity validation (`hxlVld`), neighbor offsets |
-| **`Coxel`** | Relational clustering & room packing | Multi-seed expansion (`coxel`), hierarchical space nesting, collision resolution |
-| **`Goxel`** | Planar geometry & boundary tracing | Discrete-to-continuous vector conversion, polygonization, lattice lines (`hxlLin`) |
-| **`Lexel`** | Relational DSL parsing & AST generation | Syntax tokenization (`.hyw`), hierarchical tree structures (`LexelNode`) |
+| **`Hexel`** | Base lattice substrate & coordinate arithmetic | 24 sequence operators ($\mathcal{Q}_{24}$), parity validation (`hxlVld`), neighbor offsets, $O(1)$ `HashSet` checks |
+| **`Coxel`** | Relational clustering & room packing | Multi-seed expansion (`coxel`), hierarchical space nesting, perimeter exposure, adjacency matrices (`cxlAdj`) |
+| **`Goxel`** | Planar geometry & boundary tracing | Discrete-to-continuous vector conversion, polygonization, hole-area calculation, lattice lines (`hxlLin`) |
+| **`Lexel`** | Relational DSL parsing & AST generation | Syntax tokenization (`.hyw`), hierarchical tree structures (`LexelNode`), attribute blocks |
+| **`Xyxel`** | 2D planar floorplan layout engine | Boundary fitting, keep-out void avoidance, proportional area scaling |
+| **`Nexel`** | Recursive spatial nesting | Sub-layouts confined within parent room boundaries (`N#` markers) |
+| **`Zaxel`** | Multi-level 3D volumetric massing | Floor-to-floor vertical stacking and building state (`generateMultiLevelLayout`) |
 
 ---
 
 ## Quickstart
+
+### F#
 
 ```fsharp
 open Hywe.Core
@@ -43,12 +48,51 @@ let baseHxl = Hexel.Hxl.AV(10, 20, 0) |> Hexel.hxlVld sqn
 let program = [| (baseHxl, Coxel.Refid "1.0", Coxel.Count 12, Coxel.Label "Living") |]
 let rooms = Coxel.coxel sqn 0 program [||]
 
-printfn "Generated %d room(s) anchored at %A" rooms.Length (Hexel.hxlCrd rooms.[0].Base)
+rooms
+|> Array.iter (fun room ->
+    printfn "Room %s anchored at %A (%d hexels)"
+        (Coxel.prpVlu room.Name)
+        (Hexel.hxlCrd room.Base)
+        (room.Hxls.Length + 1))
 ```
+
+### C#
+
+```csharp
+using System;
+using Hywe.Core;
+
+var sqn = Hexel.Sqn.VRCWEE;
+var baseHxl = Hexel.hxlVld(sqn, Hexel.Hxl.NewAV(10, 20, 0));
+
+var program = new[]
+{
+    Tuple.Create(baseHxl, Coxel.Prp.NewRefid("1.0"), Coxel.Prp.NewCount(12), Coxel.Prp.NewLabel("Living"))
+};
+
+var rooms = Coxel.coxel(sqn, 0, program, Array.Empty<Hexel.Hxl>());
+
+Array.ForEach(rooms, room =>
+    Console.WriteLine($"Room {Coxel.prpVlu(room.Name)} anchored at {Hexel.hxlCrd(room.Base)} ({room.Hxls.Length + 1} hexels)"));
+```
+
+---
+
+## Repository & Solution Structure
+
+`Hywe.Core` is intentionally kept **pure and zero-dependency**—all tests, benchmarks, and web UI layers live in separate projects so NuGet consumers and Blazor WebAssembly trimming/AOT stay clean:
+
+| Path | Role | Notes |
+| :--- | :--- | :--- |
+| `src/Hywe.Core` | Core deterministic engine (`net10.0;net8.0`) | Published to NuGet; XML comments drive `hywe.in/api/`. |
+| `src/Hywe.Web`, `Hywe.Tree`, `Hywe.Site` | Blazor WebAssembly + WebGPU frontend | Hosts the browser app and WASM benchmark runner (`App/Benchmarks.fs`). |
+| `tests/Hywe.Core.Tests` | `xUnit` + `FsCheck` test suite | Verifies lattice/clustering/geometry invariants and XML `<example>` symbol resolution (`dotnet test`). |
+| `benchmarks/Hywe.Core.Benchmarks` | Native `BenchmarkDotNet` CLI harness | Shares canonical workloads (`BenchmarkCases.fs`) with `Hywe.Web` for CPU & allocation profiling (`dotnet run -c Release --project benchmarks/Hywe.Core.Benchmarks`). |
 
 ---
 
 ## Further Reading
 - **[[Technical-Architecture-Expanded]]** — Deep dive into the compilation pipeline, discrete modules, and downstream CAD/BIM workflows.
 - **[[Hygrid]]** — Theoretical foundations, hybrid orthogonal-hexagonal geometry, and integer lattice parity rules.
+- **[[Benchmarks]]** — In-browser WebAssembly and native `.NET` `BenchmarkDotNet` workflows.
 - **[Full Code Reference (hywe.in/api)](https://hywe.in/api/)** — Interactive signatures, types, and XML comments.
