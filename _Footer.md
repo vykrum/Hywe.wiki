@@ -6,7 +6,7 @@
   <tr style="border: none;">
     <td align="right" valign="middle" style="border: none; padding-right: 18px;">
       <a href="https://hywe.in">
-        <img src="https://hywe.in/images/hyweLogoBanner.png" alt="HYWE" height="42px" />
+        <img src="assets/hyweLogoBanner.png" alt="HYWE" height="42px" />
       </a>
     </td>
     <td align="left" valign="middle" style="border: none; padding-left: 18px;">
