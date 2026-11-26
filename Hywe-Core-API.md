@@ -11,7 +11,7 @@ dotnet add package Hywe.Core
 > [!TIP]
 > **Live API Documentation (`fsdocs`)**  
 > For the complete, interactive type-level API reference (including all module members, XML doc summaries, `<example>` blocks, and function signatures generated directly from `src/Hywe.Core/*.fs`), visit:  
-> 🔗 **[hywe.in/api](https://hywe.in/api/)**
+> 🔗 **[api.hywe.in](https://hywe.in/api/)**
 
 ---
 
@@ -95,4 +95,4 @@ Array.ForEach(rooms, room =>
 - **[[Technical-Architecture-Expanded]]** — Deep dive into the compilation pipeline, discrete modules, and downstream CAD/BIM workflows.
 - **[[Hygrid]]** — Theoretical foundations, hybrid orthogonal-hexagonal geometry, and integer lattice parity rules.
 - **[[Benchmarks]]** — In-browser WebAssembly and native `.NET` `BenchmarkDotNet` workflows.
-- **[Full Code Reference (hywe.in/api)](https://hywe.in/api/)** — Interactive signatures, types, and XML comments.
+- **[Full Code Reference (api.hywe.in)](https://hywe.in/api/)** — Interactive signatures, types, and XML comments.
