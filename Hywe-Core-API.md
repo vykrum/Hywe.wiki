@@ -35,7 +35,24 @@ $$\text{Lexel (AST)} \longrightarrow \text{Hexel (Lattice)} \longrightarrow \tex
 
 ## Quickstart
 
-### F#
+### F# Interactive / Scripting (`.fsx`)
+
+Run directly with `dotnet fsi` (or `Alt+Enter` via Ionide in VS Code) without creating a `.fsproj`:
+
+```fsharp
+#r "nuget: Hywe.Core"                              // Standalone script from NuGet
+// #r "src/Hywe.Core/bin/Debug/net10.0/Hywe.Core.dll" // Local repository build
+
+open Hywe.Core
+
+let rooms, _, elvs, _ =
+    Zaxel.generateMultiLevelLayout "L0(Q=VRCWEE/W=30/H=20)(1/20/Living)(1.1/10/Entry)" "0,0" [||] None None None
+
+rooms
+|> Array.iter (fun r -> printfn "%s: %d cells" (Coxel.prpVlu r.Name) (r.Hxls.Length + 1))
+```
+
+### F# (Project)
 
 ```fsharp
 open Hywe.Core
