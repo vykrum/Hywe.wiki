@@ -45,11 +45,21 @@ Run directly with `dotnet fsi` (or `Alt+Enter` via Ionide in VS Code) without cr
 
 open Hywe.Core
 
-let rooms, _, elvs, _ =
-    Zaxel.generateMultiLevelLayout "L0(Q=VRCWEE/W=30/H=20)(1/20/Living)(1.1/10/Entry)" "0,0" [||] None None None
+let hyweCode =
+    "L0(Q=VRCWEE/W=30/H=20)(1/20/Living)(1.1/10/Entry)(1.2/12/Kitchen)" +
+    "L1(Q=HRCWNN/W=30/H=20)(1/15/MasterBed)(1.1/6/Ensuite)"
+
+let rooms, _, _, _ =
+    Zaxel.generateMultiLevelLayout hyweCode "0,0" [||] None None None
 
 rooms
-|> Array.iter (fun r -> printfn "%s: %d cells" (Coxel.prpVlu r.Name) (r.Hxls.Length + 1))
+|> Array.iter (fun cxl ->
+    let coords = cxl.Hxls |> Array.map Hexel.hxlCrd
+    printfn "%s (%s) [%d hexels]: %A"
+        (Coxel.prpVlu cxl.Name)
+        (Coxel.prpVlu cxl.Rfid)
+        coords.Length
+        coords)
 ```
 
 ### F# (Project)
