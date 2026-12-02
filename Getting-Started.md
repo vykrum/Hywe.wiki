@@ -21,7 +21,7 @@ The HYWE interface is organized around a unified, edge-to-edge layout navigated 
 The tab bar organizes the application into three functional clusters:
 
 #### Inputs Cluster
-* **[[Input]] (`Program` tab):** The primary space programming canvas. Houses the **Interactive Node Tree** and raw **Lexel Code View** (toggled via the floating mode button in the upper right), and the primary **hyWEAVE** execution trigger.
+* **[[Input]] (`Program` tab):** The primary space programming canvas. Houses the **Interactive Node Tree** (with zero-LLM **Voice Commands**), raw **Lexel Code View**, and **AI Describe View** (toggled via the vertical floating toolbar in the upper right), along with the primary **hyWEAVE** / **GENERATE** execution button.
 * **[[Boundary]] (`Boundary` tab):** Define physical site perimeters, footprint limits, and interior void islands with real-world map underlays or custom dimensions. The tab dynamically indicates enforcement status via **`Boundary (Bound)`** or **`Boundary (Unbound)`**.
 
 #### Visualizations Cluster

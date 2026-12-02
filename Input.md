@@ -2,14 +2,24 @@ The **Program** tab (labeled with the bee-palette honeycomb canopy tree icon) is
 
 ## Switching and Navigating
 
-### Floating Node / Code Mode Toggle
-HYWE offers two synchronized ways to outline architectural intent. The toggle is located as a **floating action button** in the top-right corner inside the **Program** panel (`#tree-floating-mode-btn`):
+### Top-Right Floating Mode Toolbar
+HYWE offers three synchronized ways to outline architectural intent, accessed from a vertical **floating toolbar** (`#tree-mode-toolbar`) in the top-right corner of the **Program** canvas:
 
-* **Node View (Default):** The visual Interactive Node Tree graph for direct structural manipulation.
+1. **Node / Code Toggle (`#tree-floating-mode-btn`):**
+   * **Node View (Default):** The visual Interactive Node Tree graph for direct structural manipulation.
 <img width="837" alt="Node" src="https://github.com/user-attachments/assets/93640a3f-065c-4ecc-bf2f-1e6d300cacd9" />
 
-* **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree and boundary editor (including site perimeters `O=` and island voids `I=`).
+   * **Code View:** A raw text editor allowing you to write or edit the underlying **Hywe Syntax** directly. Advanced users can draft complex relational rules rapidly using text, which syncs back to the visual tree and boundary editor (including site perimeters `O=` and island voids `I=`).
 <img width="837" alt="Code" src="https://github.com/user-attachments/assets/6687df0a-128c-4904-aa70-57a397934e27" />
+
+2. **AI Describe View (`#tree-floating-describe-btn`, Astroid icon):**
+   * Describe a layout in natural language—from **vague** (*"Cozy 2-bedroom house with a central courtyard"*) to **detailed** (*"L0: Living 20 leading to Kitchen 12 and Entry 8"*)—via text or voice dictation.
+   * **Context-Aware Edits & Safety Check:** Passes your current HYWE syntax as context for incremental changes; if the generated layout differs significantly (< 25% room label overlap), HYWE prompts with a **Replace Layout?** confirmation dialog before overwriting.
+   * **Execution:** Uses **Chrome Built-in AI (`LanguageModel`)** locally on supported desktop Chrome builds (with a one-time download progress bar) and automatically falls back to the serverless `Hynteract` `/api/generate` endpoint on other browsers and mobile devices.
+
+3. **Voice Input (`#tree-floating-voice-btn`, Mic icon):**
+   * In **Describe View**, dictates directly into the prompt box.
+   * In **Node View**, executes **zero-LLM deterministic voice commands** directly on the interactive tree (e.g., *"create child"*, *"add bedroom 15 to living"*, *"make study a child of living"*, *"move kitchen before dining"*, *"rename study to office"*, *"resize kitchen to 14"*, *"set height of atrium to 6"*, *"elevate study"*, *"nest into master bedroom"*, *"delete pantry"*, *"select living"*, *"level 1"*, *"undo"*, *"redo"*, *"weave"*). Synonyms, filler words, and spoken numbers are defined in `VoiceTreeVocabulary.fs`.
 
 ### Top Toolbar
 Located at the top edge of the window above the Session Metadata Bar:
@@ -61,7 +71,7 @@ Positioned at the base of the **Program** panel (beneath the active tree or code
 
 <img width="1856" height="122" alt="hyweave-1" src="https://github.com/user-attachments/assets/33e11681-6293-4f86-aba6-f4c01ad91681" />
 
-* **Automatic Navigation to Layout:** Clicking **hyWEAVE** compiles your tree state, executes the deterministic geometry solver, and **automatically switches the active workspace view to the [[Layout]] tab** to display the generated floorplan.
+* **Automatic Navigation to Layout:** Clicking **hyWEAVE** compiles your tree state, executes the deterministic geometry solver, and **automatically switches the active workspace view to the [[Layout]] tab** to display the generated floorplan. *(In **Describe View**, this button becomes **GENERATE** to compile your natural-language description into HYWE syntax and update the Interactive Tree.)*
 * **Change Notification:** When uncommitted edits exist in the tree or code, the button visually updates to prompt compilation:
 <img width="1852" height="117" alt="hyweave-2" src="https://github.com/user-attachments/assets/6d234af3-46af-4160-ae6e-2840cd4137ca" />
 
