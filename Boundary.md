@@ -35,7 +35,7 @@ The **Interactive Boundary Editor** in HYWE allows you to define physical site b
 
 ### Toolbar Modes & Toggles
 
-The ribbon header above the boundary canvas provides three primary mode selectors:
+The ribbon header above the boundary canvas provides four primary mode selectors:
 
 * **Site (`None` / `Boundary`):**
   * `None`: Generates unconstrained, natural layouts without perimeter boundary clipping.
@@ -46,6 +46,9 @@ The ribbon header above the boundary canvas provides three primary mode selector
 * **Base (`None` / `Map`):**
   * `None`: Blank canvas mode driven by user-specified dimensions (`Width`, `Height`, and `Scale`).
   * `Map`: Contextual OpenStreetMap underlay with real-world spatial positioning and geographic scaling.
+* **Courts (`Off` / `Auto`):**
+  * `Off`: Generates layouts without automatic court carving and allows independent level-wise sequence operator selection on upper levels.
+  * `Auto`: Automatically nudges perimeter access or carves consolidated, height-proportional lightwells/courts for landlocked rooms (`C=1`), protecting elevated vertical-circulation anchors, propagating courts upward to upper levels, and keeping levels sequence-aligned.
 
 ### Dimensions & Scale Controls
 

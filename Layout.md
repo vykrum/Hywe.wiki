@@ -6,7 +6,8 @@ The **Layout** tab is the primary 2D output visualization canvas in the Visualiz
 
 When you click the **hyWEAVE** button in either the **Program** or **Boundary** panel, the engine calculates the deterministic geometry of your space tree and automatically navigates here to render the generated floorplan.
 
-* **Alternate Configurations Slider:** Positioned directly at the top of the Layout panel, this scrubber allows you to cycle through all 24 canonical sequence operators (e.g., `VRCCNE`, `HRCWWW`) to immediately evaluate alternative spatial topologies without modifying the program.
+* **Level Breadcrumbs & Terminal Height Bar:** Positioned at the top of the panel, this unified bar lets you switch between building levels (`L#`), nested sub-programs (`N#`), and adjust the terminal level's extrusion height across all visualization panels.
+* **Alternate Configurations Slider:** Positioned directly below the level bar, this scrubber allows you to cycle through the canonical sequence operators (e.g., `VRCCNE`, `HRCWWW`) to immediately evaluate alternative spatial topologies without modifying the program. When **Courts** is `Off`, upper levels can be varied independently within the base level's Vertical/Horizontal category (`12` operators); when **Courts** is `Auto`, levels remain sequence-aligned.
 * **The Hexel Grid:** All generated spaces align to an underlying, invisible hexagonal-orthogonal lattice. This ensures that every coordinate is a mathematically pure integer, eliminating overlapping walls and floating-point errors common in manual drafting tools.
 * **Xyxel (2D Floorplans):** The default visualization mode is a top-down, planimetric map of the spatial layout. The boundaries are "shrink-wrapped" around the constituent nodes.
 * **Volumetric Stacking (3D):** For 3D volumetric massing, height extrusions, and camera cover-locking, switch to the dedicated **[[3D]]** panel.

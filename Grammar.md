@@ -60,7 +60,7 @@ Used when specific 3D volume or nested containment rules must be established.
 ### 3. Context / Header Syntax
 Used to declare the sequence operator, boundary constraints, voids, viewport dimensions, and floor level parameters that govern subsequent nodes within that tier or nest container.
 ```
-(Q=Sequence / L=Level / W=Width / H=Height / X=Mode / E=Entry / B=Base / O=OuterBoundary / I=Islands / T=Thickness)
+(Q=Sequence / L=Level / W=Width / H=Height / X=Mode / E=Entry / B=Base / O=OuterBoundary / I=Islands / T=Thickness / C=AutoCourts)
 ```
 *Minimal Header Example:* `(Q=VRCWEE / L=0)`
 *Full Header Example with Site Boundary & Central Courtyard Void:*
@@ -81,6 +81,7 @@ L0(Q=HRCCNW/L=0/W=30/H=30/X=0/E=0/B=0/O=0,0,30,0,30,30,0,30/I=10,10,20,10,20,20,
 - **`O` (Outer Boundary):** Comma-separated coordinate pairs defining the closed site polygon: `x1,y1,x2,y2,x3,y3,...`.
 - **`I` (Interior Islands / Voids):** Comma-separated coordinate pairs defining keep-out zones / voids (courtyards, lightwells). Multiple distinct island polygons are delimited by hyphens (`-`), e.g., `x1,y1,x2,y2,...-x3,y3,x4,y4,...`.
 - **`T` (Extrusion Thickness):** Z-axis vertical volume height (default `3.0`).
+- **`C` (Automatic Courts):** Enables automatic consolidated lightwell/court insertion (`C=1` or `C=true`, default off). Nudges boundary access or carves proportional consolidated courts for landlocked spaces while protecting elevated circulation anchors and propagating courts upward across upper levels.
 
 ---
 
