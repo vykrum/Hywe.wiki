@@ -6,7 +6,7 @@ The **Analyze** panel (accessible via the `Analysis` tab in the navigation bar) 
 
 ## 1. Top Qualitative Architectural KPIs
 
-The Analysis panel displays a high-level summary dashboard evaluating the synthesized plan across five core architectural descriptors:
+The Analysis panel displays a high-level summary dashboard evaluating the synthesized plan across six core architectural descriptors:
 
 | KPI Card | Metric / Field | Formula / Notation | Description |
 | :--- | :---: | :---: | :--- |
@@ -15,13 +15,15 @@ The Analysis panel displays a high-level summary dashboard evaluating the synthe
 | **Circulation Hierarchy** | Spatial Depth | $D = \max(\text{depth}(v))$ | Maximum hierarchical tree depth from the primary arrival root (e.g., Foyer/Dock) to the deepest private leaf space, formatted as tiers (e.g., *3 Tiers*). |
 | **Adjacency Delta** | Jaccard Graph Divergence | $\Delta J = 1 - \frac{\|E_{\text{target}} \cap E_{\text{compiled}}\|}{\|E_{\text{target}} \cup E_{\text{compiled}}\|}$ | Quantifies topological divergence between requested parent-child relational tree edges ($E_{\text{target}}$) and realized physical spatial interfaces ($E_{\text{compiled}}$) on the Hygrid lattice. A value of $0.0$ represents exact graph topology preservation. |
 | **Total Area Deviation** | Net Area Delta | $\Delta A = \sum A_{\text{ach}} - \sum A_{\text{req}}$ | Net spatial unit deviation between achieved and programmed area. For canonical presets, the root seed coxel accounts for a $+1\text{ hexel}$ ($+4\text{ area units}$) adjustment at Level 0. |
+| **Space Syntax (Graph)** | Integration / Centrality | `Integ`, `Ctrl`, `Btw` | Evaluates compiled physical connectivity across the layout graph, reporting mean integration, control, and betweenness centrality. |
 
 ---
 
-## 2. Configuration Score & Fulfillment
+## 2. Configuration Score, Fulfillment & Composite Ranking
 
-The **Configuration Score** (0%–100%) measures how successfully the compiler resolved the intended programmatic brief into valid 2D planar hexels:
+HYWE computes both a **Configuration Score** (programmatic completeness and area fulfillment) and a **Composite Ranking Score** (`Mexel.scoreLayout`, $0.0 - 100.0$) used to rank all 24 sequence permutations across **Layout**, **Batch**, and **Report**:
 
+### A. Configuration Score (Fulfillment Baseline)
 * **Completeness (Primary Base: 60 Points):** If all programmed spaces are successfully created ($N_{\text{created}} = N_{\text{total}}$), the layout receives a baseline score of $60\%$. If any spaces are dropped or unplaced, the layout is penalized below $60\%$ ($0\% - 59\%$).
 * **Target Area Fulfillment (Secondary: up to 40 Points):** Evaluates how closely each room's generated hexel count matches its requested area weight:
   $$\text{Fulfillment Ratio} = \min\left(1.0, \frac{A_{\text{ach}}}{A_{\text{req}}}\right)$$
@@ -31,6 +33,20 @@ The **Configuration Score** (0%–100%) measures how successfully the compiler r
   - **`Complete`**: All spaces placed ($60.0\% - 84.9\%$)
   - **`Incomplete`**: One or more spaces unplaced ($< 60\%$)
 
+### B. Composite Ranking Score (`Mexel.scoreLayout`)
+When ranking configurations (**Rank Configurations** in **Layout**/**Report** or automatically in **Batch**), layouts are scored across five weighted continuous criteria:
+
+| Dimension | Default Weight | What It Evaluates |
+| :--- | :---: | :--- |
+| **Exterior Exposure** | `0.30` | Share of spaces with exterior boundary contact. |
+| **Compactness & Convexity** | `0.25` | Per-room convexity and perimeter efficiency, penalizing protruding 1-neighbor tails and lobes. |
+| **Proportion** | `0.20` | Continuous bounding aspect ratio quality across rooms. |
+| **Area Fit** | `0.15` | Programmatic completeness and target area fulfillment from the Configuration Score. |
+| **Space Syntax** | `0.10` | Compiled graph efficiency and connectivity. |
+
+> [!IMPORTANT]
+> **Validity Gate:** Layouts with unplaced spaces (`not AllSpacesCreated`) or missing required `Lexel` parent-child adjacencies (`not AllRequiredAdjacenciesMet`) are capped at `59.0` so faulty configurations never outrank valid ones.
+
 ---
 
 ## 3. Area Metrics & Room Proportion Logic
@@ -39,7 +55,7 @@ The **Area Metrics** table details programmatic allocation per room, reporting I
 
 ### Proportion Analysis Logic
 > [!NOTE]
-> **Proportion is an independent geometric shape descriptor.** It is **not** based on, nor does it factor into, the Configuration Score. The score strictly tracks programmatic quantity/completeness, while Proportion evaluates 2D morphology.
+> **Proportion is an independent geometric shape descriptor.** It does **not** factor into the baseline Configuration Score (which strictly tracks programmatic quantity and completeness), though continuous room aspect ratios do contribute `0.20` weight to the multi-criteria **Composite Ranking Score** (`Mexel.scoreLayout`).
 
 1. **Bounding Extent Calculation:** For each room, the compiler inspects all allocated planar hexel coordinates $(x, y)$:
    $$\Delta x = (\max x - \min x) + 1$$

@@ -13,12 +13,13 @@ Rather than generating a spatial configuration and retrospectively drafting or m
 The Report tab allows users to tailor the exact contents and structure of the exported document:
 
 * **Global Session Attribution:** Project titles and author credits are drawn directly from the persistent **Session Metadata Bar** (`Weave name...` and `Woven by...`). If either field is empty or under the 3-word minimum, a validation prompt alerts the user before generation.
-* **Cover Page Toggle:** Option to include a stylized title cover page with timestamp, author, exploration summary, and level statistics.
+* **Cover Page Toggle & 3D Lock Link:** Option to include a stylized title cover page with timestamp, author, exploration summary, and level statistics. When no 3D view is locked yet, the `"Please lock 3D view for inclusion in cover page"` notice links directly to the **[[3D]]** panel.
 * **Per-Level & Per-Nest Sections:** For every vertical tier (`L0`, `L1`) and nested cluster (`N0`, `N1`), designers can individually enable or disable:
-  * **Flow Chart:** Hierarchical tree diagram visualizing program containment, area targets, and ascending linkages.
+  * **Flow Chart:** Hierarchical tree diagram visualizing program containment, area targets, and ascending linkages, with automatic 2-line label wrapping to prevent sibling overlaps.
   * **Batch Overview:** Compact grid comparing the 24 deterministic layout permutations for that tier.
-  * **Layout Variations:** Dedicated detailed sheets displaying individual resolved configurations, complete with scale bars and legends.
-* **Variation Filtering:** An expandable filter allows selecting exact permutations (from `0` to `23`) to include in the final export, omitting non-viable layout alternatives.
+  * **Layout Variations:** Dedicated detailed sheets displaying individual resolved configurations, complete with scale bars, legends, a compact KPI strip (`I_comp`, `E_ext`, `Tiers`, `ΔJ`, `ΔA`, `Syntax`), and a `Prop.` (proportion) column in the room schedule.
+* **Variation Filtering & Ranking:** An expandable filter allows selecting exact permutations (from `0` to `23`) to include in the final export, omitting non-viable layout alternatives. Users can trigger **Rank Configurations** directly from the filter, view `#rank` badges on variation chips, and toggle between `Sort: Seq` and `Sort: Rank`.
+* **Popup-Blocked Fallback:** If browser popups are blocked during export, an inline fallback banner lets the user open the already-generated report without regenerating it.
 
 ---
 

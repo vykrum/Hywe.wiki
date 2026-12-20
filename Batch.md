@@ -9,6 +9,8 @@ A single architectural program defined in the Interactive Tree does not have a s
 ## Batch Processing & Matrix Sweeps
 
 * **Simultaneous 24-Sequence Evaluation:** Instead of manually toggling through alternate configurations one by one using the Alternate Configurations Slider at the top of the **[[Layout]]**, **[[Analysis|Analyze]]**, or **[[3D]]** panels, the Batch tab computes and evaluates all 24 deterministic topological sequences (e.g., `VRCCNE`, `HRCWWW`) simultaneously.
+* **Composite Scoring & Rank Badges:** Each of the 24 configuration cards displays a `#rank · score` badge computed by `Mexel.scoreLayout` (weighted across exterior exposure, tail/lobe-free room convexity, proportion, area fit, and space syntax). Clicking any rank badge jumps directly to the **[[Layout]]** panel with that configuration selected.
+* **Best Score Sorting:** Toggle between **Sequence** order and **Best Score** order to surface the highest-ranking spatial layouts first.
 * **Side-by-Side Comparison:** Designers can review a gallery of generated spatial configurations side-by-side, quickly identifying optimal floorplans, assessing boundary conformance, and discarding inefficient variations.
 * **Multi-Level Support:** Batch evaluation sweeps across all defined vertical levels (`L0`, `L1`) and nested sub-tiers (`N0`, `N1`), keeping multi-story circulation links coordinated across permutations.
 
