@@ -9,9 +9,10 @@ HYWE is a **deterministic spatial logic platform**. You do not draw shapes; inst
 The HYWE interface is organized around a unified, edge-to-edge layout navigated by a **clustered tab strip** with vertical dividers:
 
 ### 1. Header & Session Metadata Bar
+* **Language Selector (Header):** Switch interface, labels, voice, and reports across languages (including RTL and custom locales via `+`), layered cleanly over canonical English `.hyw` syntax.
 * **Top Toolbar:** Features **Undo** (`Ctrl+Z`), **Redo** (`Ctrl+Y`), and **Tutorial Help** (`?`) on the left, and the PWA **Install** button on the right.
 * **Session Metadata Bar:** Directly above the tab strip, capturing project identity:
-  * **`Weave name...`**: Minimum 3 words describing spatial exploration intent (with live `min 3 words (x/3)` badge).
+  * **`Weave name...`**: Descriptive multi-word name for spatial exploration intent (with live `descriptive multi-word name` badge, checked in English).
   * **`Woven by...`**: Designer or researcher attribution.
 
 ---
